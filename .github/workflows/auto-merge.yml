@@ -36,7 +36,7 @@ jobs:
 
       - name: Warn about the GITHUB_TOKEN fallback
         if: steps.app-token.outcome != 'success'
-        run: echo "::warning::GitHub App non configurée (AUTO_MERGE_APP_CLIENT_ID / AUTO_MERGE_APP_PRIVATE_KEY) — auto-merge avec GITHUB_TOKEN, les issues liées ne seront pas fermées au merge."
+        run: echo "::warning::GitHub App non configurée (AUTO_MERGE_APP_CLIENT_ID / AUTO_MERGE_APP_PRIVATE_KEY) — auto-merge avec GITHUB_TOKEN, les issues liées seront fermées par close-merged-issues.yml (sous 30 min), pas au merge."
 
       - run: gh pr merge --auto --squash "$PR_URL"
         env:

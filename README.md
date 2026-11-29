@@ -232,10 +232,15 @@ depuis Angular et inversement ; `platform:shared` est neutre, `platform:dart` do
 - `.github/workflows/ci.yml` : job `ci` (requis par le ruleset de `main`) et build iOS.
 - `.github/workflows/auto-merge.yml` : active l'auto-merge (squash) sur chaque PR prête ; le merge attend les checks requis.
 
-L'auto-merge passe par une **GitHub App** plutôt que par `GITHUB_TOKEN`. Un merge fait au nom de `GITHUB_TOKEN` ne ferme
-pas les issues liées (`Closes #n`) et ne relance pas la CI sur `main` ; un merge fait par l'App, si.
+- `.github/workflows/close-merged-issues.yml` : toutes les 30 minutes, ferme les issues liées (`Closes #n`) des PR
+  mergées depuis deux jours restées ouvertes (une issue rouverte à la main n'est pas refermée).
 
-Mise en place (une fois) :
+Par défaut, l'auto-merge utilise `GITHUB_TOKEN` : le merge est fait par `github-actions[bot]`, GitHub ne ferme alors pas
+les issues liées et ne relance pas la CI sur `main`. Le workflow planifié ci-dessus rattrape la fermeture des issues
+(délai de 30 minutes au plus), sans aucune configuration.
+
+**Facultatif** : avec une **GitHub App**, le merge est fait au nom de l'App ; les issues se ferment immédiatement et la
+CI tourne aussi sur `main`. Mise en place (une fois) :
 
 1. **Créer l'App** : GitHub → Settings → Developer settings → GitHub Apps → New GitHub App. Nom libre
    (ex. `nx-angular-workspace-automerge`), URL de la page d'accueil : celle du dépôt, **Webhook décoché**.
