@@ -1,0 +1,31 @@
+{
+  "name": "loyalty-card-data-access-merchant",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/loyalty-card/data-access-merchant/src",
+  "prefix": "lc",
+  "projectType": "library",
+  "tags": ["scope:loyalty-card", "type:data-access", "platform:web"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/loyalty-card/data-access-merchant/ng-package.json",
+        "tsConfig": "libs/loyalty-card/data-access-merchant/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/loyalty-card/data-access-merchant/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

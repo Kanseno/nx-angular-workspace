@@ -1,0 +1,45 @@
+$ink: #1a1a1a;
+$muted: #555555;
+$border: #767676;
+$accent: #1f5fa8;
+$danger: #a3231b;
+
+@mixin link-button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid $accent;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  background: $accent;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: #174a83;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+@mixin page-title {
+  margin: 0;
+  font-size: 1.75rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@mixin alert {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid $danger;
+  border-radius: 0.25rem;
+  color: $ink;
+  background: #fbeceb;
+}

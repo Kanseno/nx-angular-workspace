@@ -79,7 +79,20 @@ const eslintConfig = [
             },
             {
               sourceTag: 'scope:loyalty-card',
-              onlyDependOnLibsWithTags: ['scope:loyalty-card', 'scope:shared'],
+              // scope:api for the generated client, as for scope:shell.
+              onlyDependOnLibsWithTags: [
+                'scope:loyalty-card',
+                'scope:api',
+                'scope:shared',
+              ],
+            },
+            {
+              sourceTag: 'scope:backoffice',
+              onlyDependOnLibsWithTags: [
+                'scope:backoffice',
+                'scope:api',
+                'scope:shared',
+              ],
             },
             {
               sourceTag: 'type:e2e',

@@ -25,8 +25,26 @@
       "@nx-angular-workspace/loyalty-card-util-theme": [
         "./libs/loyalty-card/util-theme/src/index.ts"
       ],
+      "@nx-angular-workspace/loyalty-card-util-theme/testing": [
+        "./libs/loyalty-card/util-theme/src/testing.ts"
+      ],
       "@nx-angular-workspace/loyalty-card-ui-card": [
         "./libs/loyalty-card/ui-card/src/index.ts"
+      ],
+      "@nx-angular-workspace/loyalty-card-data-access-merchant": [
+        "./libs/loyalty-card/data-access-merchant/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-data-access-merchants": [
+        "./libs/backoffice/data-access-merchants/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-ui-merchants": [
+        "./libs/backoffice/ui-merchants/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-util-merchants": [
+        "./libs/backoffice/util-merchants/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-feature-merchants": [
+        "./libs/backoffice/feature-merchants/src/index.ts"
       ]
     }
   },

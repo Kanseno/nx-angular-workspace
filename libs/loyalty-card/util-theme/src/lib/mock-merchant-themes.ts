@@ -1,8 +1,8 @@
 import { DEFAULT_STAMPS_REQUIRED, MerchantTheme } from './merchant-theme';
 
 /**
- * Mock merchants used until the API exists (see issue #6).
- * Logos are served by the app from `public/merchants/`.
+ * Test fixtures only (`@nx-angular-workspace/loyalty-card-util-theme/testing`):
+ * real merchants come from the API. Logos are served by the app from `public/merchants/`.
  */
 export type MockMerchantId = 'fournil' | 'lumiere' | 'pizzapero';
 

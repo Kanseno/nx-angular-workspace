@@ -1,5 +1,7 @@
 lib/api.dart
+lib/api/admin_merchants_api.dart
 lib/api/health_api.dart
+lib/api/merchants_api.dart
 lib/api_client.dart
 lib/api_exception.dart
 lib/api_helper.dart
@@ -8,4 +10,9 @@ lib/auth/authentication.dart
 lib/auth/http_basic_auth.dart
 lib/auth/http_bearer_auth.dart
 lib/auth/oauth.dart
+lib/model/card_template.dart
+lib/model/create_merchant_dto.dart
 lib/model/health_dto.dart
+lib/model/merchant_colors_dto.dart
+lib/model/merchant_dto.dart
+lib/model/update_merchant_dto.dart

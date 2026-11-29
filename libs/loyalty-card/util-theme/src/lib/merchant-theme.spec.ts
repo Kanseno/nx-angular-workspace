@@ -1,5 +1,6 @@
 import { contrastRatio } from './contrast';
 import {
+  DEFAULT_MERCHANT_LOGO,
   DEFAULT_STAMPS_REQUIRED,
   MerchantTheme,
   merchantThemeCssVars,
@@ -26,6 +27,17 @@ const theme: MerchantTheme = {
 describe('DEFAULT_STAMPS_REQUIRED', () => {
   it('is 10', () => {
     expect(DEFAULT_STAMPS_REQUIRED).toBe(10);
+  });
+});
+
+describe('DEFAULT_MERCHANT_LOGO', () => {
+  it('is the neutral SVG, without a raster for Rive', () => {
+    expect(DEFAULT_MERCHANT_LOGO).toEqual({
+      src: '/merchants/default.svg',
+      raster: null,
+      width: 64,
+      height: 64,
+    });
   });
 });
 

@@ -1,0 +1,31 @@
+{
+  "name": "backoffice-util-merchants",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backoffice/util-merchants/src",
+  "prefix": "bo",
+  "projectType": "library",
+  "tags": ["scope:backoffice", "type:util", "platform:web"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/backoffice/util-merchants/ng-package.json",
+        "tsConfig": "libs/backoffice/util-merchants/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/backoffice/util-merchants/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+@use '../styles/controls';
+
+.dialog {
+  max-inline-size: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 0.75rem;
+  color: #1a1a1a;
+  background: #ffffff;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 45%);
+  }
+}
+
+.dialog__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.dialog__message {
+  margin: 0 0 1.5rem;
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.button {
+  @include controls.button;
+}
+
+.button--danger {
+  @include controls.button-danger;
+}

@@ -1,14 +1,14 @@
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app/app.module';
+import { configureApp } from './app/configure-app';
 import { GLOBAL_PREFIX } from './app/global-prefix';
 import { buildOpenApiDocument } from './openapi/openapi-document';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.setGlobalPrefix(GLOBAL_PREFIX);
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  configureApp(app);
   SwaggerModule.setup(`${GLOBAL_PREFIX}/docs`, app, () =>
     buildOpenApiDocument(app),
   );

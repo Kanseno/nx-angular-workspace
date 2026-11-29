@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme';
+import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme/testing';
 import { RiveCard } from './rive-card';
 import { RIVE_RUNTIME_LOADER, RiveRuntime } from './rive-runtime';
 

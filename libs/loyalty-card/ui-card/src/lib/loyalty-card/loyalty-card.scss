@@ -26,6 +26,8 @@
   flex: none;
   inline-size: 3.5rem;
   block-size: 3.5rem;
+  // Uploaded logos are not always square.
+  object-fit: contain;
 }
 
 .card__merchant {

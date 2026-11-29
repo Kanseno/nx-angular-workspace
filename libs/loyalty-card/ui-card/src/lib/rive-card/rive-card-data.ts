@@ -24,7 +24,8 @@ export interface RiveCardData {
   stampsRequired: number;
   style: CardStyle;
   colors: Record<RiveCardColorName, number>;
-  logoUrl: string;
+  /** `null`: keep the logo the Rive file was published with. */
+  logoUrl: string | null;
 }
 
 const HEX_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;

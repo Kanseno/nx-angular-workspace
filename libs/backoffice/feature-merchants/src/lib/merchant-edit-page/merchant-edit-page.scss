@@ -1,0 +1,15 @@
+@use '../styles/page';
+
+.back {
+  margin: 0 0 0.75rem;
+}
+
+.page-title {
+  @include page.page-title;
+  margin-block-end: 1.5rem;
+}
+
+.alert {
+  @include page.alert;
+  margin-block-end: 1.5rem;
+}

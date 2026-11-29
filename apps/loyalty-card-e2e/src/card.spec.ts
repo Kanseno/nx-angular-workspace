@@ -20,6 +20,13 @@ test.describe('loyalty card page', () => {
     expect(response.status()).toBe(404);
   });
 
+  test('answers 404 for the demo card of an unknown merchant', async ({
+    request,
+  }) => {
+    const response = await request.get('/card/demo-inconnu');
+    expect(response.status()).toBe(404);
+  });
+
   test('renders the card readable and fully on screen', async ({ page }) => {
     await page.goto('/card/demo-fournil');
     const card = page.locator('lc-loyalty-card');
@@ -51,7 +58,11 @@ test.describe('loyalty card page', () => {
       card.getByRole('heading', { name: 'Café Lumière' }),
     ).toBeVisible();
     await expect(card.locator('.card__count')).toHaveText('5/8');
-    await expect(card.locator('img')).toHaveAttribute('src', /lumiere\.svg/);
+    // Seeded logo, served by the API under a new name on every upload.
+    await expect(card.locator('img')).toHaveAttribute(
+      'src',
+      /^\/api\/merchant-logos\/lumiere-[0-9a-f]{6}\.png$/,
+    );
     const lumiereBackground = await card.evaluate(
       (el) => getComputedStyle(el).backgroundColor,
     );

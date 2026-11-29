@@ -1,0 +1,12 @@
+{
+  "name": "@nx-angular-workspace/loyalty-card-data-access-merchant",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@nx-angular-workspace/api-client-ts": "0.0.1",
+    "@nx-angular-workspace/loyalty-card-util-theme": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

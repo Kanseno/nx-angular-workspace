@@ -66,3 +66,6 @@ libs/**/build/
 vitest.config.*.timestamp*
 .vitest
 docs/design/carte-fidelite/rive/build/
+
+# API local data (SQLite + logos)
+apps/api/.data/

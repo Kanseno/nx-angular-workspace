@@ -51,6 +51,22 @@
         }
       }
     },
+    "serve-e2e": {
+      "description": "API on a fresh, seeded database in tmp/api-e2e (started by the e2e projects).",
+      "continuous": true,
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node -e \"require('node:fs').rmSync('tmp/api-e2e', { recursive: true, force: true })\" && node dist/apps/api/main.js",
+        "env": {
+          "API_DATA_DIR": "tmp/api-e2e",
+          "PORT": "3000"
+        }
+      },
+      "readyWhen": {
+        "url": "http://localhost:3000/api/health"
+      }
+    },
     "openapi": {
       "description": "Writes libs/api/contract/openapi.json from the Nest decorators (no server).",
       "dependsOn": ["build"],

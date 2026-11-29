@@ -1,0 +1,35 @@
+<div class="page-header">
+  <h1 #heading class="page-title" tabindex="-1">Restaurants</h1>
+  <a class="link-button" routerLink="/restaurants/nouveau">Ajouter</a>
+</div>
+
+<p class="live" aria-live="polite">
+  @if (store.lastError(); as error) {
+  <span class="alert">{{ error }}</span>
+  }
+</p>
+
+@let status = store.status(); @if (status === 'loading' || status === 'idle') {
+<p role="status">Chargement…</p>
+} @else if (status !== 'loaded') {
+<p class="alert" role="alert">{{ status.error }}</p>
+<button type="button" class="retry" (click)="store.load()">Réessayer</button>
+} @else if (store.merchants().length === 0) {
+<p>Aucun restaurant.</p>
+} @else {
+<bo-merchant-table
+  [merchants]="store.merchants()"
+  [pendingIds]="store.pendingIds()"
+  (activeChange)="setActive($event)"
+  (edit)="edit($event)"
+  (delete)="toDelete.set($event)"
+/>
+}
+
+<bo-confirm-dialog
+  [open]="toDelete() !== null"
+  [title]="'Supprimer « ' + (toDelete()?.name ?? '') + ' » ?'"
+  message="Les cartes de fidélité de ce restaurant ne s’afficheront plus. Cette suppression est définitive."
+  (confirmed)="confirmDelete()"
+  (cancelled)="toDelete.set(null)"
+/>

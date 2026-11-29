@@ -1,12 +1,32 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import {
+  MerchantApi,
+  MerchantLookup,
+} from '@nx-angular-workspace/loyalty-card-data-access-merchant';
+import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme/testing';
 import { appRoutes } from './app.routes';
+
+/** Answers like the API seeded with the former mock merchants. */
+const fakeMerchantApi: Pick<MerchantApi, 'findActive' | 'listActive'> = {
+  findActive: async (id: string): Promise<MerchantLookup> =>
+    Object.hasOwn(MOCK_MERCHANT_THEMES, id)
+      ? {
+          status: 'found',
+          theme: MOCK_MERCHANT_THEMES[id as keyof typeof MOCK_MERCHANT_THEMES],
+        }
+      : { status: 'not-found' },
+  listActive: async () => Object.values(MOCK_MERCHANT_THEMES),
+};
 
 describe('App routes', () => {
   async function navigate(url: string): Promise<HTMLElement> {
     TestBed.configureTestingModule({
-      providers: [provideRouter(appRoutes, withComponentInputBinding())],
+      providers: [
+        provideRouter(appRoutes, withComponentInputBinding()),
+        { provide: MerchantApi, useValue: fakeMerchantApi },
+      ],
     });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(url);
@@ -38,6 +58,11 @@ describe('App routes', () => {
 
   it('shows a not-found message for an unknown card token', async () => {
     const el = await navigate('/card/unknown');
+    expect(el.querySelector('h1')?.textContent).toContain('Carte introuvable');
+  });
+
+  it('shows a not-found message for the demo card of an unknown merchant', async () => {
+    const el = await navigate('/card/demo-inconnu');
     expect(el.querySelector('h1')?.textContent).toContain('Carte introuvable');
   });
 

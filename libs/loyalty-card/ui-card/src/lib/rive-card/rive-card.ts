@@ -219,10 +219,10 @@ export class RiveCard {
   /** Fetches the merchant's PNG logo and hands it to the view model; keeps the default on failure. */
   private async loadLogo(
     viewModel: ViewModelInstance,
-    url: string,
+    url: string | null,
   ): Promise<void> {
     const runtime = this.runtime;
-    if (!runtime || url === this.logoUrl) {
+    if (!runtime || !url || url === this.logoUrl) {
       return;
     }
     this.logoUrl = url;

@@ -1,0 +1,70 @@
+<div class="table-wrapper">
+  <table class="merchants">
+    <caption class="visually-hidden">
+      Restaurants
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Logo</th>
+        <th scope="col">Nom</th>
+        <th scope="col">Modèle</th>
+        <th scope="col">Actif</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (merchant of merchants(); track merchant.id) {
+      <tr>
+        <td>
+          @if (merchant.logoUrl) {
+          <img
+            class="logo"
+            [src]="merchant.logoUrl"
+            alt=""
+            width="40"
+            height="40"
+          />
+          } @else {
+          <span class="logo logo--empty" aria-hidden="true">
+            {{ merchant.name.charAt(0) }}
+          </span>
+          }
+        </td>
+        <th scope="row" class="name">{{ merchant.name }}</th>
+        <td>{{ templateLabels[merchant.template] }}</td>
+        <td>
+          <button
+            type="button"
+            role="switch"
+            class="switch"
+            [attr.aria-checked]="merchant.active"
+            [attr.aria-label]="'Actif : ' + merchant.name"
+            [disabled]="isPending(merchant.id)"
+            (click)="
+                activeChange.emit({ id: merchant.id, active: !merchant.active })
+              "
+          >
+            <span class="switch__thumb" aria-hidden="true"></span>
+          </button>
+          <span class="switch__state" aria-hidden="true">
+            {{ merchant.active ? 'Oui' : 'Non' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button type="button" class="button" (click)="edit.emit(merchant.id)">
+            Modifier<span class="visually-hidden"> {{ merchant.name }}</span>
+          </button>
+          <button
+            type="button"
+            class="button button--danger-outline"
+            [disabled]="isPending(merchant.id)"
+            (click)="delete.emit(merchant)"
+          >
+            Supprimer<span class="visually-hidden"> {{ merchant.name }}</span>
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
