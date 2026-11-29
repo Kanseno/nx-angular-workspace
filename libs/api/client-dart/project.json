@@ -1,0 +1,29 @@
+{
+  "name": "api-client-dart",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": ["scope:api", "type:data-access", "platform:dart"],
+  "implicitDependencies": ["api-contract"],
+  "targets": {
+    "generate": {
+      "description": "Regenerates lib/ from libs/api/contract/openapi.json (needs Java 11+).",
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/libs/api/contract/openapi.json",
+        "{workspaceRoot}/openapitools.json",
+        "{projectRoot}/.openapi-generator-ignore",
+        { "externalDependencies": ["@openapitools/openapi-generator-cli"] }
+      ],
+      "outputs": ["{projectRoot}/lib", "{projectRoot}/.openapi-generator"],
+      "options": {
+        "commands": [
+          "rm -rf libs/api/client-dart/lib",
+          "openapi-generator-cli generate -i libs/api/contract/openapi.json -g dart -o libs/api/client-dart --additional-properties=pubName=api_client,pubLibrary=api_client",
+          "tools/nx-flutter/bin/dart format libs/api/client-dart/lib"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

@@ -36,6 +36,7 @@
     "@nx/vitest": "24.1.0",
     "@nx/web": "24.1.0",
     "@nx/webpack": "24.1.0",
+    "@openapitools/openapi-generator-cli": "2.44.0",
     "@playwright/test": "^1.37.0",
     "@schematics/angular": "~22.3.0",
     "@swc-node/register": "1.11.1",
