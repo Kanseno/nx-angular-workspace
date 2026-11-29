@@ -5,6 +5,7 @@ Monorepo Nx 24.1 · Angular 22.3 (standalone, zoneless, OnPush par défaut) · N
 ## Stack & commandes
 
 - App : `apps/shell` (esbuild, SCSS, routing) — e2e : `apps/shell-e2e` (Playwright).
+- App mobile : `apps/mobile` (Flutter iOS + Android, SDK figé dans `.fvmrc`, via FVM). Cibles inférées par le plugin local `tools/nx-flutter` : `lint` (`flutter analyze`), `format`, `test`, `build` (APK), `build-ios`, `run`. Voir la section Flutter du README.
 - Tests unitaires : Vitest via le builder officiel Angular (`@angular/build:unit-test`).
 - `npm start` · `npm run build` · `npm test` · `npm run lint` · `npm run e2e` · `npm run affected`.
 - Toujours passer par Nx (`npx nx <target> <project>`, `npx nx affected -t ...`).

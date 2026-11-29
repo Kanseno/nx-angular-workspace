@@ -1,0 +1,25 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "nx-flutter",
+  "sourceRoot": "tools/nx-flutter/src",
+  "projectType": "library",
+  "tags": ["scope:tooling", "type:util", "platform:node"],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "command": "vitest run --config tools/nx-flutter/vitest.config.mts"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": {
+        "command": "tsc -p tools/nx-flutter/tsconfig.json --noEmit"
+      }
+    }
+  }
+}
