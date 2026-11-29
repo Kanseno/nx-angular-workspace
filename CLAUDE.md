@@ -33,7 +33,11 @@ Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx
 - `type:data-access` — services HTTP, SignalStores, état NgRx.
 - `type:util` — fonctions pures, modèles, helpers.
 - `scope:<domaine>` (ex. `scope:shell`) ou `scope:shared`.
-  Les contraintes sont appliquées par `@nx/enforce-module-boundaries` dans `eslint.config.mjs` (app → feature → ui/data-access → util).
+- `platform:web` (Angular/navigateur), `platform:node` (Nest, outillage Node), `platform:shared` (neutre, ex. le contrat
+  OpenAPI) ou `platform:dart` (Flutter). **Obligatoire** pour toute lib consommée par `shell` (`platform:web`) ou par
+  `api` (`platform:node`) : web et node ne s'importent jamais l'un l'autre.
+  Les contraintes sont appliquées par `@nx/enforce-module-boundaries` dans `eslint.config.mjs` (app → feature → ui/data-access → util,
+  et cloisonnement web ↔ node).
 
 ## Outils MCP disponibles
 

@@ -55,7 +55,12 @@
       "description": "Writes libs/api/contract/openapi.json from the Nest decorators (no server).",
       "dependsOn": ["build"],
       "cache": true,
-      "inputs": ["production", "^production"],
+      "inputs": [
+        "production",
+        "^production",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/.prettierignore"
+      ],
       "outputs": ["{workspaceRoot}/libs/api/contract/openapi.json"],
       "executor": "nx:run-commands",
       "options": {

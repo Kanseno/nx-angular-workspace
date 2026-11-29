@@ -22,8 +22,10 @@
           "transitive": true
         },
         "{projectRoot}/ng-openapi-gen.json",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/.prettierignore",
         {
-          "externalDependencies": ["ng-openapi-gen"]
+          "externalDependencies": ["ng-openapi-gen", "prettier"]
         }
       ],
       "outputs": ["{projectRoot}/src/lib/generated"],
