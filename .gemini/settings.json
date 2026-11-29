@@ -4,6 +4,9 @@
       "type": "stdio",
       "command": "npx",
       "args": ["nx", "mcp"]
+    },
+    "context7": {
+      "httpUrl": "https://mcp.context7.com/mcp"
     }
   },
   "contextFileName": "AGENTS.md"

@@ -37,7 +37,11 @@ Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx
 
 - **nx-mcp** (plugin Nx) : graphe du workspace, générateurs, docs Nx.
 - **angular-cli** (`.mcp.json`) : best practices, recherche dans angular.dev, exemples, migrations zoneless/OnPush.
-- **context7** (utilisateur) : documentation à jour des librairies (NgRx, Playwright, RxJS, ...). L'utiliser avant d'écrire du code sur une API dont on n'est pas sûr.
+- **context7** (serveur distant `https://mcp.context7.com/mcp`, configuré pour Claude Code, Codex, Gemini CLI, OpenCode et Cursor) :
+  documentation à jour des librairies (Angular, Nx, NgRx, Playwright, RxJS, Vitest, ...) via `resolve-library-id` puis `query-docs`.
+  L'utiliser avant d'écrire du code sur une API dont on n'est pas sûr, pour une migration de version ou une option de config,
+  plutôt que de se fier aux données d'entraînement. Fonctionne sans clé (quota limité) ; pour une clé, la définir dans sa
+  config MCP **utilisateur** (jamais dans le dépôt) ou via la variable d'environnement `CONTEXT7_API_KEY`.
 - **playwright** (utilisateur) : piloter un navigateur pour vérifier l'app en vrai.
 
 ## Workflow
