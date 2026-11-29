@@ -47,8 +47,11 @@ Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx
 
 ## Workflow
 
-- Superpowers est installé : brainstorming → writing-plans → TDD → verification-before-completion.
-- Avant de déclarer une tâche terminée : `npx nx affected -t lint test build` doit passer.
+- Conception (nouvelle feature, changement) → skill `dev-flow-design` : brainstorming adapté, plan, création de
+  l'issue via le bot.
+- Exécution depuis une issue, dans un workspace Orca → skill `dev-flow-execute`.
+- Désactivés : TDD, revue de code entre tâches, sous-agent par tâche, worktrees (gérés par Orca).
+- Conservé : avant de déclarer une tâche terminée, `npx nx affected -t lint test build` doit passer.
 
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
