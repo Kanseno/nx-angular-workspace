@@ -40,9 +40,18 @@ describe('LoyaltyCard', () => {
     await render(3);
     const slots = [...el.querySelectorAll('.stamp')];
     expect(slots).toHaveLength(10);
-    expect(
-      slots.map((s) => s.classList.contains('stamp--filled')),
-    ).toEqual([true, true, true, false, false, false, false, false, false, false]);
+    expect(slots.map((s) => s.classList.contains('stamp--filled'))).toEqual([
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
     expect(el.querySelector('.card__stamps')?.getAttribute('aria-hidden')).toBe(
       'true',
     );
@@ -56,9 +65,13 @@ describe('LoyaltyCard', () => {
 
   it('tells how many stamps are left, with singular and plural', async () => {
     await render(3);
-    expect(text('.card__status')).toBe('Encore 7 tampons avant votre récompense');
+    expect(text('.card__status')).toBe(
+      'Encore 7 tampons avant votre récompense',
+    );
     await render(9);
-    expect(text('.card__status')).toBe('Encore 1 tampon avant votre récompense');
+    expect(text('.card__status')).toBe(
+      'Encore 1 tampon avant votre récompense',
+    );
   });
 
   it('announces a completed card', async () => {

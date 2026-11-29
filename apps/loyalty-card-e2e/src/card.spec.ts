@@ -45,7 +45,9 @@ test.describe('loyalty card page', () => {
 
     await page.goto('/card/demo-lumiere');
     const card = page.locator('lc-loyalty-card');
-    await expect(card.getByRole('heading', { name: 'Café Lumière' })).toBeVisible();
+    await expect(
+      card.getByRole('heading', { name: 'Café Lumière' }),
+    ).toBeVisible();
     await expect(card.locator('.card__count')).toHaveText('5/8');
     await expect(card.locator('img')).toHaveAttribute('src', /lumiere\.svg/);
     const lumiereBackground = await card.evaluate(
@@ -54,11 +56,17 @@ test.describe('loyalty card page', () => {
     expect(lumiereBackground).not.toBe(fournilBackground);
   });
 
-  for (const token of ['demo-fournil', 'demo-lumiere', 'demo-fournil-complete']) {
+  for (const token of [
+    'demo-fournil',
+    'demo-lumiere',
+    'demo-fournil-complete',
+  ]) {
     test(`has no WCAG AA violations (${token})`, async ({ page }) => {
       await page.goto(`/card/${token}`);
       await expect(page.locator('lc-loyalty-card')).toBeVisible();
-      const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
+      const results = await new AxeBuilder({ page })
+        .withTags(WCAG_AA)
+        .analyze();
       expect(results.violations).toEqual([]);
     });
   }
@@ -69,7 +77,9 @@ test.describe('static pages', () => {
     test(`${path} renders without WCAG AA violations`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('h1')).toBeVisible();
-      const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
+      const results = await new AxeBuilder({ page })
+        .withTags(WCAG_AA)
+        .analyze();
       expect(results.violations).toEqual([]);
     });
   }

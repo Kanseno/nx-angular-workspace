@@ -15,7 +15,9 @@ describe('App routes', () => {
 
   it('renders the home page', async () => {
     const el = await navigate('/');
-    expect(el.querySelector('h1')?.textContent).toContain('Votre carte fidélité');
+    expect(el.querySelector('h1')?.textContent).toContain(
+      'Votre carte fidélité',
+    );
   });
 
   it('renders a customer card with merchant, reward and stamp count', async () => {
@@ -29,7 +31,9 @@ describe('App routes', () => {
   it('applies the merchant colors to the page', async () => {
     const el = await navigate('/card/demo-lumiere');
     const main = el.querySelector('main') as HTMLElement;
-    expect(main.style.getPropertyValue('--lc-color-background')).toBe('#0d1b28');
+    expect(main.style.getPropertyValue('--lc-color-background')).toBe(
+      '#0d1b28',
+    );
   });
 
   it('shows a not-found message for an unknown card token', async () => {

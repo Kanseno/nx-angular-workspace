@@ -11,13 +11,17 @@
 </header>
 
 <p class="card__progress">
-  <span class="card__count" aria-hidden="true">{{ earned() }}/{{ required() }}</span>
-  <span class="visually-hidden">{{ earned() }} tampons sur {{ required() }}</span>
+  <span class="card__count" aria-hidden="true"
+    >{{ earned() }}/{{ required() }}</span
+  >
+  <span class="visually-hidden"
+    >{{ earned() }} tampons sur {{ required() }}</span
+  >
 </p>
 
 <ol class="card__stamps" aria-hidden="true">
   @for (filled of slots(); track $index) {
-    <li class="stamp" [class.stamp--filled]="filled"></li>
+  <li class="stamp" [class.stamp--filled]="filled"></li>
   }
 </ol>
 
@@ -27,15 +31,7 @@
 </p>
 
 <p class="card__status">
-  @switch (remaining()) {
-    @case (0) {
-      Votre récompense est prête !
-    }
-    @case (1) {
-      Encore 1 tampon avant votre récompense
-    }
-    @default {
-      Encore {{ remaining() }} tampons avant votre récompense
-    }
-  }
+  @switch (remaining()) { @case (0) { Votre récompense est prête ! } @case (1) {
+  Encore 1 tampon avant votre récompense } @default { Encore {{ remaining() }}
+  tampons avant votre récompense } }
 </p>

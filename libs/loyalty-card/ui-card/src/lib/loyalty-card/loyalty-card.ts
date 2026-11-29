@@ -24,12 +24,16 @@ export class LoyaltyCard {
   /** Stamps earned so far; clamped to `[0, theme.stampsRequired]`. */
   readonly stamps = input.required<number>();
 
-  protected readonly cssVars = computed(() => merchantThemeCssVars(this.theme()));
+  protected readonly cssVars = computed(() =>
+    merchantThemeCssVars(this.theme()),
+  );
   protected readonly required = computed(() => this.theme().stampsRequired);
   protected readonly earned = computed(() =>
     Math.min(Math.max(Math.trunc(this.stamps()), 0), this.required()),
   );
-  protected readonly remaining = computed(() => this.required() - this.earned());
+  protected readonly remaining = computed(
+    () => this.required() - this.earned(),
+  );
   protected readonly slots = computed(() =>
     Array.from({ length: this.required() }, (_, i) => i < this.earned()),
   );

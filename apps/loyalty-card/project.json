@@ -4,17 +4,11 @@
   "projectType": "application",
   "prefix": "lc",
   "sourceRoot": "apps/loyalty-card/src",
-  "tags": [
-    "scope:loyalty-card",
-    "type:app",
-    "platform:web"
-  ],
+  "tags": ["scope:loyalty-card", "type:app", "platform:web"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/loyalty-card",
@@ -27,9 +21,7 @@
             "input": "apps/loyalty-card/public"
           }
         ],
-        "styles": [
-          "apps/loyalty-card/src/styles.scss"
-        ],
+        "styles": ["apps/loyalty-card/src/styles.scss"],
         "server": "apps/loyalty-card/src/main.server.ts",
         "ssr": {
           "entry": "apps/loyalty-card/src/server.ts"
@@ -89,9 +81,7 @@
     },
     "serve-ssr": {
       "continuous": true,
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
         "command": "node dist/apps/loyalty-card/server/server.mjs",

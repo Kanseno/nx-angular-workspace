@@ -62,7 +62,11 @@
   &--filled {
     border: 0.1875rem solid var(--lc-color-primary);
     background:
-      radial-gradient(circle, var(--lc-color-on-primary) 0 18%, transparent 19%),
+      radial-gradient(
+        circle,
+        var(--lc-color-on-primary) 0 18%,
+        transparent 19%
+      ),
       var(--lc-color-primary);
   }
 }

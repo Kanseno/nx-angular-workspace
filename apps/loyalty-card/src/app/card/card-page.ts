@@ -20,7 +20,10 @@ import { CustomerCard } from './mock-cards';
     } @else {
       <main class="page page--neutral">
         <h1>Carte introuvable</h1>
-        <p>Ce lien ne correspond à aucune carte. Scannez à nouveau le QR code en caisse.</p>
+        <p>
+          Ce lien ne correspond à aucune carte. Scannez à nouveau le QR code en
+          caisse.
+        </p>
       </main>
     }
   `,
