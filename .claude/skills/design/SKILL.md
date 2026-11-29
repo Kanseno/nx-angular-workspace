@@ -1,14 +1,14 @@
 ---
-name: dev-flow-design
+name: design
 description: Use when starting the design of any new feature or change in this workspace (mobile, web, design, backoffice, api) — wraps superpowers brainstorming and writing-plans, then creates the GitHub issue with the plan.
 ---
 
 # dev-flow — phase conception
 
 Première moitié du processus dev-flow du workspace. Elle s'appuie sur superpowers et produit **une issue GitHub contenant
-le plan**. L'exécution se fait ensuite dans une conversation Orca créée depuis cette issue (skill `dev-flow-execute`).
+le plan**. L'exécution se fait ensuite dans une conversation Orca créée depuis cette issue (skill `execute`).
 
-Annonce : « J'utilise dev-flow-design pour concevoir ce changement. »
+Annonce : « J'utilise design pour concevoir ce changement. »
 
 ## Surcharges de superpowers (priment sur les skills superpowers)
 
@@ -16,7 +16,7 @@ Annonce : « J'utilise dev-flow-design pour concevoir ce changement. »
 - **Pas de TDD dans le plan** : aucune étape « écrire le test qui échoue / le voir échouer ». Une tâche peut contenir des
   tests quand ils ont du sens, sans obligation.
 - **Pas de choix d'exécution** en fin de `writing-plans` (subagent-driven / native) : on le remplace par la création d'issue
-  (étape 5). L'en-tête du plan indique `superpowers:executing-plans` via `dev-flow-execute`.
+  (étape 5). L'en-tête du plan indique `superpowers:executing-plans` via `execute`.
 - **Pas de `requesting-code-review`**, pas de `subagent-driven-development`.
 
 ## Étapes
@@ -62,7 +62,7 @@ Annonce : « J'utilise dev-flow-design pour concevoir ce changement. »
    du fichier tel quel comme corps de l'issue ».
 
 6. **Retour** — attends la réponse avec `orca orchestration check` et donne le lien de l'issue à l'utilisateur, avec
-   un rappel : « Crée la conversation depuis cette issue dans Orca pour lancer l'exécution (dev-flow-execute). »
+   un rappel : « Crée la conversation depuis cette issue dans Orca pour lancer l'exécution (/execute). »
 
    **Si le bot ne répond pas ou échoue** : propose `gh issue create --title … --body-file … --label …` et ne l'exécute
    qu'après confirmation explicite de l'utilisateur. Jamais en silence.
