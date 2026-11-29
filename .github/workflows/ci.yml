@@ -10,9 +10,18 @@ permissions:
   actions: read
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  main:
+  ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Read-write Nx Cloud token (GitHub secret). Unavailable on fork PRs,
+      # which then fall back to the workspace's anonymous (read-only) access.
+      NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,12 +38,14 @@ jobs:
       # Cache node_modules
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
           cache: 'npm'
 
       - run: npm ci
       - run: npx playwright install --with-deps
       - uses: nrwl/nx-set-shas@v5
+
+      - run: npx nx format:check --base="$NX_BASE" --head="$NX_HEAD"
 
       # Prepend any command with "nx record --" to record its logs to Nx Cloud
       # - run: npx nx record -- echo Hello World
