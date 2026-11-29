@@ -34,7 +34,8 @@
         "outputMode": "server",
         "security": {
           "allowedHosts": []
-        }
+        },
+        "allowedCommonJsDependencies": ["@rive-app/canvas"]
       },
       "configurations": {
         "production": {
