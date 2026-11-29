@@ -1,0 +1,56 @@
+<form class="merchant-form" novalidate (submit)="onSubmit($event)">
+  <div class="field">
+    <label class="field__label" [for]="ids.name">Nom du restaurant</label>
+    <input
+      type="text"
+      class="field__input"
+      autocomplete="off"
+      [id]="ids.name"
+      [formField]="merchantForm.name"
+      [attr.aria-describedby]="nameDescribedBy()"
+      [attr.aria-invalid]="nameErrors().length > 0"
+    />
+    <p class="hint" [id]="ids.nameHint">Obligatoire, 80 caractères maximum.</p>
+    @if (nameErrors().length) {
+    <p class="error" [id]="ids.nameError">{{ nameErrors()[0].message }}</p>
+    }
+  </div>
+
+  <fieldset class="field field--choices">
+    <legend class="field__label">Modèle de carte</legend>
+    @for (template of templates; track template[0]) {
+    <label class="choice">
+      <input
+        type="radio"
+        [value]="template[0]"
+        [formField]="merchantForm.template"
+      />
+      {{ template[1] }}
+    </label>
+    }
+  </fieldset>
+
+  @if (mode() === 'edit') {
+  <div class="field">
+    <label class="choice">
+      <input
+        type="checkbox"
+        role="switch"
+        [id]="ids.active"
+        [formField]="merchantForm.active"
+      />
+      Actif (visible sur les cartes)
+    </label>
+  </div>
+  }
+
+  <bo-logo-field [formField]="merchantForm.logo" [currentUrl]="logoUrl()" />
+
+  <div class="actions">
+    <button type="submit" class="button button--primary" [disabled]="saving()">
+      {{ saving() ? 'Enregistrement…' : mode() === 'create' ? 'Créer le
+      restaurant' : 'Enregistrer' }}
+    </button>
+    <ng-content select="[formActions]" />
+  </div>
+</form>

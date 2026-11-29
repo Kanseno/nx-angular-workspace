@@ -33,6 +33,15 @@
       ],
       "@nx-angular-workspace/loyalty-card-data-access-merchant": [
         "./libs/loyalty-card/data-access-merchant/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-data-access-merchants": [
+        "./libs/backoffice/data-access-merchants/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-ui-merchants": [
+        "./libs/backoffice/ui-merchants/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-util-merchants": [
+        "./libs/backoffice/util-merchants/src/index.ts"
       ]
     }
   },

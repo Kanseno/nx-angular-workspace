@@ -1,0 +1,42 @@
+<fieldset class="logo-field">
+  <legend class="logo-field__legend">
+    Logo <span class="hint">(facultatif)</span>
+  </legend>
+  <div class="logo-field__row">
+    <div class="logo-field__preview">
+      @if (previewUrl(); as url) {
+      <img [src]="url" alt="Aperçu du logo" width="64" height="64" />
+      } @else {
+      <span class="logo-field__empty">Aucun logo</span>
+      }
+    </div>
+    <div class="logo-field__controls">
+      <label class="logo-field__label" [for]="inputId">
+        {{ hasLogo() ? 'Remplacer le logo' : 'Choisir un logo' }}
+      </label>
+      <input
+        #fileInput
+        type="file"
+        class="logo-field__input"
+        [id]="inputId"
+        [accept]="accept"
+        [attr.aria-describedby]="describedBy()"
+        [attr.aria-invalid]="errors().length > 0"
+        (change)="onFileChange($event)"
+      />
+      <p class="hint" [id]="hintId">PNG, JPEG ou WebP, 1 Mo maximum.</p>
+      @if (hasLogo()) {
+      <button type="button" class="button" (click)="remove()">
+        Retirer le logo
+      </button>
+      } @if (canRestore()) {
+      <button type="button" class="button" (click)="restore()">
+        Garder le logo actuel
+      </button>
+      }
+    </div>
+  </div>
+  @if (errors().length) {
+  <p class="error" [id]="errorId">{{ errors()[0].message }}</p>
+  }
+</fieldset>
