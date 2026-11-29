@@ -27,3 +27,12 @@
 .page__footer a {
   color: inherit;
 }
+
+.page__added {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--lc-color-primary, var(--lc-page-text));
+  color: var(--lc-color-on-primary, var(--lc-page-background));
+  font-weight: 600;
+}

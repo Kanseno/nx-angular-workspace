@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { RESPONSE_INIT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
@@ -5,6 +6,7 @@ import {
   convertToParamMap,
   Params,
 } from '@angular/router';
+import { Api, CardDto } from '@nx-angular-workspace/api-client-ts';
 import {
   MerchantApi,
   MerchantLookup,
@@ -13,11 +15,16 @@ import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-th
 import { CardResolution } from './card-resolution';
 import { cardResolver } from './card.resolver';
 
+const API_TOKEN = '3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b';
+
 describe('cardResolver', () => {
   let findActive: ReturnType<
     typeof vi.fn<(id: string) => Promise<MerchantLookup>>
   >;
   let listActive: ReturnType<typeof vi.fn>;
+  let invoke: ReturnType<
+    typeof vi.fn<(...args: unknown[]) => Promise<CardDto>>
+  >;
 
   beforeEach(() => {
     findActive = vi.fn(async (id: string): Promise<MerchantLookup> => ({
@@ -25,6 +32,11 @@ describe('cardResolver', () => {
       theme: { ...MOCK_MERCHANT_THEMES.fournil, id },
     }));
     listActive = vi.fn(async () => Object.values(MOCK_MERCHANT_THEMES));
+    invoke = vi.fn(async () => ({
+      token: API_TOKEN,
+      merchantId: 'fournil',
+      stamps: 4,
+    }));
   });
 
   async function resolve(
@@ -36,6 +48,7 @@ describe('cardResolver', () => {
       providers: [
         { provide: RESPONSE_INIT, useValue: responseInit },
         { provide: MerchantApi, useValue: { findActive, listActive } },
+        { provide: Api, useValue: { invoke } },
       ],
     });
     const route = {
@@ -61,6 +74,48 @@ describe('cardResolver', () => {
       demoThemes: [],
     });
     expect(listActive).not.toHaveBeenCalled();
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it('resolves a card stored by the API, themed by its merchant', async () => {
+    const resolution = await resolve(API_TOKEN);
+
+    expect(invoke).toHaveBeenCalledWith(expect.anything(), {
+      token: API_TOKEN,
+    });
+    expect(findActive).toHaveBeenCalledWith('fournil');
+    expect(resolution).toEqual({
+      status: 'found',
+      card: {
+        token: API_TOKEN,
+        stamps: 4,
+        theme: { ...MOCK_MERCHANT_THEMES.fournil, id: 'fournil' },
+      },
+      demoThemes: [],
+    });
+  });
+
+  it('answers not-found and 404 for a card unknown to the API', async () => {
+    invoke.mockRejectedValue(
+      new HttpErrorResponse({ status: 404, statusText: 'Not Found' }),
+    );
+    const responseInit: ResponseInit = {};
+
+    expect(await resolve(API_TOKEN, responseInit)).toEqual({
+      status: 'not-found',
+    });
+    expect(responseInit.status).toBe(404);
+    expect(findActive).not.toHaveBeenCalled();
+  });
+
+  it('answers unavailable and 503 when the cards API cannot be reached', async () => {
+    invoke.mockRejectedValue(new HttpErrorResponse({ status: 0 }));
+    const responseInit: ResponseInit = {};
+
+    expect(await resolve(API_TOKEN, responseInit)).toEqual({
+      status: 'unavailable',
+    });
+    expect(responseInit.status).toBe(503);
   });
 
   it('keeps the stamps of explicit mock cards', async () => {
@@ -100,6 +155,7 @@ describe('cardResolver', () => {
     expect(await resolve('abc', responseInit)).toEqual({ status: 'not-found' });
     expect(responseInit.status).toBe(404);
     expect(findActive).not.toHaveBeenCalled();
+    expect(invoke).not.toHaveBeenCalled();
   });
 
   it('answers unavailable and 503 when the API cannot be reached', async () => {
