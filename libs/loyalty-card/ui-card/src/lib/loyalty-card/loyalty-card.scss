@@ -1,0 +1,102 @@
+// Mobile-first: sized for a 390px viewport, widened from 40rem up.
+:host {
+  display: grid;
+  gap: 1.25rem;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  padding: 1.5rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--lc-color-surface);
+  color: var(--lc-color-on-surface);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 18%);
+
+  @media (min-width: 40rem) {
+    max-inline-size: 30rem;
+    padding: 2rem;
+  }
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.card__logo {
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+.card__merchant {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.card__progress {
+  margin: 0;
+}
+
+.card__count {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.card__stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stamp {
+  aspect-ratio: 1;
+  border: 0.1875rem dashed var(--lc-color-stamp-empty);
+  border-radius: 50%;
+
+  &--filled {
+    border: 0.1875rem solid var(--lc-color-primary);
+    background:
+      radial-gradient(circle, var(--lc-color-on-primary) 0 18%, transparent 19%),
+      var(--lc-color-primary);
+  }
+}
+
+.card__reward {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--lc-color-primary);
+  color: var(--lc-color-on-primary);
+}
+
+.card__reward-label {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card__reward-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.card__status {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

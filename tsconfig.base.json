@@ -18,7 +18,14 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "noPropertyAccessFromIndexSignature": true,
-    "paths": {}
+    "paths": {
+      "@nx-angular-workspace/loyalty-card-util-theme": [
+        "./libs/loyalty-card/util-theme/src/index.ts"
+      ],
+      "@nx-angular-workspace/loyalty-card-ui-card": [
+        "./libs/loyalty-card/ui-card/src/index.ts"
+      ]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

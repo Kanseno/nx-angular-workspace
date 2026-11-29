@@ -1,0 +1,7 @@
+{
+  "name": "@nx-angular-workspace/loyalty-card-util-theme",
+  "version": "0.0.1",
+  "peerDependencies": {},
+  "sideEffects": false,
+  "private": true
+}

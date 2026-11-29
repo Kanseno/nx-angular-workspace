@@ -1,0 +1,108 @@
+{
+  "name": "loyalty-card",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "lc",
+  "sourceRoot": "apps/loyalty-card/src",
+  "tags": [
+    "scope:loyalty-card",
+    "type:app",
+    "platform:web"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/loyalty-card",
+        "browser": "apps/loyalty-card/src/main.ts",
+        "tsConfig": "apps/loyalty-card/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/loyalty-card/public"
+          }
+        ],
+        "styles": [
+          "apps/loyalty-card/src/styles.scss"
+        ],
+        "server": "apps/loyalty-card/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/loyalty-card/src/server.ts"
+        },
+        "outputMode": "server",
+        "security": {
+          "allowedHosts": []
+        }
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4300
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "loyalty-card:build:production"
+        },
+        "development": {
+          "buildTarget": "loyalty-card:build:development"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false
+      }
+    },
+    "serve-ssr": {
+      "continuous": true,
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node dist/apps/loyalty-card/server/server.mjs",
+        "env": {
+          "PORT": "4300",
+          "NG_ALLOWED_HOSTS": "localhost"
+        }
+      },
+      "readyWhen": {
+        "url": "http://localhost:4300/"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.page {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.5rem;
+  min-block-size: 100dvh;
+  padding: 1.5rem 1rem;
+  background: var(--lc-color-background, var(--lc-page-background));
+  color: var(--lc-color-on-surface, var(--lc-page-text));
+
+  @media (min-width: 40rem) {
+    align-content: center;
+    padding: 3rem 2rem;
+  }
+
+  &--neutral {
+    justify-items: start;
+    max-inline-size: 36rem;
+    margin-inline: auto;
+  }
+}
+
+.page__footer a {
+  color: inherit;
+}

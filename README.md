@@ -8,6 +8,30 @@
 
 🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
 
+## Carte fidélité (app web publique, SSR/SSG)
+
+App Angular `apps/loyalty-card` (tags `scope:loyalty-card`, `type:app`, `platform:web`) : le client scanne un QR code en
+caisse et arrive sur sa carte. Le code de la carte vit dans des libs :
+
+- `libs/loyalty-card/util-theme` : modèle `MerchantTheme`, conversion en variables CSS `--lc-color-*`, calcul de
+  contraste WCAG, thèmes de démo.
+- `libs/loyalty-card/ui-card` : composant de présentation `<lc-loyalty-card [theme] [stamps]>`.
+
+Rendu par route (`apps/loyalty-card/src/app/app.routes.server.ts`) : `/` et `/mentions-legales` sont prérendus au build
+(SSG) ; `/card/:token` est rendu par le serveur à chaque requête (SSR), un token inconnu répond 404.
+Données de démo (en attendant l'API) : `/card/demo-fournil`, `/card/demo-lumiere`, `/card/demo-fournil-complete`.
+
+```sh
+npx nx serve loyalty-card         # dev (SSR inclus), http://localhost:4300
+npx nx build loyalty-card         # dist/apps/loyalty-card/{browser,server}
+npx nx serve-ssr loyalty-card     # serveur Node de production, http://localhost:4300
+npx nx e2e loyalty-card-e2e       # Playwright (390x844 + desktop, contrôle axe WCAG AA)
+```
+
+En production, le serveur n'accepte que les hôtes déclarés (protection SSRF d'Angular SSR) : définir
+`NG_ALLOWED_HOSTS=<domaine>` (liste séparée par des virgules) et `PORT`, puis lancer
+`node dist/apps/loyalty-card/server/server.mjs`.
+
 ## Flutter (app mobile iOS + Android)
 
 L'app mobile `apps/mobile` est un projet Flutter piloté par Nx grâce au plugin local

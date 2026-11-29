@@ -1,0 +1,31 @@
+{
+  "name": "loyalty-card-ui-card",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/loyalty-card/ui-card/src",
+  "prefix": "lc",
+  "projectType": "library",
+  "tags": ["scope:loyalty-card", "type:ui", "platform:web"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/loyalty-card/ui-card/ng-package.json",
+        "tsConfig": "libs/loyalty-card/ui-card/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/loyalty-card/ui-card/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
