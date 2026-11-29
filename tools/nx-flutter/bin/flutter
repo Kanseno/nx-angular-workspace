@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Runs the Flutter (or Dart) CLI pinned by the nearest .fvmrc.
+# - Uses FVM when installed (local dev), unless NX_FLUTTER_NO_FVM is set.
+# - Otherwise uses the CLI from PATH (CI) and fails if its version differs.
+# The command string stays identical locally and in CI, so Nx task hashes match.
+set -euo pipefail
+
+tool="$(basename "$0")"
+
+find_fvmrc() {
+  local dir="$PWD"
+  while :; do
+    if [ -f "$dir/.fvmrc" ]; then
+      echo "$dir/.fvmrc"
+      return 0
+    fi
+    [ "$dir" = "/" ] && return 1
+    dir="$(dirname "$dir")"
+  done
+}
+
+if ! fvmrc="$(find_fvmrc)"; then
+  echo "nx-flutter: no .fvmrc found from $PWD upwards" >&2
+  exit 1
+fi
+
+expected="$(sed -n 's/.*"flutter"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$fvmrc" | head -n 1)"
+if [ -z "$expected" ]; then
+  echo "nx-flutter: no \"flutter\" version in $fvmrc" >&2
+  exit 1
+fi
+
+if [ -z "${NX_FLUTTER_NO_FVM:-}" ] && command -v fvm >/dev/null 2>&1; then
+  exec fvm "$tool" "$@"
+fi
+
+if ! command -v flutter >/dev/null 2>&1; then
+  echo "nx-flutter: neither fvm nor flutter found in PATH (expected Flutter $expected, see $fvmrc)" >&2
+  exit 1
+fi
+
+found="$(flutter --version --machine 2>/dev/null | sed -n 's/.*"frameworkVersion"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+if [ "$found" != "$expected" ]; then
+  echo "nx-flutter: expected Flutter $expected, found ${found:-unknown} (see $fvmrc)" >&2
+  exit 1
+fi
+
+exec "$tool" "$@"
