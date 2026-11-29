@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carte de fidélité — prototype</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./loyalty.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+  Prototype autonome (sans le runtime du canevas). Même CSS et même logique que canvas/Main.dc.html.
+  Paramètres d'URL (tous facultatifs) :
+    ?dir=premium|craft  &merchant=nonna|mistral|kumo
+    &step=live|creating|first|progress|newstamp|victory|reward|fresh  (≠ live : écran figé, sans barre de démo)
+-->
+    <div id="app"></div>
+    <script>
+      (function () {
+        'use strict';
+
+        var MERCHANTS = {
+          nonna: {
+            id: 'nonna',
+            label: 'Nonna',
+            name: 'Pizzeria Nonna Lucia',
+            short: 'NL',
+            reward: '1 pizza offerte',
+            rewardYour: 'votre pizza offerte',
+            one: 'une pizza',
+            many: 'pizzas',
+          },
+          mistral: {
+            id: 'mistral',
+            label: 'Mistral',
+            name: 'Café Mistral',
+            short: 'CM',
+            reward: '1 boisson offerte',
+            rewardYour: 'votre boisson offerte',
+            one: 'un café',
+            many: 'cafés',
+          },
+          kumo: {
+            id: 'kumo',
+            label: 'Kumo',
+            name: 'Ramen Kumo',
+            short: 'RK',
+            reward: '1 bol offert',
+            rewardYour: 'votre bol offert',
+            one: 'un bol',
+            many: 'bols',
+          },
+        };
+        var PRESETS = {
+          live: { stamps: 6 },
+          creating: { stamps: 0, creating: true },
+          first: { stamps: 1, lastAdded: 0, sheet: true },
+          progress: { stamps: 6 },
+          newstamp: { stamps: 7, lastAdded: 6, toast: '+1 coche · 7 sur 10' },
+          victory: { stamps: 10, phase: 'victory', winSheet: true },
+          reward: { stamps: 10, phase: 'reward' },
+          fresh: { stamps: 0, completed: 1, toast: 'Nouvelle carte démarrée' },
+        };
+        var TOTAL = 10;
+
+        var q = new URLSearchParams(location.search);
+        var step = PRESETS[q.get('step')] ? q.get('step') : 'live';
+        var frozen = step !== 'live';
+        var reduced = false;
+        try {
+          reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (e) {}
+
+        var state = Object.assign(
+          {
+            phase: 'card',
+            stamps: 6,
+            lastAdded: -1,
+            creating: false,
+            bump: false,
+            sheet: false,
+            winSheet: false,
+            toast: null,
+            completed: 0,
+            px: 0.5,
+            py: 0.5,
+            tracking: false,
+            dir: q.get('dir') === 'craft' ? 'craft' : 'premium',
+            merchant: MERCHANTS[q.get('merchant')]
+              ? q.get('merchant')
+              : 'nonna',
+          },
+          PRESETS[step],
+        );
+
+        var timers = [];
+        function later(fn, ms) {
+          timers.push(setTimeout(fn, ms));
+        }
+        function clearTimers() {
+          timers.forEach(clearTimeout);
+          timers = [];
+        }
+        function set(patch) {
+          Object.assign(state, patch);
+          render();
+        }
+        function esc(s) {
+          return String(s).replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+          });
+        }
+
+        var actions = {
+          scan: function () {
+            if (
+              state.phase !== 'card' ||
+              state.stamps >= TOTAL ||
+              state.creating
+            )
+              return;
+            clearTimers();
+            var n = state.stamps + 1;
+            set({
+              stamps: n,
+              lastAdded: n - 1,
+              bump: true,
+              sheet: false,
+              toast: n < TOTAL ? '+1 coche · ' + n + ' sur 10' : '10 sur 10 !',
+            });
+            later(function () {
+              set({ bump: false });
+            }, 700);
+            later(function () {
+              set({ lastAdded: -1 });
+            }, 1300);
+            if (n === TOTAL) {
+              later(function () {
+                set({ phase: 'victory', winSheet: false, toast: null });
+              }, 900);
+              later(function () {
+                set({ winSheet: true });
+              }, 2700);
+            } else {
+              later(function () {
+                set({ toast: null });
+              }, 2400);
+            }
+          },
+          firstVisit: function () {
+            clearTimers();
+            set({
+              phase: 'card',
+              stamps: 0,
+              lastAdded: -1,
+              creating: false,
+              bump: false,
+              sheet: false,
+              winSheet: false,
+              toast: null,
+              completed: 0,
+            });
+            later(function () {
+              set({ creating: true });
+            }, 40);
+            later(function () {
+              set({ creating: false });
+            }, 1800);
+            later(function () {
+              set({
+                stamps: 1,
+                lastAdded: 0,
+                bump: true,
+                toast: 'Première coche !',
+              });
+            }, 2000);
+            later(function () {
+              set({ bump: false });
+            }, 2700);
+            later(function () {
+              set({ lastAdded: -1 });
+            }, 3300);
+            later(function () {
+              set({ toast: null, sheet: true });
+            }, 3600);
+          },
+          claim: function () {
+            clearTimers();
+            set({ phase: 'reward', winSheet: false, toast: null });
+          },
+          postpone: function () {
+            clearTimers();
+            set({ phase: 'card', winSheet: false });
+          },
+          validate: function () {
+            clearTimers();
+            set({
+              phase: 'card',
+              stamps: 0,
+              lastAdded: -1,
+              completed: state.completed + 1,
+              creating: false,
+              toast: 'Nouvelle carte démarrée',
+            });
+            later(function () {
+              set({ creating: true });
+            }, 40);
+            later(function () {
+              set({ creating: false });
+            }, 1800);
+            later(function () {
+              set({ toast: null });
+            }, 3000);
+          },
+          reset: function () {
+            clearTimers();
+            set({
+              phase: 'card',
+              stamps: 6,
+              lastAdded: -1,
+              creating: false,
+              bump: false,
+              sheet: false,
+              winSheet: false,
+              toast: null,
+              completed: 0,
+            });
+          },
+          dismissSheet: function () {
+            set({ sheet: false });
+          },
+          dir: function (el) {
+            set({ dir: el.dataset.value });
+          },
+          merchant: function (el) {
+            set({ merchant: el.dataset.value });
+          },
+        };
+
+        function view() {
+          var s = state,
+            m = MERCHANTS[s.merchant],
+            craft = s.dir === 'craft';
+          var n = Math.max(0, Math.min(TOTAL, s.stamps)),
+            remaining = TOTAL - n;
+          var isVictory = s.phase === 'victory',
+            isReward = s.phase === 'reward',
+            creating = !!s.creating;
+
+          var px = s.px,
+            py = s.py,
+            active = s.tracking;
+          if (frozen) {
+            px = 0.68;
+            py = 0.3;
+            active = true;
+          }
+          var rx = active ? (0.5 - py) * 18 : 0,
+            ry = active ? (px - 0.5) * 24 : 0,
+            sc = s.tracking ? 1.02 : 1;
+          var glareA = active ? (craft ? 0.55 : 0.38) : craft ? 0.22 : 0.1;
+          var pos = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+
+          var headline, subline;
+          if (creating) {
+            headline = 'Création de votre carte…';
+            subline = 'Bienvenue chez ' + m.name + ' !';
+          } else if (n === 0 && s.completed > 0) {
+            headline = 'Nouvelle carte, c’est reparti';
+            subline =
+              'Votre prochaine coche arrive avec votre prochaine commande.';
+          } else if (n === 0) {
+            headline = 'Votre carte est prête';
+            subline = 'Commandez pour obtenir votre première coche.';
+          } else if (n < TOTAL) {
+            headline = n + (n > 1 ? ' coches' : ' coche') + ' sur ' + TOTAL;
+            subline =
+              remaining === 1
+                ? 'Plus qu’' + m.one + ' avant ' + m.rewardYour + ' !'
+                : 'Plus que ' +
+                  remaining +
+                  ' ' +
+                  m.many +
+                  ' avant ' +
+                  m.rewardYour +
+                  '.';
+          } else {
+            headline = 'Carte complète !';
+            subline = m.reward + ' vous attend.';
+          }
+
+          var stamps = '';
+          for (var i = 0; i < TOTAL; i++) {
+            var filled = i < n,
+              cls =
+                'stamp' +
+                (filled ? ' filled' : '') +
+                (filled && i === s.lastAdded ? ' new' : '') +
+                (frozen && creating && i >= 5 ? ' pending' : '');
+            var delay = creating ? 650 + i * 70 : isVictory ? 900 + i * 70 : 0;
+            var rot = craft ? ((i * 37) % 17) - 8 : 0;
+            var inner =
+              i === TOTAL - 1
+                ? '<svg class="gift" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg>'
+                : '<span class="num" aria-hidden="true">' + (i + 1) + '</span>';
+            stamps +=
+              '<div class="' +
+              cls +
+              '" style="animation-delay:' +
+              delay +
+              'ms">' +
+              inner +
+              '<span class="burst" aria-hidden="true"></span><span class="splat a"></span><span class="splat b"></span><span class="splat c"></span><span class="splat d"></span>' +
+              '<span class="mark" aria-hidden="true"><span class="mark-rot" style="transform:rotate(' +
+              rot +
+              'deg)"><svg viewBox="0 0 48 48"><circle class="ring" cx="24" cy="24" r="23"></circle><circle class="disk" cx="24" cy="24" r="19.5"></circle><path d="M15 24.5l6 6 12-13"></path></svg></span></span></div>';
+          }
+
+          var floatCls = [
+            creating && 'creating',
+            s.bump && 'bump',
+            isVictory && 'win',
+            n === TOTAL && 'complete',
+          ]
+            .filter(Boolean)
+            .join(' ');
+          var cardCls = [s.tracking && 'tracking', active && 'active']
+            .filter(Boolean)
+            .join(' ');
+
+          var main =
+            '<header class="lc-header"><div class="lc-logo" aria-hidden="true">' +
+            m.short +
+            '</div><div><p class="lc-merchant">' +
+            esc(m.name) +
+            '</p><p class="lc-sub">Carte de fidélité</p></div>' +
+            (s.completed > 0
+              ? '<span class="lc-chip">' +
+                s.completed +
+                (s.completed > 1 ? ' cartes complétées' : ' carte complétée') +
+                '</span>'
+              : '') +
+            '</header>';
+
+          if (isReward) {
+            main +=
+              '<section class="reward" aria-labelledby="reward-title"><p class="eyebrow">Votre récompense</p><h1 class="reward-title" id="reward-title">' +
+              esc(m.reward) +
+              '</h1>' +
+              '<div class="ticket"><p class="ticket-label">Code à présenter</p><p class="ticket-code">R-4827</p><p class="ticket-note">Montrez cet écran au comptoir. Le commerçant valide la récompense depuis sa caisse.</p><p class="waiting"><span class="dot" aria-hidden="true"></span>En attente de validation</p></div></section>';
+          } else {
+            main +=
+              '<div class="lc-stage"><div class="card-float ' +
+              floatCls +
+              '"><div class="card ' +
+              cardCls +
+              '" data-card style="transform:rotateX(' +
+              rx.toFixed(2) +
+              'deg) rotateY(' +
+              ry.toFixed(2) +
+              'deg) scale(' +
+              sc +
+              ')">' +
+              '<div class="sheen" style="background-position:' +
+              pos +
+              '" aria-hidden="true"></div>' +
+              '<div class="card-top"><div><p class="card-name">' +
+              esc(m.name) +
+              '</p><p class="card-reward">10 coches = ' +
+              esc(m.reward) +
+              '</p></div><p class="card-count" aria-hidden="true">' +
+              n +
+              '<small> / 10</small></p></div>' +
+              '<div class="stamps" role="img" aria-label="' +
+              n +
+              ' coches obtenues sur ' +
+              TOTAL +
+              '">' +
+              stamps +
+              '</div>' +
+              '<div class="glare" style="background:radial-gradient(circle at ' +
+              pos +
+              ', rgba(255,255,255,' +
+              glareA +
+              ') 0%, rgba(255,255,255,0) 58%)" aria-hidden="true"></div>' +
+              '<div class="sweep" aria-hidden="true"></div><div class="paint" aria-hidden="true"></div></div></div></div>' +
+              '<section class="lc-progress"><h1>' +
+              esc(headline) +
+              '</h1><p>' +
+              esc(subline) +
+              '</p>' +
+              (n === TOTAL && s.phase === 'card'
+                ? '<button class="btn btn-primary" type="button" data-action="claim">Utiliser ma récompense</button>'
+                : '') +
+              '</section>' +
+              '<section class="lc-info" aria-label="Comment ça marche"><div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="4" height="4" rx="0.5"></rect><rect x="13" y="13" width="4" height="4" rx="0.5"></rect><path d="M13 7h4v4"></path><path d="M7 17v-4h4"></path></svg><p><strong>1 commande = 1 coche</strong>Scannez le QR code présenté au comptoir après chaque commande.</p></div></section>';
+          }
+
+          // Trois emplacements fixes (display:contents) pour que l'ordre des nœuds reste stable entre deux rendus.
+          var slotConfetti = '',
+            slotWin = '',
+            slotSheet = '';
+          if (isVictory) {
+            var pal = craft
+              ? [
+                  'var(--ink)',
+                  'var(--accent)',
+                  '#FBF6EC',
+                  'var(--brand)',
+                  '#2B211A',
+                ]
+              : [
+                  'var(--accent)',
+                  '#FFFFFF',
+                  '#FF6FA5',
+                  '#6FE3D4',
+                  'var(--brand)',
+                ];
+            var cf = '';
+            for (var k = 0; k < 32; k++) {
+              cf +=
+                '<span class="cf" style="left:' +
+                ((k * 37 + 7) % 100) +
+                '%;top:' +
+                (6 + ((k * 29) % 62)) +
+                '%;width:' +
+                (6 + (k % 3) * 2) +
+                'px;background:' +
+                pal[k % pal.length] +
+                ';animation-delay:' +
+                ((k * 53) % 900) +
+                'ms;transform:rotate(' +
+                ((k * 47) % 360) +
+                'deg)"></span>';
+            }
+            slotConfetti =
+              '<div class="confetti" aria-hidden="true">' + cf + '</div>';
+          }
+          if (s.winSheet && isVictory) {
+            slotWin =
+              '<div class="overlay"><div class="sheet win-sheet" role="dialog" aria-modal="true" aria-labelledby="win-title"><div class="sheet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path></svg></div>' +
+              '<h2 id="win-title">Carte complète !</h2><p>' +
+              esc(m.reward) +
+              ' vous attend chez ' +
+              esc(m.name) +
+              '. Merci pour votre fidélité.</p>' +
+              '<div class="sheet-actions"><button class="btn btn-primary" type="button" data-action="claim">Utiliser ma récompense</button><button class="btn btn-ghost" type="button" data-action="postpone">Plus tard</button></div></div></div>';
+          }
+          if (s.sheet && !isReward) {
+            slotSheet =
+              '<div class="overlay"><form class="sheet" role="dialog" aria-modal="true" aria-labelledby="sec-title" data-form="secure"><div class="sheet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></div>' +
+              '<h2 id="sec-title">Gardez votre carte en sécurité</h2><p>Votre carte est enregistrée sur ce téléphone. Ajoutez un contact pour la retrouver si vous changez d’appareil.</p>' +
+              '<div class="field"><label for="sec-contact">Téléphone ou e-mail</label><input id="sec-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="ex. 06 12 34 56 78"></div>' +
+              '<div class="sheet-actions"><button class="btn btn-primary" type="submit">Sécuriser ma carte</button><button class="btn btn-ghost" type="button" data-action="dismissSheet">Plus tard</button></div></form></div>';
+          }
+          var slot = function (html) {
+            return '<div style="display:contents">' + html + '</div>';
+          };
+          var overlays = slot(slotConfetti) + slot(slotWin) + slot(slotSheet);
+
+          var demo = '';
+          if (!frozen) {
+            var seg = function (items, cur, act) {
+              return items
+                .map(function (it) {
+                  return (
+                    '<button type="button" aria-pressed="' +
+                    (it[0] === cur) +
+                    '" data-action="' +
+                    act +
+                    '" data-value="' +
+                    it[0] +
+                    '">' +
+                    it[1] +
+                    '</button>'
+                  );
+                })
+                .join('');
+            };
+            demo =
+              '<div class="demo" role="region" aria-label="Contrôles de démonstration"><div class="demo-row"><span class="demo-tag">Démo</span>' +
+              (isReward
+                ? '<button class="demo-btn primary" type="button" data-action="validate">Simuler la validation du commerçant</button>'
+                : '<button class="demo-btn primary" type="button" data-action="scan"' +
+                  (n >= TOTAL || creating || s.phase !== 'card'
+                    ? ' disabled'
+                    : '') +
+                  '>Simuler un scan</button>' +
+                  '<button class="demo-btn" type="button" data-action="firstVisit">1ʳᵉ visite</button>' +
+                  '<button class="demo-btn icon" type="button" data-action="reset" aria-label="Réinitialiser la démo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button>') +
+              '</div><div class="demo-row"><div class="seg" role="group" aria-label="Direction visuelle">' +
+              seg(
+                [
+                  ['premium', 'Premium'],
+                  ['craft', 'Artisanale'],
+                ],
+                s.dir,
+                'dir',
+              ) +
+              '</div><div class="seg" role="group" aria-label="Commerce">' +
+              seg(
+                [
+                  ['nonna', 'Nonna'],
+                  ['mistral', 'Mistral'],
+                  ['kumo', 'Kumo'],
+                ],
+                s.merchant,
+                'merchant',
+              ) +
+              '</div></div></div>';
+          }
+
+          var live = s.toast
+            ? s.toast + '. ' + headline
+            : headline + '. ' + subline;
+          return (
+            '<div class="lc dir-' +
+            (craft ? 'craft' : 'premium') +
+            ' m-' +
+            m.id +
+            (frozen ? ' frozen' : '') +
+            '" style="min-height:100vh">' +
+            '<div class="lc-body"><p class="sr-only" aria-live="polite">' +
+            esc(live) +
+            '</p>' +
+            '<div style="display:contents">' +
+            (s.toast
+              ? '<div class="toast" aria-hidden="true">' +
+                esc(s.toast) +
+                '</div>'
+              : '') +
+            '</div>' +
+            '<main class="lc-main">' +
+            main +
+            '</main>' +
+            overlays +
+            '</div>' +
+            demo +
+            '</div>'
+          );
+        }
+
+        // Rendu par « morphing » : on met à jour le DOM existant au lieu de le remplacer,
+        // pour que les animations CSS en cours ne redémarrent pas à chaque changement d'état.
+        var app = document.getElementById('app');
+        function morph(from, to) {
+          if (from.nodeType !== to.nodeType || from.nodeName !== to.nodeName) {
+            from.replaceWith(to);
+            return;
+          }
+          if (from.nodeType === 3) {
+            if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue;
+            return;
+          }
+          if (from.nodeType !== 1) return;
+          var i, a;
+          for (i = from.attributes.length - 1; i >= 0; i--) {
+            a = from.attributes[i].name;
+            if (!to.hasAttribute(a)) from.removeAttribute(a);
+          }
+          for (i = 0; i < to.attributes.length; i++) {
+            a = to.attributes[i];
+            if (from.getAttribute(a.name) !== a.value)
+              from.setAttribute(a.name, a.value);
+          }
+          if (from.tagName === 'INPUT') return;
+          var fk = Array.prototype.slice.call(from.childNodes),
+            tk = Array.prototype.slice.call(to.childNodes);
+          for (i = 0; i < tk.length; i++) {
+            if (i < fk.length) morph(fk[i], tk[i]);
+            else from.appendChild(tk[i]);
+          }
+          for (i = tk.length; i < fk.length; i++) fk[i].remove();
+        }
+        function render() {
+          var tpl = document.createElement('template');
+          tpl.innerHTML = view();
+          var next = tpl.content.firstElementChild;
+          if (app.firstElementChild) morph(app.firstElementChild, next);
+          else app.appendChild(next);
+        }
+        function renderTilt() {
+          var card = app.querySelector('[data-card]');
+          if (!card) return render();
+          var s = state,
+            craft = s.dir === 'craft';
+          var rx = s.tracking ? (0.5 - s.py) * 18 : 0,
+            ry = s.tracking ? (s.px - 0.5) * 24 : 0;
+          var pos =
+            (s.px * 100).toFixed(1) + '% ' + (s.py * 100).toFixed(1) + '%';
+          var a = s.tracking ? (craft ? 0.55 : 0.38) : craft ? 0.22 : 0.1;
+          card.classList.toggle('tracking', s.tracking);
+          card.classList.toggle('active', s.tracking);
+          card.style.transform =
+            'rotateX(' +
+            rx.toFixed(2) +
+            'deg) rotateY(' +
+            ry.toFixed(2) +
+            'deg) scale(' +
+            (s.tracking ? 1.02 : 1) +
+            ')';
+          card.querySelector('.sheen').style.backgroundPosition = pos;
+          card.querySelector('.glare').style.background =
+            'radial-gradient(circle at ' +
+            pos +
+            ', rgba(255,255,255,' +
+            a +
+            ') 0%, rgba(255,255,255,0) 58%)';
+        }
+
+        app.addEventListener('click', function (e) {
+          var el = e.target.closest('[data-action]');
+          if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+        });
+        app.addEventListener('submit', function (e) {
+          if (e.target.dataset.form === 'secure') {
+            e.preventDefault();
+            set({ sheet: false, toast: 'Carte sécurisée' });
+            later(function () {
+              set({ toast: null });
+            }, 2200);
+          }
+        });
+
+        var raf = 0;
+        function onMove(e) {
+          if (frozen || reduced) return;
+          var card = e.target.closest && e.target.closest('[data-card]');
+          if (!card) return;
+          var r = card.parentElement.getBoundingClientRect();
+          state.px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+          state.py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+          state.tracking = true;
+          if (!raf)
+            raf = requestAnimationFrame(function () {
+              raf = 0;
+              renderTilt();
+            });
+        }
+        function onLeave(e) {
+          if (e.type === 'pointerup' && e.pointerType === 'mouse') return;
+          if (!state.tracking) return;
+          state.tracking = false;
+          state.px = 0.5;
+          state.py = 0.5;
+          renderTilt();
+        }
+        app.addEventListener('pointermove', onMove);
+        app.addEventListener('pointerdown', onMove);
+        app.addEventListener('pointerout', function (e) {
+          var card = e.target.closest && e.target.closest('[data-card]');
+          if (card && !card.contains(e.relatedTarget)) onLeave(e);
+        });
+        app.addEventListener('pointerup', onLeave);
+        app.addEventListener('pointercancel', onLeave);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1417 @@
+/* Carte de fidélité — styles partagés par toutes les artboards */
+
+/* ---------- Commerces (peaux) ---------- */
+.m-nonna {
+  --brand: #b3261e;
+  --brand-mid: #6e1611;
+  --brand-deep: #2a0907;
+  --accent: #f2b84b;
+  --ink: #a3221a;
+}
+.m-mistral {
+  --brand: #1f6f6b;
+  --brand-mid: #124643;
+  --brand-deep: #071e1d;
+  --accent: #e9c46a;
+  --ink: #1b5e5a;
+}
+.m-kumo {
+  --brand: #4148b8;
+  --brand-mid: #262a7a;
+  --brand-deep: #0d0f33;
+  --accent: #ff9a52;
+  --ink: #363ca0;
+}
+
+/* ---------- Racine ---------- */
+.lc {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.lc *,
+.lc *::before,
+.lc *::after {
+  box-sizing: border-box;
+}
+.lc p,
+.lc h1,
+.lc h2 {
+  margin: 0;
+}
+.lc button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dir-premium {
+  background: radial-gradient(
+    120% 60% at 50% 0%,
+    color-mix(in oklab, var(--brand) 38%, #0b0c10) 0%,
+    #0b0c10 72%
+  );
+  color: #f4f4f6;
+  --muted: #a9abb5;
+  --focus: var(--accent);
+}
+.dir-craft {
+  background: #f4eee3;
+  color: #2b211a;
+  --muted: #6b5b4e;
+  --focus: var(--ink);
+}
+.lc :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.lc-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.lc-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 16px 24px;
+}
+
+/* ---------- En-tête commerce ---------- */
+.lc-header {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lc-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+.dir-premium .lc-logo {
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+}
+.dir-craft .lc-logo {
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff8ee;
+  font-family: Fraunces, Georgia, serif;
+}
+.lc-merchant {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.lc-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.lc-chip {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dir-premium .lc-chip {
+  background: rgba(255, 255, 255, 0.09);
+  color: #e9eaee;
+}
+.dir-craft .lc-chip {
+  background: #eadfcb;
+  color: #4a3b2f;
+}
+
+/* ---------- Scène & carte ---------- */
+.lc-stage {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+  perspective: 1000px;
+}
+.card-float {
+  width: 100%;
+  max-width: 358px;
+  transform-style: preserve-3d;
+}
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45;
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s;
+  will-change: transform;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card.tracking {
+  transition:
+    transform 0.09s linear,
+    box-shadow 0.5s;
+}
+.card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.card-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.card-reward {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.card-count {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.card-count small {
+  font-size: 14px;
+  font-weight: 500;
+}
+.stamps {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.sheen,
+.glare,
+.paint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sheen {
+  z-index: 1;
+}
+.glare {
+  z-index: 3;
+}
+.paint {
+  z-index: 4;
+  display: none;
+}
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.sweep::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-12deg);
+  opacity: 0;
+}
+
+/* Premium : carte noire métallisée + holographique */
+.dir-premium .card {
+  background: linear-gradient(
+    135deg,
+    var(--brand-mid) 0%,
+    var(--brand-deep) 58%,
+    #050507 100%
+  );
+  color: #fff;
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.dir-premium .card-name,
+.dir-premium .card-count {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+}
+.dir-premium .card-reward {
+  color: rgba(255, 255, 255, 0.8);
+}
+.dir-premium .sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 40, 180, 0.55) 34%,
+    rgba(0, 240, 220, 0.55) 44%,
+    rgba(255, 225, 40, 0.5) 54%,
+    rgba(120, 90, 255, 0.5) 62%,
+    transparent 76%
+  );
+  background-size: 260% 260%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.16;
+  transition: opacity 0.4s;
+}
+.dir-premium .card.active .sheen {
+  opacity: 0.5;
+}
+.dir-premium .glare {
+  mix-blend-mode: overlay;
+}
+.dir-premium .paint {
+  background: linear-gradient(135deg, #e6e8ee, #9ea3af);
+}
+.dir-premium .complete .card {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 30px 80px -14px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+/* Artisanale : carton tamponné */
+.dir-craft .card {
+  background-color: #fbf6ec;
+  background-image:
+    radial-gradient(rgba(120, 90, 60, 0.08) 1px, transparent 1.3px),
+    radial-gradient(rgba(120, 90, 60, 0.05) 1px, transparent 1.3px);
+  background-size:
+    7px 7px,
+    11px 11px;
+  background-position:
+    0 0,
+    3px 5px;
+  color: #2b211a;
+  box-shadow:
+    0 18px 36px -18px rgba(70, 45, 20, 0.5),
+    inset 0 0 0 1.5px rgba(60, 40, 20, 0.16);
+}
+.dir-craft .card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed color-mix(in oklab, var(--ink) 45%, transparent);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.dir-craft .card-name,
+.dir-craft .card-count {
+  font-family: Fraunces, Georgia, serif;
+  color: var(--ink);
+}
+.dir-craft .card-reward {
+  color: #5e4e42;
+}
+.dir-craft .sheen {
+  display: none;
+}
+.dir-craft .glare {
+  mix-blend-mode: soft-light;
+}
+.dir-craft .paint {
+  background: #e3d5bd;
+}
+.dir-craft .complete .card {
+  box-shadow:
+    0 0 0 2.5px var(--ink),
+    0 24px 50px -16px rgba(70, 45, 20, 0.55);
+}
+
+/* ---------- Coches ---------- */
+.stamp {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.stamp .num {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.2s;
+}
+.stamp .gift {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.2s;
+}
+.stamp.filled .num,
+.stamp.filled .gift {
+  opacity: 0;
+}
+.stamp .mark {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.stamp.filled .mark {
+  opacity: 1;
+  transform: none;
+}
+.mark-rot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mark path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.burst {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.splat {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.splat.a {
+  top: -6px;
+  left: 12%;
+}
+.splat.b {
+  top: 18%;
+  right: -8px;
+  width: 4px;
+  height: 4px;
+}
+.splat.c {
+  bottom: -7px;
+  left: 58%;
+  width: 5px;
+  height: 5px;
+}
+.splat.d {
+  top: 48%;
+  left: -9px;
+  width: 4px;
+  height: 4px;
+}
+
+.dir-premium .stamp {
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+.dir-premium .stamp .num {
+  color: rgba(255, 255, 255, 0.72);
+}
+.dir-premium .stamp .gift {
+  stroke: var(--accent);
+}
+.dir-premium .stamp.filled {
+  border-color: transparent;
+  box-shadow: 0 0 14px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.dir-premium .mark .ring {
+  display: none;
+}
+.dir-premium .mark .disk {
+  fill: var(--accent);
+}
+.dir-premium .mark path {
+  stroke: var(--brand-deep);
+}
+.dir-premium .splat {
+  display: none;
+}
+
+.dir-craft .stamp {
+  border: 1.5px dashed rgba(60, 40, 20, 0.38);
+}
+.dir-craft .stamp .num {
+  color: #7a6858;
+}
+.dir-craft .stamp .gift {
+  stroke: var(--ink);
+}
+.dir-craft .stamp.filled {
+  border-color: transparent;
+}
+.dir-craft .mark .ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-dasharray: 2.2 1.6;
+  opacity: 0.85;
+}
+.dir-craft .mark .disk {
+  fill: var(--ink);
+  opacity: 0.9;
+}
+.dir-craft .mark path {
+  stroke: #fbf6ec;
+}
+.dir-craft .burst {
+  display: none;
+}
+
+/* ---------- Texte sous la carte ---------- */
+.lc-progress {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.lc-progress h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.lc-progress p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.lc-progress .btn {
+  margin-top: 10px;
+  max-width: 340px;
+}
+.dir-premium .lc-progress h1,
+.dir-premium .sheet h2,
+.dir-premium .reward-title {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  letter-spacing: -0.01em;
+}
+.dir-craft .lc-progress h1,
+.dir-craft .sheet h2,
+.dir-craft .reward-title {
+  font-family: Fraunces, Georgia, serif;
+}
+
+.lc-info {
+  width: 100%;
+  max-width: 420px;
+}
+.info {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.info svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.info strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.dir-premium .info {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #c9cbd3;
+}
+.dir-premium .info strong,
+.dir-premium .info svg {
+  color: #fff;
+}
+.dir-craft .info {
+  background: #fffbf4;
+  border: 1px solid #e3d6c3;
+  color: #5e4e42;
+}
+.dir-craft .info strong {
+  color: #2b211a;
+}
+.dir-craft .info svg {
+  color: var(--ink);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 0;
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.dir-premium .btn-primary {
+  background: var(--accent);
+  color: #141414;
+}
+.dir-craft .btn-primary {
+  background: var(--ink);
+  color: #fff8ee;
+}
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+}
+.dir-premium .btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+.dir-craft .btn-ghost {
+  border: 1.5px solid #bfaf9e;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 25;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.dir-premium .toast {
+  background: var(--accent);
+  color: #141414;
+}
+.dir-craft .toast {
+  background: var(--ink);
+  color: #fff8ee;
+}
+
+/* ---------- Fiches (victoire, sécurisation) ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.3s both;
+}
+.dir-premium .overlay {
+  background: rgba(4, 4, 8, 0.6);
+}
+.dir-craft .overlay {
+  background: rgba(50, 34, 20, 0.4);
+}
+.sheet {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: sheetUp 0.5s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+.dir-premium .sheet {
+  background: #17181d;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  --muted: #b4b6c0;
+}
+.dir-craft .sheet {
+  background: #fffbf4;
+  color: #2b211a;
+  --muted: #6b5b4e;
+  box-shadow: 0 -10px 40px -10px rgba(50, 34, 20, 0.35);
+}
+.sheet h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.sheet p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+.sheet-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.sheet-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dir-premium .sheet-icon {
+  background: var(--accent);
+}
+.dir-premium .sheet-icon svg {
+  stroke: #141414;
+}
+.dir-craft .sheet-icon {
+  background: var(--ink);
+}
+.dir-craft .sheet-icon svg {
+  stroke: #fff8ee;
+}
+.win-sheet {
+  text-align: center;
+  align-items: center;
+}
+.win-sheet .sheet-actions {
+  width: 100%;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.field input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 0 14px;
+  font:
+    16px Inter,
+    system-ui,
+    sans-serif;
+}
+.dir-premium .field input {
+  background: #0e0f13;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.dir-premium .field input::placeholder {
+  color: #8e909a;
+}
+.dir-craft .field input {
+  background: #fff;
+  border: 1.5px solid #bfaf9e;
+  color: #2b211a;
+}
+.dir-craft .field input::placeholder {
+  color: #7a6858;
+}
+
+/* ---------- Confettis ---------- */
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cf {
+  position: absolute;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation: fall 3.2s cubic-bezier(0.25, 0.5, 0.45, 1) both;
+}
+.cf:nth-child(3n) {
+  animation-name: fall2;
+  animation-duration: 3.6s;
+}
+.cf:nth-child(3n + 1) {
+  animation-name: fall3;
+  animation-duration: 2.9s;
+}
+.dir-craft .cf:nth-child(4n) {
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ---------- Récompense ---------- */
+.reward {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-top: 8px;
+  animation: fadeIn 0.4s both;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.reward-title {
+  font-size: 30px;
+  line-height: 1.1;
+  margin-bottom: 12px !important;
+}
+.ticket {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ticket-label {
+  font-size: 13px;
+}
+.ticket-code {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.ticket-note {
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 280px;
+}
+.waiting {
+  margin-top: 6px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.dir-premium .eyebrow {
+  color: var(--accent);
+}
+.dir-premium .ticket {
+  background: linear-gradient(160deg, var(--brand-mid), var(--brand-deep));
+  color: #fff;
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.dir-premium .ticket-label,
+.dir-premium .ticket-note {
+  color: rgba(255, 255, 255, 0.8);
+}
+.dir-premium .ticket-code {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+}
+.dir-premium .dot {
+  background: var(--accent);
+}
+.dir-craft .eyebrow {
+  color: var(--ink);
+}
+.dir-craft .ticket {
+  background: #fffbf4;
+  border: 1.5px dashed var(--ink);
+  color: #2b211a;
+}
+.dir-craft .ticket::before,
+.dir-craft .ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: #f4eee3;
+  border: 1.5px dashed var(--ink);
+}
+.dir-craft .ticket::before {
+  left: -12px;
+  clip-path: inset(0 0 0 50%);
+}
+.dir-craft .ticket::after {
+  right: -12px;
+  clip-path: inset(0 50% 0 0);
+}
+.dir-craft .ticket-label,
+.dir-craft .ticket-note {
+  color: #5e4e42;
+}
+.dir-craft .ticket-code {
+  font-family: Fraunces, Georgia, serif;
+  color: var(--ink);
+}
+.dir-craft .dot {
+  background: var(--ink);
+}
+
+/* ---------- Barre de démo (hors produit) ---------- */
+.demo {
+  position: relative;
+  z-index: 30;
+  flex: none;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #16171b;
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: Inter, system-ui, sans-serif;
+}
+.demo-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.demo-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c4c6ce;
+  padding: 0 4px;
+}
+.demo-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.demo-btn.primary {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+.demo-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.demo-btn.icon {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+.demo-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.seg {
+  flex: 1 1 140px;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.seg button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #dadce2;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+.seg button[aria-pressed='true'] {
+  background: #fff;
+  color: #111;
+}
+.demo :focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 2px;
+}
+
+/* ---------- Animations ---------- */
+.card-float.creating {
+  animation: create 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.creating .paint {
+  display: block;
+  animation: reveal 0.75s 0.7s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.creating .stamp {
+  animation: stampIn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.creating .sweep::after,
+.bump .sweep::after,
+.win .sweep::after {
+  animation: sweep 0.9s ease-out 0.1s both;
+}
+.dir-premium .card-float.bump {
+  animation: bump 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.dir-craft .card-float.bump {
+  animation: thump 0.45s ease-out;
+}
+.dir-premium .stamp.new .mark {
+  animation: pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.dir-premium .stamp.new .burst {
+  animation: burst 0.8s ease-out both;
+}
+.dir-craft .stamp.new .mark {
+  animation: slam 0.55s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.dir-craft .stamp.new .splat {
+  animation: splat 0.6s 0.18s ease-out both;
+}
+.card-float.win {
+  animation: winSpin 1.3s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+}
+.win .stamp {
+  animation: winPulse 0.55s ease both;
+}
+
+@keyframes create {
+  0% {
+    opacity: 0;
+    transform: translateY(80px) rotateX(70deg) rotateZ(-10deg) scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-10px) rotateX(-8deg) rotateZ(2deg) scale(1.03);
+  }
+  78% {
+    transform: translateY(3px) rotateX(3deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sweep {
+  0% {
+    left: -60%;
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 1;
+  }
+}
+@keyframes bump {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-6px) scale(1.025);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes thump {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(3px) scale(0.99);
+  }
+  60% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+@keyframes slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.3) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  75% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splat {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) translateY(2px);
+  }
+}
+@keyframes winSpin {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-18px) scale(1.05) rotateY(180deg);
+  }
+  70% {
+    transform: translateY(-6px) scale(1.04) rotateY(360deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes winPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes fall {
+  0% {
+    top: -6%;
+    transform: translateX(0) rotate(0);
+  }
+  100% {
+    top: 108%;
+    transform: translateX(40px) rotate(540deg);
+  }
+}
+@keyframes fall2 {
+  0% {
+    top: -6%;
+    transform: translateX(0) rotate(0);
+  }
+  100% {
+    top: 108%;
+    transform: translateX(-50px) rotate(-420deg);
+  }
+}
+@keyframes fall3 {
+  0% {
+    top: -6%;
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(30px) rotate(300deg);
+  }
+  100% {
+    top: 108%;
+    transform: translateX(-20px) rotate(720deg);
+  }
+}
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes sheetUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+/* ---------- Poses figées (artboards statiques) ---------- */
+.frozen *,
+.frozen *::before,
+.frozen *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.frozen .card-float.creating {
+  transform: translateY(16px) rotateX(26deg) rotateZ(-4deg) scale(0.9);
+}
+.frozen .creating .paint {
+  clip-path: inset(0 0 0 52%);
+}
+.frozen .stamp.pending {
+  opacity: 0;
+}
+.frozen .stamp.new .burst {
+  opacity: 0.55;
+  transform: scale(1.4);
+}
+.frozen .stamp.new .splat {
+  opacity: 0.85;
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lc .card-float,
+  .lc .stamp,
+  .lc .mark,
+  .lc .burst,
+  .lc .splat,
+  .lc .sweep::after,
+  .lc .paint,
+  .lc .dot {
+    animation: none !important;
+  }
+  .lc .stamp.new .mark {
+    animation: fadeIn 0.3s both !important;
+  }
+  .lc .confetti {
+    display: none;
+  }
+  .lc .card {
+    transition: none;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@container (min-width: 880px) {
+  .lc-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: 'head head' 'stage text' 'stage info';
+    column-gap: 64px;
+    row-gap: 20px;
+    align-items: center;
+    padding: 40px 56px;
+  }
+  .lc-header {
+    grid-area: head;
+    max-width: none;
+  }
+  .lc-stage {
+    grid-area: stage;
+    max-width: none;
+  }
+  .card-float {
+    max-width: 520px;
+  }
+  .card {
+    padding: 28px 32px;
+    border-radius: 26px;
+  }
+  .card-name {
+    font-size: 24px;
+  }
+  .card-reward {
+    font-size: 14px;
+  }
+  .card-count {
+    font-size: 40px;
+  }
+  .card-count small {
+    font-size: 18px;
+  }
+  .stamps {
+    gap: 14px;
+  }
+  .stamp .num {
+    font-size: 15px;
+  }
+  .lc-progress {
+    grid-area: text;
+    text-align: left;
+    align-items: flex-start;
+    max-width: 440px;
+    align-self: end;
+  }
+  .lc-progress h1 {
+    font-size: 36px;
+  }
+  .lc-progress p {
+    font-size: 17px;
+  }
+  .lc-info {
+    grid-area: info;
+    max-width: 440px;
+    align-self: start;
+  }
+  .reward {
+    grid-area: stage / stage / info / text;
+    justify-self: center;
+  }
+  .overlay {
+    align-items: center;
+  }
+}

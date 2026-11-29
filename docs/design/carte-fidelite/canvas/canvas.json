@@ -1,0 +1,46 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-29T12:00:00Z" },
+  "title": "Carte de fidélité",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Prototype jouable", "expand": "fill", "is_interactive": true },
+    "Rive-Spec.dc.html": { "x": 470, "y": 0, "w": 900, "h": 844, "title": "Spécification Rive" },
+    "Premium-1-Creation.dc.html": { "x": 0, "y": 1300, "w": 390, "h": 844, "title": "1 · Création de la carte" },
+    "Premium-2-Premiere-coche.dc.html": { "x": 470, "y": 1300, "w": 390, "h": 844, "title": "2 · Première coche + sécurisation" },
+    "Premium-3-En-cours.dc.html": { "x": 940, "y": 1300, "w": 390, "h": 844, "title": "3 · Carte en cours" },
+    "Premium-4-Nouvelle-coche.dc.html": { "x": 1410, "y": 1300, "w": 390, "h": 844, "title": "4 · Nouvelle coche" },
+    "Premium-5-Victoire.dc.html": { "x": 1880, "y": 1300, "w": 390, "h": 844, "title": "5 · Victoire" },
+    "Premium-6-Recompense.dc.html": { "x": 2350, "y": 1300, "w": 390, "h": 844, "title": "6 · Récompense à valider" },
+    "Premium-7-Nouvelle-carte.dc.html": { "x": 2820, "y": 1300, "w": 390, "h": 844, "title": "7 · Nouvelle carte" },
+    "Artisanale.dc.html": { "x": 0, "y": 2600, "w": 1800, "h": 1000, "title": "Direction Artisanale — moments clés" },
+    "Marques.dc.html": { "x": 0, "y": 3900, "w": 1800, "h": 1000, "title": "Même modèle, autres commerces" },
+    "Desktop-Premium.dc.html": { "x": 0, "y": 5200, "w": 1280, "h": 800, "title": "Desktop · Premium" },
+    "Desktop-Artisanale.dc.html": { "x": 1360, "y": 5200, "w": 1280, "h": 800, "title": "Desktop · Artisanale" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Rive-Spec.dc.html",
+    "Premium-1-Creation.dc.html",
+    "Premium-2-Premiere-coche.dc.html",
+    "Premium-3-En-cours.dc.html",
+    "Premium-4-Nouvelle-coche.dc.html",
+    "Premium-5-Victoire.dc.html",
+    "Premium-6-Recompense.dc.html",
+    "Premium-7-Nouvelle-carte.dc.html",
+    "Artisanale.dc.html",
+    "Marques.dc.html",
+    "Desktop-Premium.dc.html",
+    "Desktop-Artisanale.dc.html"
+  ],
+  "notes": {
+    "t-proto": { "x": 0, "y": -300, "text": "Prototype & spécification", "kind": "title1", "maxW": 1370 },
+    "t-premium": { "x": 0, "y": 1040, "text": "Parcours — direction Premium", "kind": "title1", "maxW": 3210 },
+    "t-craft": { "x": 0, "y": 2340, "text": "Direction Artisanale", "kind": "title1", "maxW": 1800 },
+    "t-brands": { "x": 0, "y": 3640, "text": "Une carte, plusieurs commerces", "kind": "title1", "maxW": 1800 },
+    "t-desktop": { "x": 0, "y": 4940, "text": "Desktop", "kind": "title1", "maxW": 2640 },
+    "n-demo": { "x": 1450, "y": 0, "w": 340, "text": "Ouvrez « Prototype jouable » en plein écran sur votre téléphone : la carte s’incline et brille sous le doigt.\n\nLa barre sombre « Démo » en bas simule le scan au comptoir, la première visite et la validation par le commerçant. Elle n’existe pas dans l’app.\n\nLes commerces (Nonna Lucia, Mistral, Kumo) sont fictifs.", "fill": "orange", "size": "m" }
+  },
+  "designSystems": []
+}

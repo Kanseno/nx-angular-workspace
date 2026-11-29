@@ -14,3 +14,6 @@ apps/mobile/
 
 # Dart client: formatted by `dart format` (target api-client-dart:format)
 libs/api/client-dart/
+
+# Sources brutes du canevas Claude Design (format Design Component, gardées verbatim)
+docs/design/*/canvas/
