@@ -1,0 +1,39 @@
+name: Close linked issues
+
+# L'auto-merge (auto-merge.yml) merge avec GITHUB_TOKEN : le merge est alors fait par
+# github-actions[bot] et GitHub ne ferme pas les issues liées (`Closes #n`).
+# Ce workflow les ferme après chaque merge. Merge fait à la main : GitHub les a déjà
+# fermées, il n'y a plus rien à faire.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  issues: write
+  pull-requests: read
+
+jobs:
+  close-linked-issues:
+    # PR mergées uniquement, hors forks (token en lecture seule).
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close the issues the PR closes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # Issues de ce dépôt référencées par un mot-clé de fermeture (Closes, Fixes, Resolves…).
+          numbers=$(gh pr view "$PR_NUMBER" --json closingIssuesReferences --jq \
+            '.closingIssuesReferences[]
+             | select("\(.repository.owner.login)/\(.repository.name)" == env.GH_REPO)
+             | .number')
+          for number in $numbers; do
+            if [ "$(gh issue view "$number" --json state --jq .state)" = "OPEN" ]; then
+              gh issue close "$number" --reason completed --comment "Livré par #$PR_NUMBER."
+            else
+              echo "#$number déjà fermée"
+            fi
+          done
