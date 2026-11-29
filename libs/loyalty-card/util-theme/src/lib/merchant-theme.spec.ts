@@ -9,7 +9,7 @@ import { MOCK_MERCHANT_THEMES } from './mock-merchant-themes';
 const theme: MerchantTheme = {
   id: 'test',
   name: 'Test',
-  logo: { src: '/logo.svg', width: 64, height: 64 },
+  logo: { src: '/logo.svg', raster: '/logo.png', width: 64, height: 64 },
   rewardName: 'Un café offert',
   stampsRequired: DEFAULT_STAMPS_REQUIRED,
   colors: {
@@ -20,6 +20,7 @@ const theme: MerchantTheme = {
     onPrimary: '#ffffff',
     stampEmpty: '#767676',
   },
+  cardStyle: 'premium',
 };
 
 describe('DEFAULT_STAMPS_REQUIRED', () => {
@@ -53,6 +54,11 @@ describe('MOCK_MERCHANT_THEMES', () => {
   });
 
   describe.each(themes)('$name', (t) => {
+    it('has a card style and a PNG logo for Rive', () => {
+      expect(['premium', 'artisanale']).toContain(t.cardStyle);
+      expect(t.logo.raster).toMatch(/\.png$/);
+    });
+
     it('meets WCAG AA for text on the card surface (4.5:1)', () => {
       expect(
         contrastRatio(t.colors.onSurface, t.colors.surface),

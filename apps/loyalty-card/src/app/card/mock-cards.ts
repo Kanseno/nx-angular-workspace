@@ -18,6 +18,8 @@ const MOCK_CARDS: Readonly<
   'demo-fournil': { merchant: 'fournil', stamps: 3 },
   'demo-fournil-complete': { merchant: 'fournil', stamps: 10 },
   'demo-lumiere': { merchant: 'lumiere', stamps: 5 },
+  'demo-pizzapero': { merchant: 'pizzapero', stamps: 6 },
+  'demo-pizzapero-complete': { merchant: 'pizzapero', stamps: 10 },
 };
 
 export function findMockCard(token: string): CustomerCard | null {

@@ -33,6 +33,12 @@ describe('cardResolver', () => {
     expect(resolve('demo-lumiere')?.theme).toBe(MOCK_MERCHANT_THEMES.lumiere);
   });
 
+  it('resolves the Pizzapéro demo card with 6 stamps', () => {
+    const card = resolve('demo-pizzapero');
+    expect(card?.stamps).toBe(6);
+    expect(card?.theme.name).toBe('Pizzapéro');
+  });
+
   it('returns null and sets a 404 status for an unknown token', () => {
     const responseInit: ResponseInit = {};
     expect(resolve('nope', responseInit)).toBeNull();
