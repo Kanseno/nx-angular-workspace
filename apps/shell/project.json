@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "app",
   "sourceRoot": "apps/shell/src",
-  "tags": ["type:app", "scope:shell"],
+  "tags": ["type:app", "scope:shell", "platform:web"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -60,6 +60,9 @@
         "development": {
           "buildTarget": "shell:build:development"
         }
+      },
+      "options": {
+        "proxyConfig": "apps/shell/proxy.conf.json"
       }
     },
     "test": {

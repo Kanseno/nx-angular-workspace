@@ -84,6 +84,57 @@ Une app consomme une lib via une dépendance `path:` dans son `pubspec.yaml`
 (`my_lib: { path: ../../libs/<scope>/<type>-<nom> }`) : Nx la détecte et `nx affected` reconstruit l'app quand la lib
 change.
 
+## API NestJS & contrat OpenAPI
+
+Le backend `apps/api` (NestJS) publie un contrat OpenAPI **versionné** : il est la source de vérité unique des clients
+Angular et Flutter, générés et committés.
+
+```
+apps/api (Nest, DTO + @nestjs/swagger)
+  └─ nx run api:openapi ──▶ libs/api/contract/openapi.json
+                              ├─ nx run api-client-ts:generate   ──▶ libs/api/client-ts   ──▶ apps/shell
+                              └─ nx run api-client-dart:generate ──▶ libs/api/client-dart ──▶ apps/mobile
+```
+
+| Projet            | Dossier                | Tags                                             | Contenu                                                 |
+| ----------------- | ---------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| `api`             | `apps/api`             | `scope:api`, `type:app`, `platform:node`         | Serveur NestJS (webpack, tests Vitest + swc)            |
+| `api-contract`    | `libs/api/contract`    | `scope:api`, `type:util`, `platform:shared`      | `openapi.json` généré (ne pas éditer)                   |
+| `api-client-ts`   | `libs/api/client-ts`   | `scope:api`, `type:data-access`, `platform:web`  | Client Angular `HttpClient` (`ng-openapi-gen`)          |
+| `api-client-dart` | `libs/api/client-dart` | `scope:api`, `type:data-access`, `platform:dart` | Package Dart `api_client` (`openapi-generator`, `dart`) |
+
+### Lancer en local
+
+```sh
+npx nx serve api      # http://localhost:3000/api — Swagger UI : http://localhost:3000/api/docs
+npx nx serve shell    # http://localhost:4200 — /api est proxifié vers :3000 (apps/shell/proxy.conf.json)
+npx nx run mobile:run -- -d <device>   # émulateur Android : 10.0.2.2:3000, simulateur iOS : localhost:3000
+npx nx run mobile:run -- -d <device> --dart-define=API_URL=http://192.168.1.10:3000   # appareil physique
+```
+
+### Modifier l'API
+
+1. Modifier le contrôleur ou les DTO dans `apps/api` (décorateurs `@ApiProperty`, `@ApiOkResponse`, et un
+   `operationId` explicite via `@ApiOperation` : il donne le nom des fonctions/méthodes clientes).
+2. Régénérer le contrat **et** les clients : `npx nx run-many -t openapi generate`.
+3. Adapter `shell` / `mobile` si besoin, puis committer l'API, le contrat et les clients **dans le même commit**.
+
+`nx affected` suit la chaîne `api → api-contract → clients → shell / mobile` : un changement de DTO relance lint, test
+et build de tous les consommateurs. La CI régénère tout et **échoue si un fichier de `libs/api` diffère** du commit
+(contrat ou client périmé, ou fichier généré non committé).
+
+Pourquoi committer le code généré : les diffs de contrat et de clients sont relus en PR, `mobile` se construit sans
+Java, et la CI peut détecter un oubli de régénération.
+
+Prérequis : **Java 11+** pour `api-client-dart:generate` (`openapi-generator`, version figée dans `openapitools.json`) ;
+la CI utilise Temurin 17. Le code généré (`libs/api/client-ts/src/lib/generated`, `libs/api/client-dart/lib`) ne
+s'édite jamais à la main.
+
+### Frontières entre plateformes
+
+Les tags `platform:web` et `platform:node` interdisent (via `@nx/enforce-module-boundaries`) d'importer du code Nest
+depuis Angular et inversement ; `platform:shared` est neutre, `platform:dart` documente le graphe (hors ESLint).
+
 ## Generate a library
 
 ```sh
