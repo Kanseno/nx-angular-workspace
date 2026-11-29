@@ -44,7 +44,7 @@ Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx
 Le dépôt est configuré pour **Claude Code** (ADE : Orca), et seulement lui : pas de config Cursor, Codex, Gemini, OpenCode ni Copilot.
 
 - `CLAUDE.md` : instructions du projet (pas d'`AGENTS.md`).
-- `.claude/skills/` : skills du projet (`dev-flow-design`, `dev-flow-execute`).
+- `.claude/skills/` : skills du projet (`design`, `execute`).
 - `.claude/settings.json` : active le plugin **Nx** (`nx@nx-claude-plugins`), qui fournit le serveur `nx-mcp`, les skills
   Nx (`nx-workspace`, `nx-generate`, `nx-run-tasks`, `monitor-ci`, ...) et le sous-agent CI. Accepter son installation à
   l'ouverture du dépôt, ou `/plugin install nx@nx-claude-plugins`.
@@ -64,9 +64,9 @@ Le dépôt est configuré pour **Claude Code** (ADE : Orca), et seulement lui : 
 
 ## Workflow
 
-- Conception (nouvelle feature, changement) → skill `dev-flow-design` : brainstorming adapté, plan, création de
+- Conception (nouvelle feature, changement) → skill `design` (`/design`) : brainstorming adapté, plan, création de
   l'issue via le bot.
-- Exécution depuis une issue, dans un workspace Orca → skill `dev-flow-execute`.
+- Exécution depuis une issue, dans un workspace Orca → skill `execute` (`/execute`) : part de `main` à jour, puis ouvre la PR.
 - Désactivés : TDD, revue de code entre tâches, sous-agent par tâche, worktrees (gérés par Orca).
 - Conservé : avant de déclarer une tâche terminée, `npx nx affected -t lint test build` doit passer.
 
