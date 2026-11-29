@@ -27,7 +27,6 @@ jobs:
         with:
           filter: tree:0
           fetch-depth: 0
-          persist-credentials: false
 
       # This enables task distribution via Nx Cloud
       # Run this command as early as possible, before dependencies are installed
