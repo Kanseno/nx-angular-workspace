@@ -50,6 +50,21 @@
           "buildTarget": "api:build:production"
         }
       }
+    },
+    "openapi": {
+      "description": "Writes libs/api/contract/openapi.json from the Nest decorators (no server).",
+      "dependsOn": ["build"],
+      "cache": true,
+      "inputs": ["production", "^production"],
+      "outputs": ["{workspaceRoot}/libs/api/contract/openapi.json"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "node dist/apps/api/openapi.js libs/api/contract/openapi.json",
+          "prettier --write libs/api/contract/openapi.json"
+        ],
+        "parallel": false
+      }
     }
   }
 }

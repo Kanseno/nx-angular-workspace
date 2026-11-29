@@ -42,11 +42,11 @@ health reste dans `apps/api`.
 
 ## 4. Approches considérées (générateurs de clients)
 
-|                                                                                | TS                                    | Dart                                                           | Verdict                                                                                                                                     |
-| ------------------------------------------------------------------------------ | ------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A. `ng-openapi-gen` + `openapi-generator` (`dart`)**                         | services `HttpClient` idiomatiques    | client `http`, sans `build_runner`                             | **Retenu (choix du 2026-11-29)** : code TS idiomatique Angular, client Dart lisible sans étape de codegen supplémentaire. Java requis pour Dart (déjà en CI, Java 11+ en local). |
-| B. `orval` + `swagger_parser`                                                  | client Angular                        | retrofit + freezed, `build_runner`                             | Écarté : pas de Java, mais ajoute une chaîne `build_runner` et des dépendances lourdes côté Dart.                                           |
-| C. `openapi-generator` pour les deux (`typescript-angular` + `dart-dio`)       | style NgModule/`@Injectable` daté     | built_value + `build_runner`                                   | Écarté : un seul outil, mais TS non idiomatique Angular 22 et codegen Dart en deux temps.                                                    |
+|                                                                          | TS                                 | Dart                               | Verdict                                                                                                                                                                          |
+| ------------------------------------------------------------------------ | ---------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. `ng-openapi-gen` + `openapi-generator` (`dart`)**                   | services `HttpClient` idiomatiques | client `http`, sans `build_runner` | **Retenu (choix du 2026-11-29)** : code TS idiomatique Angular, client Dart lisible sans étape de codegen supplémentaire. Java requis pour Dart (déjà en CI, Java 11+ en local). |
+| B. `orval` + `swagger_parser`                                            | client Angular                     | retrofit + freezed, `build_runner` | Écarté : pas de Java, mais ajoute une chaîne `build_runner` et des dépendances lourdes côté Dart.                                                                                |
+| C. `openapi-generator` pour les deux (`typescript-angular` + `dart-dio`) | style NgModule/`@Injectable` daté  | built_value + `build_runner`       | Écarté : un seul outil, mais TS non idiomatique Angular 22 et codegen Dart en deux temps.                                                                                        |
 
 Les clients générés sont **committés** : la CI vérifie qu'ils sont à jour, et `mobile` se construit sans Java.
 
@@ -54,14 +54,14 @@ Les clients générés sont **committés** : la CI vérifie qu'ils sont à jour,
 
 ### 5.1 Projets, tags et graphe
 
-| Projet (nom Nx)   | Racine                 | Tags                                                | Dépend de                                     |
-| ----------------- | ---------------------- | --------------------------------------------------- | --------------------------------------------- |
-| `api`             | `apps/api`             | `scope:api`, `type:app`, `platform:node`            | —                                             |
-| `api-contract`    | `libs/api/contract`    | `scope:api`, `type:util`, `platform:shared`         | `api` (implicite)                             |
-| `api-client-ts`   | `libs/api/client-ts`   | `scope:api`, `type:data-access`, `platform:web`     | `api-contract` (implicite)                    |
-| `api-client-dart` | `libs/api/client-dart` | `scope:api`, `type:data-access`, `platform:dart`    | `api-contract` (implicite)                    |
-| `shell`           | `apps/shell`           | + `platform:web`                                    | `api-client-ts` (import TS)                   |
-| `mobile`          | `apps/mobile`          | `platform:dart` (déjà)                              | `api-client-dart` (`path:` dans le pubspec)   |
+| Projet (nom Nx)   | Racine                 | Tags                                             | Dépend de                                   |
+| ----------------- | ---------------------- | ------------------------------------------------ | ------------------------------------------- |
+| `api`             | `apps/api`             | `scope:api`, `type:app`, `platform:node`         | —                                           |
+| `api-contract`    | `libs/api/contract`    | `scope:api`, `type:util`, `platform:shared`      | `api` (implicite)                           |
+| `api-client-ts`   | `libs/api/client-ts`   | `scope:api`, `type:data-access`, `platform:web`  | `api-contract` (implicite)                  |
+| `api-client-dart` | `libs/api/client-dart` | `scope:api`, `type:data-access`, `platform:dart` | `api-contract` (implicite)                  |
+| `shell`           | `apps/shell`           | + `platform:web`                                 | `api-client-ts` (import TS)                 |
+| `mobile`          | `apps/mobile`          | `platform:dart` (déjà)                           | `api-client-dart` (`path:` dans le pubspec) |
 
 Chaîne affected : un DTO dans `apps/api` → `api` → `api-contract` → `api-client-ts` → `shell`, et
 `api-contract` → `api-client-dart` → `mobile`. Les dépendances implicites sont posées dans les `project.json` : le
@@ -150,6 +150,7 @@ signifie « neutre », importable par toutes les plateformes.
 ### 5.9 Documentation
 
 Section README « API & contrat » :
+
 - lancer `nx serve api` et `nx serve shell` ;
 - workflow « modifier un DTO → `npx nx run-many -t openapi generate` → committer API + contrat + clients » ;
 - pourquoi les clients sont committés ;

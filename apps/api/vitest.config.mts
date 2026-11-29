@@ -4,10 +4,12 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig(() => ({
   root: import.meta.dirname,
   // Nest DI needs decorator metadata, which esbuild does not emit.
-  plugins: [swc.vite({
+  plugins: [
+    swc.vite({
       tsconfigFile: './tsconfig.spec.json',
       module: { type: 'es6' },
-    })],
+    }),
+  ],
   cacheDir: '../../node_modules/.vite/apps/api',
   resolve: {
     tsconfigPaths: true,

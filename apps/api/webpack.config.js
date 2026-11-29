@@ -14,6 +14,10 @@ module.exports = {
       target: 'node',
       compiler: 'tsc',
       main: './src/main.ts',
+      // Second bundle: emits the OpenAPI contract without listening (target `openapi`).
+      additionalEntryPoints: [
+        { entryName: 'openapi', entryPath: './src/openapi.ts' },
+      ],
       tsConfig: './tsconfig.app.json',
       assets: ['./src/assets'],
       optimization: false,
