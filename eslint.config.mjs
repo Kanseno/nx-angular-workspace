@@ -6,7 +6,7 @@ const eslintConfig = [
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist', '**/out-tsc'],
+    ignores: ['**/dist', '**/out-tsc', '**/vitest.config.*.timestamp*'],
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
@@ -55,7 +55,27 @@ const eslintConfig = [
             },
             {
               sourceTag: 'scope:shell',
-              onlyDependOnLibsWithTags: ['scope:shell', 'scope:shared'],
+              // scope:api is reachable for the generated client; the platform rules below
+              // keep the Nest code itself out of reach.
+              onlyDependOnLibsWithTags: [
+                'scope:shell',
+                'scope:api',
+                'scope:shared',
+              ],
+            },
+            {
+              sourceTag: 'scope:api',
+              onlyDependOnLibsWithTags: ['scope:api', 'scope:shared'],
+            },
+            // Platforms: browser code and Node code never import each other.
+            // platform:shared is neutral (e.g. the OpenAPI contract); platform:dart is outside ESLint's reach.
+            {
+              sourceTag: 'platform:web',
+              onlyDependOnLibsWithTags: ['platform:web', 'platform:shared'],
+            },
+            {
+              sourceTag: 'platform:node',
+              onlyDependOnLibsWithTags: ['platform:node', 'platform:shared'],
             },
             {
               sourceTag: 'type:e2e',

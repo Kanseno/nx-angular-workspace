@@ -59,6 +59,18 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
 
+      # The OpenAPI contract and the generated clients are committed: regenerate them
+      # and fail if anything differs (modified or new files), so they never go stale.
+      - name: Check generated API contract and clients
+        run: |
+          npx nx run-many -t openapi generate
+          if [ -n "$(git status --porcelain -- libs/api)" ]; then
+            git status --porcelain -- libs/api
+            git --no-pager diff -- libs/api
+            echo "::error::API contract or generated clients are stale. Run 'npx nx run-many -t openapi generate' and commit the result."
+            exit 1
+          fi
+
       # Prepend any command with "nx record --" to record its logs to Nx Cloud
       # - run: npx nx record -- echo Hello World
       # When you enable task distribution, run the e2e-ci task instead of e2e

@@ -1,0 +1,63 @@
+{
+  "name": "api-client-ts",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/api/client-ts/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:api", "type:data-access", "platform:web"],
+  "targets": {
+    "generate": {
+      "description": "Regenerates src/lib/generated from libs/api/contract/openapi.json.",
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": [
+        {
+          "projects": ["api"],
+          "target": "openapi"
+        }
+      ],
+      "inputs": [
+        {
+          "dependentTasksOutputFiles": "**/openapi.json",
+          "transitive": true
+        },
+        "{projectRoot}/ng-openapi-gen.json",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/.prettierignore",
+        {
+          "externalDependencies": ["ng-openapi-gen", "prettier"]
+        }
+      ],
+      "outputs": ["{projectRoot}/src/lib/generated"],
+      "options": {
+        "commands": [
+          "ng-openapi-gen -c libs/api/client-ts/ng-openapi-gen.json",
+          "prettier --write libs/api/client-ts/src/lib/generated"
+        ],
+        "parallel": false
+      }
+    },
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/api/client-ts/ng-package.json",
+        "tsConfig": "libs/api/client-ts/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/api/client-ts/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  },
+  "implicitDependencies": ["api-contract"]
+}

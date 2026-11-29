@@ -1,0 +1,51 @@
+{
+  "components": {
+    "schemas": {
+      "HealthDto": {
+        "properties": {
+          "status": {
+            "enum": ["ok"],
+            "type": "string"
+          },
+          "uptime": {
+            "description": "Process uptime in seconds",
+            "type": "number"
+          }
+        },
+        "required": ["status", "uptime"],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "contact": {},
+    "description": "Contract shared by the Angular and Flutter clients.",
+    "title": "API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "API liveness",
+        "tags": ["health"]
+      }
+    }
+  },
+  "servers": [],
+  "tags": []
+}

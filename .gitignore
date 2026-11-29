@@ -65,3 +65,5 @@ libs/**/build/
 **/ios/Flutter/ephemeral/
 **/android/.gradle/
 **/android/local.properties
+vitest.config.*.timestamp*
+.vitest

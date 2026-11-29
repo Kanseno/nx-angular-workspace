@@ -1,4 +1,7 @@
+import 'package:api_client/api.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'api_status.dart';
 
 void main() {
   runApp(const MyApp());
@@ -55,6 +58,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
+  final _healthApi = HealthApi(ApiClient(basePath: defaultApiUrl()));
 
   void _incrementCounter() {
     setState(() {
@@ -104,6 +108,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // wireframe for each widget.
           mainAxisAlignment: .center,
           children: [
+            ApiStatus(api: _healthApi),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',

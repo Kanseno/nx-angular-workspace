@@ -11,3 +11,6 @@ docs/ai/angular-*.md
 
 # Flutter (formatted by `dart format`, see the `format` target)
 apps/mobile/
+
+# Dart client: formatted by `dart format` (target api-client-dart:format)
+libs/api/client-dart/
