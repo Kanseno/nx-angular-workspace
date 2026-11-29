@@ -22,19 +22,23 @@ Annonce : « J'utilise dev-flow-execute pour exécuter le plan de l'issue #<n>. 
 ## Étapes
 
 1. **Retrouver l'issue**
+
    ```bash
    orca reference list --worktree current --json
    ```
+
    Si aucune issue n'est liée (ou hors Orca) : **demande le numéro d'issue** à l'utilisateur, ne devine pas.
    Puis lis-la : `gh issue view <n> --comments`.
    Si l'issue ne contient pas de plan exploitable (pas de tâches `- [ ]`) : **arrête-toi** et signale-le. Ne
    re-brainstorme pas ; la conception se fait avec `dev-flow-design`.
 
 2. **Vérifier l'isolation — sans créer de worktree**
+
    ```bash
    [ "$(git rev-parse --git-dir)" != "$(git rev-parse --git-common-dir)" ] && echo worktree || echo checkout-principal
    git branch --show-current
    ```
+
    Si on est dans le checkout principal ou sur `main` : **préviens l'utilisateur et attends son accord** avant de
    modifier quoi que ce soit.
 
@@ -46,9 +50,11 @@ Annonce : « J'utilise dev-flow-execute pour exécuter le plan de l'issue #<n>. 
    comme le plan l'indique, rulings notés quand le plan est ambigu. Pas de pause entre les tâches.
 
 5. **Vérification finale** — via `superpowers:verification-before-completion` :
+
    ```bash
    npx nx affected -t lint test build
    ```
+
    Elle doit passer, sortie lue. Sinon, corriger (avec `superpowers:systematic-debugging` si la cause n'est pas évidente)
    et relancer.
 

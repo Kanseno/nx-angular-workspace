@@ -71,7 +71,7 @@ Déclencheur : toute nouvelle feature / changement à concevoir dans le workspac
    - **design** : maquettes via le visual companion, Rive pour les animations, tokens/design system, états (vide, erreur, chargement).
    - **backoffice** : rôles/permissions, tableaux (tri, filtre, pagination), formulaires, NgRx SignalStore.
    - **api** : contrat OpenAPI d'abord, NestJS, versioning, auth, erreurs, impact clients (web + mobile).
-   Chaque référence indique aussi le scope Nx (`scope:<domaine>`, type de lib) et le label d'issue `area: <type>`.
+     Chaque référence indique aussi le scope Nx (`scope:<domaine>`, type de lib) et le label d'issue `area: <type>`.
 3. Design doc rédigé comme d'habitude (`docs/superpowers/specs/…`), validé par l'utilisateur.
 4. Invoque `superpowers:writing-plans` avec ces surcharges :
    - pas d'étapes « test qui échoue d'abord » ; des tests peuvent figurer dans une tâche quand ils ont du sens, sans obligation ;

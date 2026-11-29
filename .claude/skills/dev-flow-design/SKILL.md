@@ -29,7 +29,7 @@ Annonce : « J'utilise dev-flow-design pour concevoir ce changement. »
    - `references/design.md` — maquettes, animations, design system
    - `references/backoffice.md` — outils internes, admin
    - `references/api.md` — backend, contrat d'API
-   Note les labels `area:` / `scope:` et le scope Nx qu'elles indiquent : ils servent aux étapes 4 et 5.
+     Note les labels `area:` / `scope:` et le scope Nx qu'elles indiquent : ils servent aux étapes 4 et 5.
 3. **Design doc** — comme le prévoit brainstorming (`docs/superpowers/specs/YYYY-MM-DD-<sujet>-design.md`), validé par
    l'utilisateur. Ne le commite pas sur la branche courante si elle n'est pas dédiée : il voyagera dans l'issue.
 4. **Plan** — invoque `superpowers:writing-plans` avec les surcharges ci-dessus. La dernière tâche du plan est toujours la
@@ -54,12 +54,13 @@ Annonce : « J'utilise dev-flow-design pour concevoir ce changement. »
    ```bash
    orca orchestration send --to "bot:GitHub Issue" --type handoff \
      --subject "<titre court du changement>" \
-     --body-file <fichier> 
+     --body-file <fichier>
    ```
 
    En tête du fichier (avant le plan), ajoute une ligne d'instruction pour le bot : titre de l'issue, labels
    `area: <type>` (à créer s'il n'existe pas), `scope: <…>` existant si pertinent, `status: ready`, et « utilise le reste
    du fichier tel quel comme corps de l'issue ».
+
 6. **Retour** — attends la réponse avec `orca orchestration check` et donne le lien de l'issue à l'utilisateur, avec
    un rappel : « Crée la conversation depuis cette issue dans Orca pour lancer l'exécution (dev-flow-execute). »
 
