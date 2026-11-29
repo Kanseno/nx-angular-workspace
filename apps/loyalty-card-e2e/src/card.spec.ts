@@ -29,7 +29,9 @@ test.describe('loyalty card page', () => {
     await expect(card.locator('.card__count')).toHaveText('3/10');
     await expect(card.locator('.stamp')).toHaveCount(10);
     await expect(card.locator('.stamp--filled')).toHaveCount(3);
-    await expect(card).toBeInViewport({ ratio: 1 });
+    // Once Rive is live the HTML card is visually hidden (kept for screen
+    // readers) and the canvas shows instead: check the visible host.
+    await expect(page.locator('lc-rive-card')).toBeInViewport({ ratio: 1 });
 
     const noHorizontalScroll = await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

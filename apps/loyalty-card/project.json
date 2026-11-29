@@ -19,6 +19,11 @@
           {
             "glob": "**/*",
             "input": "apps/loyalty-card/public"
+          },
+          {
+            "glob": "rive.wasm",
+            "input": "node_modules/@rive-app/canvas",
+            "output": "rive"
           }
         ],
         "styles": ["apps/loyalty-card/src/styles.scss"],
@@ -29,7 +34,8 @@
         "outputMode": "server",
         "security": {
           "allowedHosts": []
-        }
+        },
+        "allowedCommonJsDependencies": ["@rive-app/canvas"]
       },
       "configurations": {
         "production": {

@@ -1,0 +1,1699 @@
+<Rive version="1" kind="fragment">
+    <!--
+        Loyalty card, 680x428 (bank card ratio) on a transparent 728x476 artboard: the margin
+        leaves room for the tilt and the shadow. Two directions share one tree; the `style`
+        enum fades between the Premium and Artisanale variants of each part.
+    -->
+    <Artboard defaultStateMachineId="0:10" viewModelId="0:40" viewModelInstanceId="0:60"
+              styleId="0:2" width="728" height="476" name="Card" id="0:1">
+        <LayoutComponentStyle name="Card Style" id="0:2"/>
+
+        <!--
+            One layer for the three moments. Each trigger is taken from any state (a new moment
+            interrupts the current one) and goes to the full animation, or to a short fade when
+            reducedMotion is on. Every moment ends on the card at rest and returns to Rest.
+            The tilt needs no state: it is bound to pointerX/pointerY through eased converters.
+        -->
+        <StateMachine name="Card" id="0:10">
+            <StateMachineLayer name="Moments" id="0:11">
+                <AnyState x="160" y="-160">
+                    <StateTransition stateToId="0:20" duration="0">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:46" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:49" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:21" duration="0">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:46" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:49" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:22" duration="0">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:47" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:49" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:23" duration="0">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:47" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:49" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:24" duration="0">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:48" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:49" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:25" duration="0">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:48" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:49" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="1000" y="-160"/>
+                <EntryState x="0" y="0">
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="160" y="0" animationId="0:15" id="0:12"/>
+
+                <AnimationState x="400" y="-80" reset="true" animationId="0:30" id="0:20">
+                    <StateTransition stateToId="0:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="400" y="80" reset="true" animationId="0:31" id="0:21">
+                    <StateTransition stateToId="0:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="600" y="-80" reset="true" animationId="0:32" id="0:22">
+                    <StateTransition stateToId="0:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="600" y="80" reset="true" animationId="0:33" id="0:23">
+                    <StateTransition stateToId="0:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="800" y="-80" reset="true" animationId="0:34" id="0:24">
+                    <StateTransition stateToId="0:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="800" y="80" reset="true" animationId="0:35" id="0:25">
+                    <StateTransition stateToId="0:12" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="1" name="Rest" id="0:15"/>
+
+        <!-- create, 1.5 s: the card arrives tipping over, takes the merchant's colours, then the cells appear one by one. -->
+        <LinearAnimation duration="90" name="Create" id="0:30">
+            <KeyedObject objectId="0:202">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="24"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.3" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.04" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="68"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="70" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="50"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.82" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="50"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.82" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="50"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:292">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="62"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:400">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:310">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1101">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="38" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="52"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="38" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="52"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1201">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="42" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="56"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="42" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="56"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1301">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="60"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="60"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1401">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="64"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="64"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1501">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="62" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="68"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="62" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="68"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1601">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="66" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="72"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="66" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="72"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1701">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="62" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="76"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="62" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="76"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1801">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="66" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="74" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="80"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="66" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="74" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="80"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1901">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="84"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="84"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:2001">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="74" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="82" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="88"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="74" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" frame="82" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="88"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- create, reduced motion: a 0.3 s fade in. -->
+        <LinearAnimation duration="18" name="Create Reduced" id="0:31">
+            <KeyedObject objectId="0:202">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="18"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:292">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:400">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:310">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!--
+            stampAdded, 0.6 s, on stamp n° `stamps` (the host sets `stamps` first, then fires the
+            trigger). Premium: pop with a wave. Artisanale: stamped down, ink splashes.
+        -->
+        <LinearAnimation duration="36" name="Stamp Added" id="0:32">
+            <KeyedObject objectId="0:400">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="0" frame="36"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:430">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="0" frame="8"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:411">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.2" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.18" frame="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.2" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.18" frame="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:412">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.9" frame="36"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.9" frame="36"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0.9" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="36"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:421">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1.7" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="1" y2="0.45"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.92" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="16"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.7" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="1" y2="0.45"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.92" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="16"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.3" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="1" y2="0.45"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.03" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="16"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="5"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:422">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.4" frame="0"/>
+                    <KeyFrameDouble value="0.4" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.15" frame="24"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.4" frame="0"/>
+                    <KeyFrameDouble value="0.4" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.15" frame="24"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="1" frame="8"/>
+                    <KeyFrameDouble value="1" frame="18" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="34"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- stampAdded, reduced motion: the new stamp fades in over 0.3 s. -->
+        <LinearAnimation duration="18" name="Stamp Added Reduced" id="0:33">
+            <KeyedObject objectId="0:400">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="0" frame="18"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:430">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="18"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:411">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:412">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:421">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:422">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- complete, 1.3 s: a full turn of the card, a wave across the stamps, a final halo. -->
+        <LinearAnimation duration="78" name="Complete" id="0:34">
+            <KeyedObject objectId="0:202">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.65" y1="0" x2="0.35" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="6.2831855" frame="46"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.86" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="60"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.86" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="60"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:292">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:400">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:310">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0"/>
+                    <KeyFrameDouble value="0" frame="38" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="78"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.85" frame="0"/>
+                    <KeyFrameDouble value="0.85" frame="38" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.12" frame="78"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.85" frame="0"/>
+                    <KeyFrameDouble value="0.85" frame="38" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.12" frame="78"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1101">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="37" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="43" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="49"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="37" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="43" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="49"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1201">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="52"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="52"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1301">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="43" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="49" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="55"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="43" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="49" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="55"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1401">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="58"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="46" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="58"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1501">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="49" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="55" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="61"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="49" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="55" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="61"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1601">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="64"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="64"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1701">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="55" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="61" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="67"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="55" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="61" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="67"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1801">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="64" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="70"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="58" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="64" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="70"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1901">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="61" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="67" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="73"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="61" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="67" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="73"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:2001">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="64" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="76"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0"/>
+                    <KeyFrameDouble value="1" frame="64" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="76"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- complete, reduced motion: a short halo fade, nothing moves. -->
+        <LinearAnimation duration="18" name="Complete Reduced" id="0:35">
+            <KeyedObject objectId="0:310">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.6" frame="9" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="18"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <Node x="364" y="238" name="Stage" id="0:200">
+            <Node name="Tilt" id="0:201">
+                <DataBindContext sourcePathIds="0:40-0:41" propertyKey="15" converterId="0:142"/>
+                <DataBindContext sourcePathIds="0:40-0:41" propertyKey="13" converterId="0:144"/>
+                <DataBindContext sourcePathIds="0:40-0:42" propertyKey="14" converterId="0:146"/>
+                <Node name="Spin" id="0:202">
+                    <Node x="-340" y="-214" name="Card Body" id="0:210">
+
+                        <!--
+                            ===== stampAdded effect =====
+                            Sits on stamp n° `stamps` (formulas 0:170/0:171). Hidden at rest; the
+                            animation hides the already filled cell under a cover, then lands a copy
+                            of the stamp on it: Premium pops with a wave, Artisanale is stamped down
+                            with ink splashes.
+                        -->
+                        <Node x="340" y="336" opacity="0" name="Stamp Fx" id="0:400">
+                            <DataBindContext sourcePathIds="0:40-0:44" propertyKey="13" converterId="0:170"/>
+                            <DataBindContext sourcePathIds="0:40-0:44" propertyKey="14" converterId="0:171"/>
+                            <Node name="Fx Premium" id="0:410">
+                                <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                <Node name="Pop" id="0:411">
+                                    <Shape name="Pop Check">
+                                        <PointsPath name="Tick">
+                                            <StraightVertex x="-17" y="1"/>
+                                            <StraightVertex x="-5" y="13"/>
+                                            <StraightVertex x="18" y="-12"/>
+                                        </PointsPath>
+                                        <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                            <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape y="-18" name="Pop Shine">
+                                        <Ellipse width="56" height="26" name="Path"/>
+                                        <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                    </Shape>
+                                    <Shape name="Pop Disc">
+                                        <Ellipse width="86" height="86" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                                <Shape name="Wave" id="0:412">
+                                    <Ellipse width="90" height="90" name="Path"/>
+                                    <Stroke thickness="4" transformAffectsStroke="false" name="Stroke">
+                                        <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                    </Stroke>
+                                </Shape>
+                            </Node>
+                            <Node name="Fx Artisanale" id="0:420">
+                                <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                <Node name="Slam" id="0:421">
+                                    <Shape name="Slam Check">
+                                        <PointsPath name="Tick">
+                                            <StraightVertex x="-17" y="1"/>
+                                            <StraightVertex x="-5" y="13"/>
+                                            <StraightVertex x="18" y="-12"/>
+                                        </PointsPath>
+                                        <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                            <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Slam Disc">
+                                        <Ellipse width="86" height="86" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape name="Slam Ink Ring">
+                                        <Ellipse width="98" height="98" name="Path"/>
+                                        <Stroke thickness="2" name="Stroke">
+                                            <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                </Node>
+                                <Shape name="Splats" id="0:422">
+                                    <Ellipse x="-62" y="-30" width="12" height="12" name="Drop 1"/>
+                                    <Ellipse x="58" y="-42" width="9" height="9" name="Drop 2"/>
+                                    <Ellipse x="66" y="26" width="14" height="14" name="Drop 3"/>
+                                    <Ellipse x="-48" y="50" width="8" height="8" name="Drop 4"/>
+                                    <Ellipse x="10" y="-68" width="7" height="7" name="Drop 5"/>
+                                    <Ellipse x="-14" y="66" width="10" height="10" name="Drop 6"/>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                            <Shape name="Cover" id="0:430">
+                                <Ellipse width="104" height="104" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFF8EE" name="Surface"><DataBindContext sourcePathIds="0:40-0:52" propertyKey="37"/></SolidColor>
+                                </Fill>
+                            </Shape>
+                        </Node>
+
+                        <!-- Specular glare that follows the pointer; brighter while hovering. -->
+                        <Node name="Glare" id="0:440">
+                            <DataBindContext sourcePathIds="0:40-0:43" propertyKey="18" converterId="0:160"/>
+                            <ClippingShape sourceId="0:291" name="Card Clip"/>
+                            <Shape x="340" y="214" name="Glare Spot" id="0:441">
+                                <DataBindContext sourcePathIds="0:40-0:41" propertyKey="13" converterId="0:152"/>
+                                <DataBindContext sourcePathIds="0:40-0:42" propertyKey="14" converterId="0:154"/>
+                                <Ellipse width="560" height="560" name="Path"/>
+                                <Fill name="Fill">
+                                    <RadialGradient startX="0" startY="0" endX="280" endY="0" name="Gradient">
+                                        <GradientStop colorValue="FFFFFFFF" position="0"/>
+                                        <GradientStop colorValue="00FFFFFF" position="1"/>
+                                    </RadialGradient>
+                                </Fill>
+                            </Shape>
+                        </Node>
+
+                        <!-- ===== Stamps (cell k sits at its own x/y, art centred on 0,0) ===== -->
+                        <Node name="Stamps" id="0:220">
+                            <Node x="108" y="220" name="Cell 1" id="0:1100">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:131"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:111"/>
+                                <Node name="Cell 1 Fx" id="0:1101">
+                                    <Node name="Filled 1" id="0:1110">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:111"/>
+                                        <Shape name="Check 1">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary">
+                                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/>
+                                                </SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 1">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 1">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary">
+                                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                                </SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 1">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary">
+                                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                                </SolidColor>
+                                                <DashPath name="Dashes">
+                                                    <Dash length="3" name="On"/>
+                                                    <Dash length="3" name="Off"/>
+                                                </DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 1">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62">
+                                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/>
+                                                    </GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 1">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty">
+                                                <DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/>
+                                            </SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 1">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty">
+                                                <DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/>
+                                            </SolidColor>
+                                            <DashPath name="Dashes">
+                                                <Dash length="5" name="On"/>
+                                                <Dash length="6" name="Off"/>
+                                            </DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 1">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1190">
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FF6B7F5A" name="Stamp Empty">
+                                                    <DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/>
+                                                </SolidColor>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1190" text="1" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="224" y="220" name="Cell 2" id="0:1200">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:132"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:112"/>
+                                <Node name="Cell 2 Fx" id="0:1201">
+                                    <Node name="Filled 2" id="0:1210">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:112"/>
+                                        <Shape name="Check 2">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 2">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 2">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 2">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 2">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 2">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 2">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 2">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1290">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1290" text="2" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="340" y="220" name="Cell 3" id="0:1300">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:133"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:113"/>
+                                <Node name="Cell 3 Fx" id="0:1301">
+                                    <Node name="Filled 3" id="0:1310">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:113"/>
+                                        <Shape name="Check 3">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 3">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 3">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 3">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 3">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 3">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 3">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 3">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1390">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1390" text="3" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="456" y="220" name="Cell 4" id="0:1400">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:134"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:114"/>
+                                <Node name="Cell 4 Fx" id="0:1401">
+                                    <Node name="Filled 4" id="0:1410">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:114"/>
+                                        <Shape name="Check 4">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 4">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 4">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 4">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 4">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 4">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 4">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 4">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1490">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1490" text="4" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="572" y="220" name="Cell 5" id="0:1500">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:135"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="14" converterId="0:136"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:115"/>
+                                <Node name="Cell 5 Fx" id="0:1501">
+                                    <Node name="Filled 5" id="0:1510">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:115"/>
+                                        <Shape name="Check 5">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 5">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 5">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 5">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 5">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 5">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 5">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 5">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1590">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1590" text="5" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="108" y="336" name="Cell 6" id="0:1600">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:137"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:116"/>
+                                <Node name="Cell 6 Fx" id="0:1601">
+                                    <Node name="Filled 6" id="0:1610">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:116"/>
+                                        <Shape name="Check 6">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 6">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 6">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 6">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 6">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 6">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 6">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 6">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1690">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1690" text="6" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="224" y="336" name="Cell 7" id="0:1700">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:138"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:117"/>
+                                <Node name="Cell 7 Fx" id="0:1701">
+                                    <Node name="Filled 7" id="0:1710">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:117"/>
+                                        <Shape name="Check 7">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 7">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 7">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 7">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 7">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 7">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 7">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 7">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1790">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1790" text="7" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="340" y="336" name="Cell 8" id="0:1800">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="13" converterId="0:139"/>
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:118"/>
+                                <Node name="Cell 8 Fx" id="0:1801">
+                                    <Node name="Filled 8" id="0:1810">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:118"/>
+                                        <Shape name="Check 8">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 8">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 8">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 8">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 8">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 8">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 8">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 8">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1890">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1890" text="8" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="456" y="336" name="Cell 9" id="0:1900">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:119"/>
+                                <Node name="Cell 9 Fx" id="0:1901">
+                                    <Node name="Filled 9" id="0:1910">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:119"/>
+                                        <Shape name="Check 9">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 9">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 9">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 9">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 9">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 9">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 9">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 9">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:1990">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:1990" text="9" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+
+                            <Node x="572" y="336" name="Cell 10" id="0:2000">
+                                <DataBindContext sourcePathIds="0:40-0:45" propertyKey="18" converterId="0:120"/>
+                                <Node name="Cell 10 Fx" id="0:2001">
+                                    <Node name="Filled 10" id="0:2010">
+                                        <DataBindContext sourcePathIds="0:40-0:44" propertyKey="18" converterId="0:120"/>
+                                        <Shape name="Check 10">
+                                            <PointsPath name="Tick">
+                                                <StraightVertex x="-17" y="1"/>
+                                                <StraightVertex x="-5" y="13"/>
+                                                <StraightVertex x="18" y="-12"/>
+                                            </PointsPath>
+                                            <Stroke thickness="8" cap="round" join="round" name="Stroke">
+                                                <SolidColor colorValue="FFFFFFFF" name="On Primary"><DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/></SolidColor>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape y="-18" name="Shine 10">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="56" height="26" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="30FFFFFF" name="White"/></Fill>
+                                        </Shape>
+                                        <Shape name="Disc 10">
+                                            <Ellipse width="86" height="86" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="Ink Ring 10">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                            <Ellipse width="98" height="98" name="Path"/>
+                                            <Stroke thickness="2" name="Stroke">
+                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
+                                                <DashPath name="Dashes"><Dash length="3" name="On"/><Dash length="3" name="Off"/></DashPath>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape name="Glow 10">
+                                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Ring P 10">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape name="Ring A 10">
+                                        <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                                        <Ellipse width="84" height="84" name="Path"/>
+                                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor>
+                                            <DashPath name="Dashes"><Dash length="5" name="On"/><Dash length="6" name="Off"/></DashPath>
+                                        </Stroke>
+                                    </Shape>
+                                    <Text sizingValue="autoWidth" originX="0.5" originY="0.5" name="Number 10">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:81" name="Number Style" id="0:2090">
+                                            <Fill name="Fill"><SolidColor colorValue="FF6B7F5A" name="Stamp Empty"><DataBindContext sourcePathIds="0:40-0:56" propertyKey="37"/></SolidColor></Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:2090" text="10" name="Run"/>
+                                    </Text>
+                                </Node>
+                            </Node>
+                        </Node>
+
+                        <!-- Neutral wash over the face during `create`: the card takes the merchant's colours. -->
+                        <Shape x="340" y="214" opacity="0" name="Tint" id="0:292">
+                            <Rectangle width="680" height="428" cornerRadiusTL="28" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFB9B4AC" name="Neutral"/></Fill>
+                        </Shape>
+
+                        <!-- ===== Header ===== -->
+                        <Image x="72" y="64" scaleX="0.25" scaleY="0.25" assetId="0:85" name="Logo" id="0:250">
+                            <DataBindContext sourcePathIds="0:40-0:57" propertyKey="206"/>
+                        </Image>
+
+                        <Text x="120" y="82" sizingValue="autoWidth" name="Reward" id="0:260">
+                            <TextStylePaint fontSize="17" fontAssetId="0:81" name="Reward Style" id="0:261">
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="On Primary">
+                                        <DataBindContext sourcePathIds="0:40-0:55" propertyKey="37"/>
+                                    </SolidColor>
+                                </Fill>
+                                <TextStyleBackground cornerRadius="14" name="Pill">
+                                    <Stroke thickness="18" join="round" name="Padding">
+                                        <SolidColor colorValue="FFC8161D" name="Primary">
+                                            <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Stroke>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFC8161D" name="Primary">
+                                            <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStyleBackground>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:261" text="Une pizza offerte" name="Reward Run">
+                                <DataBindContext sourcePathIds="0:40-0:51" propertyKey="268"/>
+                            </TextValueRun>
+                        </Text>
+
+                        <Node name="Header Premium" id="0:230">
+                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                            <Text x="120" y="30" width="370" height="40" sizingValue="fixed" wrapValue="noWrap"
+                                  overflowValue="ellipsis" name="Name P" id="0:231">
+                                <TextStylePaint fontSize="30" fontAssetId="0:80" name="Name P Style" id="0:232">
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF1F3D12" name="On Surface">
+                                            <DataBindContext sourcePathIds="0:40-0:53" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:232" text="Pizzapéro" name="Name Run">
+                                    <DataBindContext sourcePathIds="0:40-0:50" propertyKey="268"/>
+                                </TextValueRun>
+                            </Text>
+                            <Text x="644" y="26" sizingValue="autoWidth" originX="1" name="Count P" id="0:233">
+                                <TextStylePaint fontSize="46" fontAssetId="0:80" name="Count P Big" id="0:234">
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF1F3D12" name="On Surface">
+                                            <DataBindContext sourcePathIds="0:40-0:53" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStylePaint>
+                                <TextStylePaint fontSize="22" fontAssetId="0:80" name="Count P Small" id="0:235">
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF1F3D12" name="On Surface">
+                                            <DataBindContext sourcePathIds="0:40-0:53" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:234" text="6" name="Stamps Run">
+                                    <DataBindContext sourcePathIds="0:40-0:44" propertyKey="268" converterId="0:104"/>
+                                </TextValueRun>
+                                <TextValueRun styleId="0:235" text=" / " name="Slash Run"/>
+                                <TextValueRun styleId="0:235" text="10" name="Required Run">
+                                    <DataBindContext sourcePathIds="0:40-0:45" propertyKey="268" converterId="0:104"/>
+                                </TextValueRun>
+                            </Text>
+                        </Node>
+
+                        <Node name="Header Artisanale" id="0:240">
+                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                            <Text x="120" y="28" width="370" height="42" sizingValue="fixed" wrapValue="noWrap"
+                                  overflowValue="ellipsis" name="Name A" id="0:241">
+                                <TextStylePaint fontSize="32" fontAssetId="0:82" name="Name A Style" id="0:242">
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFC8161D" name="Primary">
+                                            <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:242" text="Pizzapéro" name="Name Run">
+                                    <DataBindContext sourcePathIds="0:40-0:50" propertyKey="268"/>
+                                </TextValueRun>
+                            </Text>
+                            <Text x="644" y="22" sizingValue="autoWidth" originX="1" name="Count A" id="0:243">
+                                <TextStylePaint fontSize="50" fontAssetId="0:82" name="Count A Big" id="0:244">
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFC8161D" name="Primary">
+                                            <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStylePaint>
+                                <TextStylePaint fontSize="24" fontAssetId="0:82" name="Count A Small" id="0:245">
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFC8161D" name="Primary">
+                                            <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                        </SolidColor>
+                                    </Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:244" text="6" name="Stamps Run">
+                                    <DataBindContext sourcePathIds="0:40-0:44" propertyKey="268" converterId="0:104"/>
+                                </TextValueRun>
+                                <TextValueRun styleId="0:245" text=" / " name="Slash Run"/>
+                                <TextValueRun styleId="0:245" text="10" name="Required Run">
+                                    <DataBindContext sourcePathIds="0:40-0:45" propertyKey="268" converterId="0:104"/>
+                                </TextValueRun>
+                            </Text>
+                        </Node>
+
+                        <!-- ===== Card face decor ===== -->
+                        <Node name="Decor Premium" id="0:270">
+                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
+                            <ClippingShape sourceId="0:291" name="Card Clip"/>
+                            <Shape x="340" y="214" name="Edge Light" id="0:271">
+                                <Rectangle width="678" height="426" cornerRadiusTL="27" name="Path"/>
+                                <Stroke thickness="2" name="Stroke">
+                                    <LinearGradient startX="-340" startY="-214" endX="340" endY="214" name="Gradient">
+                                        <GradientStop colorValue="66FFFFFF" position="0"/>
+                                        <GradientStop colorValue="10FFFFFF" position="0.5"/>
+                                        <GradientStop colorValue="40FFFFFF" position="1"/>
+                                    </LinearGradient>
+                                </Stroke>
+                            </Shape>
+                            <Shape x="340" y="214" opacity="0.2" name="Holo" id="0:272">
+                                <DataBindContext sourcePathIds="0:40-0:41" propertyKey="13" converterId="0:156"/>
+                                <Rectangle width="900" height="640" name="Path"/>
+                                <Fill name="Fill">
+                                    <LinearGradient startX="-420" startY="-260" endX="420" endY="260" name="Gradient">
+                                        <GradientStop colorValue="00FF5A5A" position="0"/>
+                                        <GradientStop colorValue="FFFF5A5A" position="0.2"/>
+                                        <GradientStop colorValue="FFFFD25A" position="0.35"/>
+                                        <GradientStop colorValue="FF5AFF9C" position="0.5"/>
+                                        <GradientStop colorValue="FF5AB4FF" position="0.65"/>
+                                        <GradientStop colorValue="FFB45AFF" position="0.8"/>
+                                        <GradientStop colorValue="00B45AFF" position="1"/>
+                                    </LinearGradient>
+                                </Fill>
+                            </Shape>
+                        </Node>
+
+                        <Node name="Decor Artisanale" id="0:280">
+                            <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:100"/>
+                            <ClippingShape sourceId="0:291" name="Card Clip"/>
+                            <Shape x="340" y="214" opacity="0.55" name="Stitch" id="0:281">
+                                <Rectangle width="648" height="396" cornerRadiusTL="18" name="Path"/>
+                                <Stroke thickness="1.5" cap="round" name="Stroke">
+                                    <SolidColor colorValue="FFC8161D" name="Primary">
+                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
+                                    </SolidColor>
+                                    <DashPath name="Dashes">
+                                        <Dash length="6" name="On"/>
+                                        <Dash length="5" name="Off"/>
+                                    </DashPath>
+                                </Stroke>
+                            </Shape>
+                            <Shape x="340" y="214" name="Paper" id="0:282">
+                                <Rectangle width="680" height="428" name="Path"/>
+                                <Fill name="Fill">
+                                    <RadialGradient startX="-60" startY="-80" endX="420" endY="-80" name="Gradient">
+                                        <GradientStop colorValue="00FFFFFF" position="0"/>
+                                        <GradientStop colorValue="00FFFFFF" position="0.55"/>
+                                        <GradientStop colorValue="1A5A3A1A" position="1"/>
+                                    </RadialGradient>
+                                </Fill>
+                            </Shape>
+                        </Node>
+
+                        <Shape x="340" y="214" name="Surface" id="0:290">
+                            <Rectangle width="680" height="428" cornerRadiusTL="28" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFFFF8EE" name="Surface">
+                                    <DataBindContext sourcePathIds="0:40-0:52" propertyKey="37"/>
+                                </SolidColor>
+                            </Fill>
+                        </Shape>
+                        <Shape x="340" y="214" name="Card Mask" id="0:291">
+                            <Rectangle width="680" height="428" cornerRadiusTL="28" name="Path"/>
+                        </Shape>
+                    </Node>
+
+                    <!--
+                        Soft effects are gradients and stacked shapes, never Feather: the web
+                        `@rive-app/canvas` runtime draws Feather (and clockwise fills) through a
+                        hidden WebGL2 context, and this card must render with Canvas 2D only.
+                    -->
+
+                    <!-- Victory halo, behind the card: a radial gradient squashed into an ellipse. -->
+                    <Node opacity="0" name="Halo" id="0:310">
+                        <Shape scaleY="0.66" name="Halo Glow">
+                            <Ellipse width="800" height="800" name="Path"/>
+                            <Fill name="Glow">
+                                <RadialGradient startX="0" startY="0" endX="400" endY="0" name="Gradient">
+                                    <GradientStop colorValue="FFC8161D" position="0">
+                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/>
+                                    </GradientStop>
+                                    <GradientStop colorValue="FFC8161D" position="0.5">
+                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/>
+                                    </GradientStop>
+                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                </RadialGradient>
+                            </Fill>
+                        </Shape>
+                    </Node>
+
+                    <!-- Drop shadow: three faint rounded rectangles, each a little larger. -->
+                    <Node y="16" name="Shadow" id="0:300">
+                        <DataBindContext sourcePathIds="0:40-0:41" propertyKey="13" converterId="0:148"/>
+                        <DataBindContext sourcePathIds="0:40-0:42" propertyKey="14" converterId="0:150"/>
+                        <Shape name="Shadow Core">
+                            <Rectangle width="672" height="420" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="1A000000" name="Shade"/></Fill>
+                        </Shape>
+                        <Shape name="Shadow Mid">
+                            <Rectangle width="690" height="438" cornerRadiusTL="38" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="12000000" name="Shade"/></Fill>
+                        </Shape>
+                        <Shape name="Shadow Outer">
+                            <Rectangle width="712" height="460" cornerRadiusTL="48" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="0A000000" name="Shade"/></Fill>
+                        </Shape>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+    </Artboard>
+</Rive>

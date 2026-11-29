@@ -17,8 +17,14 @@ export interface MerchantColors {
   readonly stampEmpty: string;
 }
 
+/** Visual direction of the animated card. */
+export type CardStyle = 'premium' | 'artisanale';
+
 export interface MerchantLogo {
+  /** Vector logo used by the HTML card. */
   readonly src: string;
+  /** PNG version of the logo (256×256), used by the Rive card. */
+  readonly raster: string;
   readonly width: number;
   readonly height: number;
 }
@@ -31,6 +37,8 @@ export interface MerchantTheme {
   readonly rewardName: string;
   readonly stampsRequired: number;
   readonly colors: MerchantColors;
+  /** Default direction of the animated card. */
+  readonly cardStyle: CardStyle;
 }
 
 /** CSS custom properties consumed by the card styles (`var(--lc-color-*)`). */

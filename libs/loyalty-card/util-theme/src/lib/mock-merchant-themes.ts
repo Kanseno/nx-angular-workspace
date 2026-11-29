@@ -4,7 +4,7 @@ import { DEFAULT_STAMPS_REQUIRED, MerchantTheme } from './merchant-theme';
  * Mock merchants used until the API exists (see issue #6).
  * Logos are served by the app from `public/merchants/`.
  */
-export type MockMerchantId = 'fournil' | 'lumiere';
+export type MockMerchantId = 'fournil' | 'lumiere' | 'pizzapero';
 
 export const MOCK_MERCHANT_THEMES: Readonly<
   Record<MockMerchantId, MerchantTheme>
@@ -12,7 +12,12 @@ export const MOCK_MERCHANT_THEMES: Readonly<
   fournil: {
     id: 'fournil',
     name: 'Le Fournil d’Élise',
-    logo: { src: '/merchants/fournil.svg', width: 64, height: 64 },
+    logo: {
+      src: '/merchants/fournil.svg',
+      raster: '/merchants/fournil.png',
+      width: 64,
+      height: 64,
+    },
     rewardName: 'Une viennoiserie offerte',
     stampsRequired: DEFAULT_STAMPS_REQUIRED,
     colors: {
@@ -23,11 +28,17 @@ export const MOCK_MERCHANT_THEMES: Readonly<
       onPrimary: '#ffffff',
       stampEmpty: '#8a7563',
     },
+    cardStyle: 'artisanale',
   },
   lumiere: {
     id: 'lumiere',
     name: 'Café Lumière',
-    logo: { src: '/merchants/lumiere.svg', width: 64, height: 64 },
+    logo: {
+      src: '/merchants/lumiere.svg',
+      raster: '/merchants/lumiere.png',
+      width: 64,
+      height: 64,
+    },
     rewardName: 'Un café filtre offert',
     stampsRequired: 8,
     colors: {
@@ -38,5 +49,27 @@ export const MOCK_MERCHANT_THEMES: Readonly<
       onPrimary: '#1b1307',
       stampEmpty: '#8aa0b5',
     },
+    cardStyle: 'premium',
+  },
+  pizzapero: {
+    id: 'pizzapero',
+    name: 'Pizzapéro',
+    logo: {
+      src: '/merchants/pizzapero.svg',
+      raster: '/merchants/pizzapero.png',
+      width: 64,
+      height: 64,
+    },
+    rewardName: 'Une pizza offerte',
+    stampsRequired: DEFAULT_STAMPS_REQUIRED,
+    colors: {
+      background: '#F1E9D8',
+      surface: '#FFF8EE',
+      onSurface: '#1F3D12',
+      primary: '#C8161D',
+      onPrimary: '#FFFFFF',
+      stampEmpty: '#6B7F5A',
+    },
+    cardStyle: 'artisanale',
   },
 };

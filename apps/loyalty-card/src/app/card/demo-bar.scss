@@ -1,0 +1,38 @@
+:host {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+}
+
+.demo__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.demo__actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+button {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0.125rem solid var(--lc-color-primary, currentColor);
+  border-radius: 0.75rem;
+  background: var(--lc-color-surface, transparent);
+  color: var(--lc-color-on-surface, inherit);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    border-style: dashed;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

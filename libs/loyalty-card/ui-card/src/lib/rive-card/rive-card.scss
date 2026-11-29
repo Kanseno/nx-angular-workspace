@@ -1,0 +1,46 @@
+// The HTML card and the Rive canvas share one grid cell. Until Rive is ready (and
+// whenever it fails) the HTML card is what shows; once it is, the canvas fades in and
+// the HTML card stays in the DOM, visually hidden, for screen readers.
+:host {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  // Keep vertical scrolling on touch screens; horizontal moves tilt the card.
+  touch-action: pan-y;
+}
+
+.frame {
+  display: grid;
+  justify-items: center;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.frame__canvas {
+  display: block;
+  inline-size: 100%;
+  // Artboard `Card` is 728×476 (card 680×428 plus room for the tilt and shadow).
+  aspect-ratio: 728 / 476;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+
+  .frame--live & {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
