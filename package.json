@@ -1,8 +1,15 @@
 {
-  "name": "@org/source",
+  "name": "@nx-angular-workspace/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "nx serve shell",
+    "build": "nx build shell",
+    "test": "nx run-many -t test",
+    "lint": "nx run-many -t lint",
+    "e2e": "nx e2e shell-e2e",
+    "affected": "nx affected -t lint test build"
+  },
   "private": true,
   "dependencies": {},
   "devDependencies": {
@@ -16,8 +23,5 @@
     "tslib": "^2.3.0",
     "typescript": "~6.0.3"
   },
-  "workspaces": [
-    "packages/*"
-  ],
-  "packageManager": "npm@10.9.2"
+  "packageManager": "npm@11.20.0"
 }
