@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme';
+import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme/testing';
 import { LoyaltyCard } from './loyalty-card';
 
 describe('LoyaltyCard', () => {

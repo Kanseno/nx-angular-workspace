@@ -1,4 +1,4 @@
-import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme';
+import { MOCK_MERCHANT_THEMES } from '@nx-angular-workspace/loyalty-card-util-theme/testing';
 import { hexToArgb, pointerToPercent, toRiveCardData } from './rive-card-data';
 
 const pizzapero = MOCK_MERCHANT_THEMES.pizzapero;

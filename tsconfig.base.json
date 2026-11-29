@@ -25,8 +25,14 @@
       "@nx-angular-workspace/loyalty-card-util-theme": [
         "./libs/loyalty-card/util-theme/src/index.ts"
       ],
+      "@nx-angular-workspace/loyalty-card-util-theme/testing": [
+        "./libs/loyalty-card/util-theme/src/testing.ts"
+      ],
       "@nx-angular-workspace/loyalty-card-ui-card": [
         "./libs/loyalty-card/ui-card/src/index.ts"
+      ],
+      "@nx-angular-workspace/loyalty-card-data-access-merchant": [
+        "./libs/loyalty-card/data-access-merchant/src/index.ts"
       ]
     }
   },

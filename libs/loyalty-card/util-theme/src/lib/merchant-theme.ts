@@ -23,11 +23,22 @@ export type CardStyle = 'premium' | 'artisanale';
 export interface MerchantLogo {
   /** Vector logo used by the HTML card. */
   readonly src: string;
-  /** PNG version of the logo (256×256), used by the Rive card. */
-  readonly raster: string;
+  /**
+   * Raster version of the logo (PNG, JPEG or WebP), used by the Rive card.
+   * `null`: the Rive card keeps the logo it was published with.
+   */
+  readonly raster: string | null;
   readonly width: number;
   readonly height: number;
 }
+
+/** Neutral logo shown when a merchant has none. */
+export const DEFAULT_MERCHANT_LOGO: MerchantLogo = {
+  src: '/merchants/default.svg',
+  raster: null,
+  width: 64,
+  height: 64,
+};
 
 /** Everything needed to render the shared card template for one merchant. */
 export interface MerchantTheme {
