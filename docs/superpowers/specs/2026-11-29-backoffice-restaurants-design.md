@@ -71,17 +71,17 @@ lit l'API dans ce chantier**.
 
 ### 1. Modèle de données (table `merchants`)
 
-| Champ            | Type                          | Notes                                                                    |
-| ---------------- | ----------------------------- | ------------------------------------------------------------------------ |
-| `id`             | texte, PK                     | slug généré à partir du nom à la création (`fournil`), suffixe si doublon ; immuable |
-| `name`           | texte, 1–80 car.              | titre du restaurant                                                      |
-| `template`       | `'premium' \| 'artisanale'`   | modèle de carte (directions de l'issue #15)                              |
-| `active`         | booléen                       | `false` à la création (mon choix : on active quand le logo est prêt)    |
-| `logoFile`       | texte, nullable               | nom du fichier stocké, ex. `fournil-3f2a9c.webp`                         |
-| `rewardName`     | texte                         | défaut « Une récompense offerte »                                       |
-| `stampsRequired` | entier                        | défaut `DEFAULT_STAMPS_REQUIRED` (10)                                    |
-| `colors`         | JSON (6 couleurs hex)         | défaut : palette d'un des mocks existants (Fournil), mon choix          |
-| `createdAt`, `updatedAt` | texte ISO              |                                                                          |
+| Champ                    | Type                        | Notes                                                                                |
+| ------------------------ | --------------------------- | ------------------------------------------------------------------------------------ |
+| `id`                     | texte, PK                   | slug généré à partir du nom à la création (`fournil`), suffixe si doublon ; immuable |
+| `name`                   | texte, 1–80 car.            | titre du restaurant                                                                  |
+| `template`               | `'premium' \| 'artisanale'` | modèle de carte (directions de l'issue #15)                                          |
+| `active`                 | booléen                     | `false` à la création (mon choix : on active quand le logo est prêt)                 |
+| `logoFile`               | texte, nullable             | nom du fichier stocké, ex. `fournil-3f2a9c.webp`                                     |
+| `rewardName`             | texte                       | défaut « Une récompense offerte »                                                    |
+| `stampsRequired`         | entier                      | défaut `DEFAULT_STAMPS_REQUIRED` (10)                                                |
+| `colors`                 | JSON (6 couleurs hex)       | défaut : palette d'un des mocks existants (Fournil), mon choix                       |
+| `createdAt`, `updatedAt` | texte ISO                   |                                                                                      |
 
 - Emplacement : dossier de données `API_DATA_DIR` (défaut `apps/api/.data/`, ignoré par git) contenant
   `merchants.sqlite` et `logos/`.
