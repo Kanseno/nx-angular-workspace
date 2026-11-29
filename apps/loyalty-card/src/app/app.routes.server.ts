@@ -1,0 +1,10 @@
+import { RenderMode, ServerRoute } from '@angular/ssr';
+
+export const serverRoutes: ServerRoute[] = [
+  // Public, identical for everyone: generated at build time (SSG).
+  { path: '', renderMode: RenderMode.Prerender },
+  { path: 'mentions-legales', renderMode: RenderMode.Prerender },
+  // One page per customer: rendered on each request (SSR).
+  { path: 'card/:token', renderMode: RenderMode.Server },
+  { path: '**', renderMode: RenderMode.Server },
+];

@@ -78,6 +78,10 @@ const eslintConfig = [
               onlyDependOnLibsWithTags: ['platform:node', 'platform:shared'],
             },
             {
+              sourceTag: 'scope:loyalty-card',
+              onlyDependOnLibsWithTags: ['scope:loyalty-card', 'scope:shared'],
+            },
+            {
               sourceTag: 'type:e2e',
               onlyDependOnLibsWithTags: ['*'],
             },

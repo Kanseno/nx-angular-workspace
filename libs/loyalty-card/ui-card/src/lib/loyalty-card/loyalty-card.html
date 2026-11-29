@@ -1,0 +1,37 @@
+<header class="card__header">
+  <img
+    class="card__logo"
+    [ngSrc]="theme().logo.src"
+    [width]="theme().logo.width"
+    [height]="theme().logo.height"
+    alt=""
+    priority
+  />
+  <h2 class="card__merchant">{{ theme().name }}</h2>
+</header>
+
+<p class="card__progress">
+  <span class="card__count" aria-hidden="true"
+    >{{ earned() }}/{{ required() }}</span
+  >
+  <span class="visually-hidden"
+    >{{ earned() }} tampons sur {{ required() }}</span
+  >
+</p>
+
+<ol class="card__stamps" aria-hidden="true">
+  @for (filled of slots(); track $index) {
+  <li class="stamp" [class.stamp--filled]="filled"></li>
+  }
+</ol>
+
+<p class="card__reward">
+  <span class="card__reward-label">Récompense</span>
+  <span class="card__reward-name">{{ theme().rewardName }}</span>
+</p>
+
+<p class="card__status">
+  @switch (remaining()) { @case (0) { Votre récompense est prête ! } @case (1) {
+  Encore 1 tampon avant votre récompense } @default { Encore {{ remaining() }}
+  tampons avant votre récompense } }
+</p>
