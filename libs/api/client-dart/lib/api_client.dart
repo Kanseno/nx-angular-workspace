@@ -204,16 +204,28 @@ class ApiClient {
           return valueString == 'true' || valueString == '1';
         case 'DateTime':
           return value is DateTime ? value : DateTime.tryParse(value);
+        case 'CardDto':
+          return CardDto.fromJson(value);
         case 'CardTemplate':
           return CardTemplateTypeTransformer().decode(value);
         case 'CreateMerchantDto':
           return CreateMerchantDto.fromJson(value);
+        case 'CreateStampCodeDto':
+          return CreateStampCodeDto.fromJson(value);
         case 'HealthDto':
           return HealthDto.fromJson(value);
         case 'MerchantColorsDto':
           return MerchantColorsDto.fromJson(value);
         case 'MerchantDto':
           return MerchantDto.fromJson(value);
+        case 'RedeemResultDto':
+          return RedeemResultDto.fromJson(value);
+        case 'RedeemStampCodeDto':
+          return RedeemStampCodeDto.fromJson(value);
+        case 'StampCodeDto':
+          return StampCodeDto.fromJson(value);
+        case 'StampCodeStatus':
+          return StampCodeStatusTypeTransformer().decode(value);
         case 'UpdateMerchantDto':
           return UpdateMerchantDto.fromJson(value);
         default:

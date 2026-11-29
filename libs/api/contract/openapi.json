@@ -1,6 +1,24 @@
 {
   "components": {
     "schemas": {
+      "CardDto": {
+        "properties": {
+          "merchantId": {
+            "example": "fournil",
+            "type": "string"
+          },
+          "stamps": {
+            "example": 2,
+            "type": "number"
+          },
+          "token": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": ["token", "merchantId", "stamps"],
+        "type": "object"
+      },
       "CardTemplate": {
         "enum": ["premium", "artisanale"],
         "type": "string"
@@ -21,6 +39,19 @@
           }
         },
         "required": ["name", "template"],
+        "type": "object"
+      },
+      "CreateStampCodeDto": {
+        "properties": {
+          "stamps": {
+            "description": "Stamps granted by the code",
+            "example": 2,
+            "maximum": 5,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": ["stamps"],
         "type": "object"
       },
       "HealthDto": {
@@ -142,6 +173,64 @@
           "updatedAt"
         ],
         "type": "object"
+      },
+      "RedeemResultDto": {
+        "properties": {
+          "added": {
+            "description": "Stamps actually added (0 when the card was already full)",
+            "example": 2,
+            "type": "number"
+          },
+          "card": {
+            "$ref": "#/components/schemas/CardDto"
+          }
+        },
+        "required": ["card", "added"],
+        "type": "object"
+      },
+      "RedeemStampCodeDto": {
+        "properties": {
+          "cardToken": {
+            "description": "Card kept by the customer; a new card is created when missing or unknown",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StampCodeDto": {
+        "properties": {
+          "code": {
+            "description": "One-time code",
+            "format": "uuid",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "merchantId": {
+            "example": "fournil",
+            "type": "string"
+          },
+          "stamps": {
+            "example": 2,
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StampCodeStatus"
+              }
+            ]
+          }
+        },
+        "required": ["code", "merchantId", "stamps", "expiresAt", "status"],
+        "type": "object"
+      },
+      "StampCodeStatus": {
+        "enum": ["pending", "redeemed", "expired"],
+        "type": "string"
       },
       "UpdateMerchantDto": {
         "properties": {
@@ -413,6 +502,38 @@
         "tags": ["admin-merchants"]
       }
     },
+    "/api/cards/{token}": {
+      "get": {
+        "operationId": "getCard",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "A customer card",
+        "tags": ["cards"]
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "getHealth",
@@ -486,6 +607,122 @@
         },
         "summary": "An active merchant; 404 when missing or inactive",
         "tags": ["merchants"]
+      }
+    },
+    "/api/stamp-codes": {
+      "post": {
+        "operationId": "createStampCode",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStampCodeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StampCodeDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": ""
+          },
+          "404": {
+            "description": "Demo merchant missing or inactive"
+          }
+        },
+        "summary": "Issue a one-time code for the demo merchant (valid 5 minutes)",
+        "tags": ["stamp-codes"]
+      }
+    },
+    "/api/stamp-codes/{code}": {
+      "get": {
+        "operationId": "getStampCode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StampCodeDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "Status and merchant of a code",
+        "tags": ["stamp-codes"]
+      }
+    },
+    "/api/stamp-codes/{code}/redeem": {
+      "post": {
+        "operationId": "redeemStampCode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemStampCodeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedeemResultDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "Unknown code or merchant unavailable"
+          },
+          "409": {
+            "description": "Code already used"
+          },
+          "410": {
+            "description": "Code expired"
+          }
+        },
+        "summary": "Consume a code and add its stamps to the customer card",
+        "tags": ["stamp-codes"]
       }
     }
   },
