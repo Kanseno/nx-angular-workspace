@@ -31,14 +31,24 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
-  webServer: {
-    command: isCI
-      ? 'npx nx run loyalty-card:serve-ssr'
-      : 'npx nx run loyalty-card:serve',
-    url: getReadyUrl('http://localhost:4300'),
-    reuseExistingServer: true,
-    cwd: workspaceRoot,
-  },
+  webServer: [
+    // The card reads merchants from the API, started on a fresh, seeded database
+    // (Fournil, Lumière, Pizzapéro) so runs never depend on local data.
+    {
+      command: 'npx nx run api:serve-e2e',
+      url: 'http://localhost:3000/api/health',
+      reuseExistingServer: true,
+      cwd: workspaceRoot,
+    },
+    {
+      command: isCI
+        ? 'npx nx run loyalty-card:serve-ssr'
+        : 'npx nx run loyalty-card:serve',
+      url: getReadyUrl('http://localhost:4300'),
+      reuseExistingServer: true,
+      cwd: workspaceRoot,
+    },
+  ],
   projects: [
     // Mobile-first: the reference viewport is 390x844.
     {

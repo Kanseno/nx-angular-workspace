@@ -16,15 +16,12 @@ import {
 import {
   CardStyle,
   merchantThemeCssVars,
-  MOCK_MERCHANT_THEMES,
 } from '@nx-angular-workspace/loyalty-card-util-theme';
+import { CardResolution } from './card-resolution';
 import { DemoBar } from './demo-bar';
-import { CustomerCard } from './mock-cards';
 
 /** Victory starts once the last stamp has landed (stampAdded lasts 0.6 s). */
 const COMPLETE_DELAY_MS = 600;
-
-const DEMO_MERCHANTS = Object.values(MOCK_MERCHANT_THEMES);
 
 /** `/card/:token` — server-rendered, one per customer. `?demo` adds demo controls. */
 @Component({
@@ -55,6 +52,13 @@ const DEMO_MERCHANTS = Object.values(MOCK_MERCHANT_THEMES);
           <a routerLink="/mentions-legales">Mentions légales</a>
         </footer>
       </main>
+    } @else if (card()?.status === 'unavailable') {
+      <main class="page page--neutral">
+        <h1>Carte momentanément indisponible</h1>
+        <p role="alert">
+          Service momentanément indisponible, réessayez dans un instant.
+        </p>
+      </main>
     } @else {
       <main class="page page--neutral">
         <h1>Carte introuvable</h1>
@@ -69,13 +73,22 @@ const DEMO_MERCHANTS = Object.values(MOCK_MERCHANT_THEMES);
 })
 export class CardPage {
   /** Bound from the route resolver (`withComponentInputBinding`). */
-  readonly card = input<CustomerCard | null>(null);
+  readonly card = input<CardResolution | null>(null);
   /** `?demo` query parameter: present (any value) turns the demo bar on. */
   readonly demo = input<string | undefined>(undefined);
 
+  private readonly found = computed(() => {
+    const resolution = this.card();
+    return resolution?.status === 'found' ? resolution : null;
+  });
+
   /** Local, demo-only state: starts from the card and is never persisted. */
-  protected readonly theme = linkedSignal(() => this.card()?.theme ?? null);
-  protected readonly stamps = linkedSignal(() => this.card()?.stamps ?? 0);
+  protected readonly theme = linkedSignal(
+    () => this.found()?.card.theme ?? null,
+  );
+  protected readonly stamps = linkedSignal(
+    () => this.found()?.card.stamps ?? 0,
+  );
   protected readonly style = linkedSignal<CardStyle>(
     () => this.theme()?.cardStyle ?? 'premium',
   );
@@ -124,9 +137,14 @@ export class CardPage {
     );
   }
 
+  /** Cycles through the active merchants (fetched with `?demo`). */
   protected nextMerchant(): void {
-    const current = DEMO_MERCHANTS.findIndex((t) => t.id === this.theme()?.id);
-    this.theme.set(DEMO_MERCHANTS[(current + 1) % DEMO_MERCHANTS.length]);
+    const themes = this.found()?.demoThemes ?? [];
+    if (themes.length === 0) {
+      return;
+    }
+    const current = themes.findIndex((t) => t.id === this.theme()?.id);
+    this.theme.set(themes[(current + 1) % themes.length]);
     this.restart();
   }
 
