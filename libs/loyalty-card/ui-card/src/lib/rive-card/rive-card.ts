@@ -159,7 +159,7 @@ export class RiveCard {
         src: RIVE_CARD_FILE_URL,
         canvas: this.canvas().nativeElement,
         artboard: 'Card',
-        stateMachines: 'Card',
+        stateMachine: 'Card',
         autoplay: true,
         autoBind: true,
         onLoad: () => this.onLoaded(),
