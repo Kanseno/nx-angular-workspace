@@ -68,6 +68,9 @@ String parameterToString(dynamic value) {
   if (value is CardTemplate) {
     return CardTemplateTypeTransformer().encode(value).toString();
   }
+  if (value is StampCodeStatus) {
+    return StampCodeStatusTypeTransformer().encode(value).toString();
+  }
   return value.toString();
 }
 

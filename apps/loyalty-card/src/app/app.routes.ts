@@ -19,6 +19,11 @@ export const appRoutes: Route[] = [
     loadComponent: () => import('./card/card-page').then((m) => m.CardPage),
   },
   {
+    path: 'scan/:code',
+    title: 'Ajout de coches · Carte fidélité',
+    loadComponent: () => import('./scan/scan-page').then((m) => m.ScanPage),
+  },
+  {
     path: '**',
     title: 'Page introuvable · Carte fidélité',
     loadComponent: () => import('./pages/not-found').then((m) => m.NotFound),

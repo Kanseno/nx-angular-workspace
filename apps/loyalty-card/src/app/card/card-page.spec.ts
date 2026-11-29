@@ -127,6 +127,40 @@ describe('CardPage', () => {
     expect(el.querySelector('h1')?.textContent).toContain('Café Lumière');
   });
 
+  describe('after a stamp QR code', () => {
+    async function renderAdded(added: string | undefined): Promise<string> {
+      await render(found(6));
+      if (added !== undefined) {
+        fixture.componentRef.setInput('added', added);
+        await fixture.whenStable();
+      }
+      return (
+        el.querySelector('.page__added[role="status"]')?.textContent?.trim() ??
+        ''
+      );
+    }
+
+    it('announces several stamps', async () => {
+      expect(await renderAdded('2')).toBe('+2 coches');
+    });
+
+    it('announces a single stamp', async () => {
+      expect(await renderAdded('1')).toBe('+1 coche');
+    });
+
+    it('announces a full card when nothing was added', async () => {
+      expect(await renderAdded('0')).toBe('Carte complète');
+    });
+
+    it('shows nothing without ?added', async () => {
+      expect(await renderAdded(undefined)).toBe('');
+    });
+
+    it('shows nothing with a malformed ?added', async () => {
+      expect(await renderAdded('abc')).toBe('');
+    });
+  });
+
   it('shows a not-found message for an unknown card', async () => {
     await render({ status: 'not-found' });
     expect(el.querySelector('h1')?.textContent).toBe('Carte introuvable');

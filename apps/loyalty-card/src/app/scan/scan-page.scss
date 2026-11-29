@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.scan {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  max-inline-size: 36rem;
+  min-block-size: 100dvh;
+  margin-inline: auto;
+  padding: 1.5rem 1rem;
+  background: var(--lc-page-background);
+  color: var(--lc-page-text);
+
+  a {
+    color: inherit;
+  }
+}

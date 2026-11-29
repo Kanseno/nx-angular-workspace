@@ -7,11 +7,17 @@ export { RequestBuilder } from './request-builder';
 export type { StrictHttpResponse } from './strict-http-response';
 export { Api } from './api';
 
+export type { CardDto } from './models/card-dto';
 export type { CardTemplate } from './models/card-template';
 export type { CreateMerchantDto } from './models/create-merchant-dto';
+export type { CreateStampCodeDto } from './models/create-stamp-code-dto';
 export type { HealthDto } from './models/health-dto';
 export type { MerchantColorsDto } from './models/merchant-colors-dto';
 export type { MerchantDto } from './models/merchant-dto';
+export type { RedeemResultDto } from './models/redeem-result-dto';
+export type { RedeemStampCodeDto } from './models/redeem-stamp-code-dto';
+export type { StampCodeDto } from './models/stamp-code-dto';
+export type { StampCodeStatus } from './models/stamp-code-status';
 export type { UpdateMerchantDto } from './models/update-merchant-dto';
 
 export type { ListMerchants$Params as ListMerchants$Params } from './fn/admin-merchants/list-merchants';
@@ -28,9 +34,17 @@ export type { UploadMerchantLogo$Params as UploadMerchantLogo$Params } from './f
 export { uploadMerchantLogo as uploadMerchantLogo } from './fn/admin-merchants/upload-merchant-logo';
 export type { DeleteMerchantLogo$Params as DeleteMerchantLogo$Params } from './fn/admin-merchants/delete-merchant-logo';
 export { deleteMerchantLogo as deleteMerchantLogo } from './fn/admin-merchants/delete-merchant-logo';
+export type { GetCard$Params as GetCard$Params } from './fn/cards/get-card';
+export { getCard as getCard } from './fn/cards/get-card';
 export type { GetHealth$Params as GetHealth$Params } from './fn/health/get-health';
 export { getHealth as getHealth } from './fn/health/get-health';
 export type { ListActiveMerchants$Params as ListActiveMerchants$Params } from './fn/merchants/list-active-merchants';
 export { listActiveMerchants as listActiveMerchants } from './fn/merchants/list-active-merchants';
 export type { GetActiveMerchant$Params as GetActiveMerchant$Params } from './fn/merchants/get-active-merchant';
 export { getActiveMerchant as getActiveMerchant } from './fn/merchants/get-active-merchant';
+export type { CreateStampCode$Params as CreateStampCode$Params } from './fn/stamp-codes/create-stamp-code';
+export { createStampCode as createStampCode } from './fn/stamp-codes/create-stamp-code';
+export type { GetStampCode$Params as GetStampCode$Params } from './fn/stamp-codes/get-stamp-code';
+export { getStampCode as getStampCode } from './fn/stamp-codes/get-stamp-code';
+export type { RedeemStampCode$Params as RedeemStampCode$Params } from './fn/stamp-codes/redeem-stamp-code';
+export { redeemStampCode as redeemStampCode } from './fn/stamp-codes/redeem-stamp-code';

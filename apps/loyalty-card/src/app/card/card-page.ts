@@ -23,6 +23,15 @@ import { DemoBar } from './demo-bar';
 /** Victory starts once the last stamp has landed (stampAdded lasts 0.6 s). */
 const COMPLETE_DELAY_MS = 600;
 
+/** A non-negative integer from the query string, `undefined` otherwise. */
+function toStampCount(value: string | number | undefined): number | undefined {
+  const count =
+    typeof value === 'string' && value !== '' ? Number(value) : value;
+  return typeof count === 'number' && Number.isInteger(count) && count >= 0
+    ? count
+    : undefined;
+}
+
 /** `/card/:token` — server-rendered, one per customer. `?demo` adds demo controls. */
 @Component({
   selector: 'lc-card-page',
@@ -31,6 +40,9 @@ const COMPLETE_DELAY_MS = 600;
     @if (theme(); as theme) {
       <main class="page" [style]="cssVars()">
         <h1 class="visually-hidden">Ma carte fidélité {{ theme.name }}</h1>
+        @if (addedMessage(); as message) {
+          <p class="page__added" role="status">{{ message }}</p>
+        }
         <lc-rive-card
           [theme]="theme"
           [stamps]="stamps()"
@@ -76,6 +88,11 @@ export class CardPage {
   readonly card = input<CardResolution | null>(null);
   /** `?demo` query parameter: present (any value) turns the demo bar on. */
   readonly demo = input<string | undefined>(undefined);
+  /** `?added=N` after a stamp QR code was redeemed on `/scan/:code`. */
+  readonly added = input<number | undefined, string | number | undefined>(
+    undefined,
+    { transform: toStampCount },
+  );
 
   private readonly found = computed(() => {
     const resolution = this.card();
@@ -94,6 +111,17 @@ export class CardPage {
   );
   protected readonly animation = signal<CardAnimationRequest | null>(null);
   protected readonly announcement = signal('');
+
+  protected readonly addedMessage = computed(() => {
+    const added = this.added();
+    if (added === undefined) {
+      return null;
+    }
+    if (added === 0) {
+      return 'Carte complète';
+    }
+    return `+${added} ${added > 1 ? 'coches' : 'coche'}`;
+  });
 
   protected readonly isDemo = computed(() => this.demo() !== undefined);
   protected readonly cssVars = computed(() => {
