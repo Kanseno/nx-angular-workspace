@@ -64,3 +64,30 @@ Desktop (≥ 880 px de large, via container query) : `screens/*-desktop.png`.
 - **Accessibilité** : texte ≥ 4,5:1, cibles ≥ 44 px, `aria-live` pour l'annonce des coches, version sobre des
   animations si `prefers-reduced-motion`.
 - **Données fictives** : commerces, code `R-4827`. Hors périmètre : écrans commerçant, niveaux de fidélité.
+
+## Rive
+
+La carte animée de l'app (`apps/loyalty-card`, composant `lc-rive-card`) est un projet Rive CLI (RML écrit à la main)
+dans [`rive/`](rive/) : `rive.yaml`, `data.rml` (View Model `Merchant`, enum `CardStyle`, convertisseurs, assets),
+`card.rml` (artboard et state machine `Card`), polices OFL (sous-ensemble latin, instances statiques) et logo par
+défaut. Le `.riv` publié est committé dans `apps/loyalty-card/public/rive/loyalty-card.riv`.
+
+Contrat (noms publics, ne pas renommer) : `pointerX`, `pointerY` (0–100, 50 = neutre), `isHovering`, `stamps`,
+`stampsRequired`, triggers `create`, `stampAdded`, `complete`, `reducedMotion`, `name`, `reward`, couleurs
+`surface`, `onSurface`, `primary`, `onPrimary`, `stampEmpty` (mêmes rôles que `MerchantColors`), image `logo`,
+enum `style` (`premium` | `artisanale`), `tier` (réservé).
+
+```bash
+cd docs/design/carte-fidelite/rive
+rive . --verify && rive inspect . --summary           # après chaque modification
+rive . --screenshot=build/card.png --advance=1 \
+  --data=style=premium --data=stamps=5 --data=stampsRequired=8   # capture (dans build/, ignoré)
+rive .                                                # aperçu interactif
+rive whoami                                           # session requise pour publier
+rive . --publish                                      # .riv signé dans build/
+cp build/loyalty-card.riv ../../../../apps/loyalty-card/public/rive/loyalty-card.riv
+```
+
+Limites connues : pas de vraie 3D sur un nœud Rive (seulement via scripts GPU), l'inclinaison est donc simulée en 2D
+(rotation, compression, reflet et ombre qui suivent le pointeur) ; la grille sait se disposer en 5×2 (10 cases) ou
+4×2 (8 cases).

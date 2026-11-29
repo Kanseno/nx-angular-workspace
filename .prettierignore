@@ -17,3 +17,4 @@ libs/api/client-dart/
 
 # Sources brutes du canevas Claude Design (format Design Component, gardées verbatim)
 docs/design/*/canvas/
+docs/design/*/rive/

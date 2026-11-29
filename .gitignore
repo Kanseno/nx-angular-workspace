@@ -65,3 +65,4 @@ libs/**/build/
 **/android/local.properties
 vitest.config.*.timestamp*
 .vitest
+docs/design/carte-fidelite/rive/build/
