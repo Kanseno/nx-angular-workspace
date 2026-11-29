@@ -140,6 +140,41 @@ sur `/card/demo-<id>`.
 Les e2e (`loyalty-card-e2e`, `backoffice-e2e`) lancent `api:serve-e2e` sur le port 3000 : arrêter une API de dev
 déjà lancée avant de les exécuter, sinon elle est réutilisée avec ses données.
 
+## Démo QR de coches (app restaurateur → carte client)
+
+L'app Flutter (`apps/mobile`) joue le restaurateur de démo **Le Fournil** (pas de connexion) : il choisit 1 à 5 coches
+et génère un QR code **à usage unique** (valable 5 min). Le client le scanne avec l'appareil photo de son téléphone,
+arrive sur `/scan/<code>` du site carte, qui crédite sa carte et le redirige vers `/card/<token>` (« +N coches ») ;
+l'app passe à « Scanné ✓ ». Le token de la carte est gardé dans le `localStorage` du navigateur (clé
+`lc.card.<restaurant>`) : un 2ᵉ QR scanné depuis le même navigateur crédite la même carte.
+
+API (module `stamps`) : `POST /api/stamp-codes`, `GET /api/stamp-codes/{code}`, `POST /api/stamp-codes/{code}/redeem`
+(404 inconnu, 409 déjà utilisé, 410 expiré), `GET /api/cards/{token}`. **Données en mémoire** : codes et cartes sont
+perdus au redémarrage de l'API (la carte gardée par le navigateur est alors recréée au prochain scan).
+
+Sur simulateur iOS / émulateur Android (le navigateur de la machine de dev scanne… en ouvrant l'URL) :
+
+```sh
+npx nx serve api
+npx nx serve loyalty-card
+npx nx run mobile:run -- -d <device>   # WEB_URL par défaut : localhost:4300 (iOS) / 10.0.2.2:4300 (Android)
+```
+
+Sur téléphones réels (même réseau Wi-Fi que la machine de dev, `<IP>` = son IP LAN, ex. `ipconfig getifaddr en0`) :
+
+```sh
+npx nx serve api                          # écoute sur toutes les interfaces, port 3000
+npx nx run loyalty-card:serve:lan         # host 0.0.0.0, tous les hôtes acceptés — dev uniquement
+npx nx run mobile:run -- -d <device> --dart-define=API_URL=http://<IP>:3000 --dart-define=WEB_URL=http://<IP>:4300
+```
+
+Déroulé : choisir 2 coches → « Générer le QR code » → scanner le QR avec le téléphone du client → la carte s'ouvre avec
+« +2 coches » et l'app affiche « Scanné ✓ » → « Nouveau QR ». Rescanner le même QR affiche « Ce QR code a déjà été
+utilisé » ; un QR non scanné à temps passe à « QR expiré ».
+
+`serve:lan` désactive la vérification de l'en-tête `Host` du dev server (`allowedHosts: true`) : à n'utiliser que sur
+un réseau de confiance, jamais pour la production (voir `NG_ALLOWED_HOSTS` plus haut).
+
 ## API NestJS & contrat OpenAPI
 
 Le backend `apps/api` (NestJS) publie un contrat OpenAPI **versionné** : il est la source de vérité unique des clients
