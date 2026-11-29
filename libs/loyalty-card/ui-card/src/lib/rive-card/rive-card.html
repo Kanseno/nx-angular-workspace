@@ -1,0 +1,8 @@
+<div class="frame" [class.frame--live]="live()">
+  <lc-loyalty-card
+    [class.visually-hidden]="live()"
+    [theme]="theme()"
+    [stamps]="stamps()"
+  />
+  <canvas #canvas class="frame__canvas" aria-hidden="true"></canvas>
+</div>

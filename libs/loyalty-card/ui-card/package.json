@@ -4,7 +4,8 @@
   "peerDependencies": {
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
-    "@nx-angular-workspace/loyalty-card-util-theme": "0.0.1"
+    "@nx-angular-workspace/loyalty-card-util-theme": "0.0.1",
+    "@rive-app/canvas": "2.55.1"
   },
   "sideEffects": false,
   "private": true
