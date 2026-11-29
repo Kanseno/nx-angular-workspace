@@ -3,8 +3,9 @@
  * Usage: node dist/apps/api/openapi.js <output-file>
  */
 import { NestFactory } from '@nestjs/core';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { AppModule } from './app/app.module';
 import {
   buildOpenApiDocument,
@@ -13,6 +14,8 @@ import {
 import { GLOBAL_PREFIX } from './app/global-prefix';
 
 async function emit(output: string): Promise<void> {
+  // Describing the API must not create or touch the local database.
+  process.env['API_DATA_DIR'] = mkdtempSync(join(tmpdir(), 'api-openapi-'));
   const app = await NestFactory.create(AppModule, { logger: false });
   app.setGlobalPrefix(GLOBAL_PREFIX);
   await app.init();

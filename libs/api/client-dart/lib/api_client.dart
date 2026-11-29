@@ -204,8 +204,18 @@ class ApiClient {
           return valueString == 'true' || valueString == '1';
         case 'DateTime':
           return value is DateTime ? value : DateTime.tryParse(value);
+        case 'CardTemplate':
+          return CardTemplateTypeTransformer().decode(value);
+        case 'CreateMerchantDto':
+          return CreateMerchantDto.fromJson(value);
         case 'HealthDto':
           return HealthDto.fromJson(value);
+        case 'MerchantColorsDto':
+          return MerchantColorsDto.fromJson(value);
+        case 'MerchantDto':
+          return MerchantDto.fromJson(value);
+        case 'UpdateMerchantDto':
+          return UpdateMerchantDto.fromJson(value);
         default:
           dynamic match;
           if (value is List &&

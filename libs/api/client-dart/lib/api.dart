@@ -28,9 +28,16 @@ part 'auth/oauth.dart';
 part 'auth/http_basic_auth.dart';
 part 'auth/http_bearer_auth.dart';
 
+part 'api/admin_merchants_api.dart';
 part 'api/health_api.dart';
+part 'api/merchants_api.dart';
 
+part 'model/card_template.dart';
+part 'model/create_merchant_dto.dart';
 part 'model/health_dto.dart';
+part 'model/merchant_colors_dto.dart';
+part 'model/merchant_dto.dart';
+part 'model/update_merchant_dto.dart';
 
 /// An [ApiClient] instance that uses the default values obtained from
 /// the OpenAPI specification file.

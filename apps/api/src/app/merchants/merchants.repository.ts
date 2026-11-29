@@ -73,8 +73,7 @@ export class MerchantsRepository {
 
   count(): number {
     const row = this.db.prepare('SELECT COUNT(*) AS n FROM merchants').get() as
-      | { n: number }
-      | undefined;
+      { n: number } | undefined;
     return row?.n ?? 0;
   }
 

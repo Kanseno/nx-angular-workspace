@@ -10,7 +10,10 @@ export function slugify(name: string): string {
 }
 
 /** First of `base`, `base-2`, `base-3`… for which `taken` is false. */
-export function uniqueSlug(base: string, taken: (id: string) => boolean): string {
+export function uniqueSlug(
+  base: string,
+  taken: (id: string) => boolean,
+): string {
   if (!taken(base)) {
     return base;
   }

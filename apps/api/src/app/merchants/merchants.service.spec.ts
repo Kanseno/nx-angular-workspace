@@ -76,9 +76,7 @@ describe('MerchantsService', () => {
 
       const files = seeded.list().map((m) => m.logoFile);
       expect(files.every((f) => f?.endsWith('.png'))).toBe(true);
-      expect(readdirSync(logosDir).sort()).toEqual(
-        (files as string[]).sort(),
-      );
+      expect(readdirSync(logosDir).sort()).toEqual((files as string[]).sort());
     });
 
     it('does not seed again when the table has rows', () => {
@@ -108,17 +106,23 @@ describe('MerchantsService', () => {
 
     it('suffixes the id of a homonym', () => {
       service.create({ name: 'Café Lumière', template: 'premium' });
-      const second = service.create({ name: 'Café Lumière', template: 'premium' });
-      const third = service.create({ name: 'Café Lumière', template: 'premium' });
+      const second = service.create({
+        name: 'Café Lumière',
+        template: 'premium',
+      });
+      const third = service.create({
+        name: 'Café Lumière',
+        template: 'premium',
+      });
 
       expect(second.id).toBe('cafe-lumiere-2');
       expect(third.id).toBe('cafe-lumiere-3');
     });
 
     it('rejects a blank or too long name', () => {
-      expect(() => service.create({ name: '   ', template: 'premium' })).toThrow(
-        /1 to 80/,
-      );
+      expect(() =>
+        service.create({ name: '   ', template: 'premium' }),
+      ).toThrow(/1 to 80/);
       expect(() =>
         service.create({ name: 'x'.repeat(81), template: 'premium' }),
       ).toThrow(/1 to 80/);
@@ -127,7 +131,10 @@ describe('MerchantsService', () => {
 
   describe('update', () => {
     it('changes only the given fields and keeps the id', () => {
-      const created = service.create({ name: 'Chez Margot', template: 'premium' });
+      const created = service.create({
+        name: 'Chez Margot',
+        template: 'premium',
+      });
 
       const updated = service.update(created.id, {
         name: 'Chez Margot et Paul',
@@ -156,7 +163,10 @@ describe('MerchantsService', () => {
     });
 
     it('throws NotFoundException for an inactive merchant', () => {
-      const { id } = service.create({ name: 'Chez Margot', template: 'premium' });
+      const { id } = service.create({
+        name: 'Chez Margot',
+        template: 'premium',
+      });
       expect(() => service.getActive(id)).toThrow(NotFoundException);
     });
 
@@ -188,7 +198,9 @@ describe('MerchantsService', () => {
 
       expect(second.logoFile).toMatch(/^fournil-[0-9a-f]{6}\.webp$/);
       expect(second.logoFile).not.toBe(first.logoFile);
-      expect(existsSync(service.logoPath(first.logoFile as string))).toBe(false);
+      expect(existsSync(service.logoPath(first.logoFile as string))).toBe(
+        false,
+      );
       expect(service.get('fournil').logoFile).toBe(second.logoFile);
     });
 

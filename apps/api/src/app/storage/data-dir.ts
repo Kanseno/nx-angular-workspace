@@ -1,6 +1,9 @@
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+/** Injection token of the resolved `DataDir` (override it in tests). */
+export const DATA_DIR = Symbol('DATA_DIR');
+
 export interface DataDir {
   /** SQLite file, or `:memory:`. */
   databasePath: string;
@@ -12,9 +15,7 @@ export interface DataDir {
 export const DEFAULT_DATA_DIR = 'apps/api/.data';
 
 /** Resolves `API_DATA_DIR` and creates it with its `logos/` subdirectory. */
-export function resolveDataDir(
-  env: NodeJS.ProcessEnv = process.env,
-): DataDir {
+export function resolveDataDir(env: NodeJS.ProcessEnv = process.env): DataDir {
   const root = resolve(env['API_DATA_DIR'] || DEFAULT_DATA_DIR);
   const logosDir = join(root, 'logos');
   mkdirSync(logosDir, { recursive: true });

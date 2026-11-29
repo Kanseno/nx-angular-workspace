@@ -1,6 +1,28 @@
 {
   "components": {
     "schemas": {
+      "CardTemplate": {
+        "enum": ["premium", "artisanale"],
+        "type": "string"
+      },
+      "CreateMerchantDto": {
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CardTemplate"
+              }
+            ]
+          }
+        },
+        "required": ["name", "template"],
+        "type": "object"
+      },
       "HealthDto": {
         "properties": {
           "status": {
@@ -14,6 +36,132 @@
         },
         "required": ["status", "uptime"],
         "type": "object"
+      },
+      "MerchantColorsDto": {
+        "properties": {
+          "background": {
+            "description": "Page background",
+            "example": "#f6ede1",
+            "type": "string"
+          },
+          "onPrimary": {
+            "description": "Text on primary",
+            "example": "#ffffff",
+            "type": "string"
+          },
+          "onSurface": {
+            "description": "Text on surface/background",
+            "example": "#3b2414",
+            "type": "string"
+          },
+          "primary": {
+            "description": "Brand color",
+            "example": "#9a3f12",
+            "type": "string"
+          },
+          "stampEmpty": {
+            "description": "Outline of an empty stamp",
+            "example": "#8a7563",
+            "type": "string"
+          },
+          "surface": {
+            "description": "Card background",
+            "example": "#fffaf3",
+            "type": "string"
+          }
+        },
+        "required": [
+          "background",
+          "surface",
+          "onSurface",
+          "primary",
+          "onPrimary",
+          "stampEmpty"
+        ],
+        "type": "object"
+      },
+      "MerchantDto": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "colors": {
+            "$ref": "#/components/schemas/MerchantColorsDto"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "Slug, immutable",
+            "example": "fournil",
+            "type": "string"
+          },
+          "logoUrl": {
+            "description": "Path relative to the API origin, or null without a logo",
+            "example": "/api/merchant-logos/fournil-3f2a9c.png",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "example": "Le Fournil d’Élise",
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rewardName": {
+            "example": "Une récompense offerte",
+            "type": "string"
+          },
+          "stampsRequired": {
+            "example": 10,
+            "type": "number"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CardTemplate"
+              }
+            ]
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "template",
+          "active",
+          "logoUrl",
+          "rewardName",
+          "stampsRequired",
+          "colors",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "UpdateMerchantDto": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CardTemplate"
+              }
+            ]
+          }
+        },
+        "type": "object"
       }
     }
   },
@@ -25,6 +173,246 @@
   },
   "openapi": "3.0.0",
   "paths": {
+    "/api/admin/merchants": {
+      "get": {
+        "operationId": "listMerchants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MerchantDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "All merchants, active or not, sorted by name",
+        "tags": ["admin-merchants"]
+      },
+      "post": {
+        "operationId": "createMerchant",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMerchantDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": ""
+          }
+        },
+        "summary": "Create an inactive merchant with default reward and colors",
+        "tags": ["admin-merchants"]
+      }
+    },
+    "/api/admin/merchants/{id}": {
+      "delete": {
+        "operationId": "deleteMerchant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a merchant and its logo",
+        "tags": ["admin-merchants"]
+      },
+      "get": {
+        "operationId": "getMerchant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "One merchant",
+        "tags": ["admin-merchants"]
+      },
+      "patch": {
+        "operationId": "updateMerchant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMerchantDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "Change the name, template or active flag",
+        "tags": ["admin-merchants"]
+      }
+    },
+    "/api/admin/merchants/{id}/logo": {
+      "delete": {
+        "operationId": "deleteMerchantLogo",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "Remove the logo",
+        "tags": ["admin-merchants"]
+      },
+      "put": {
+        "operationId": "uploadMerchantLogo",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": ["file"],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "413": {
+            "description": ""
+          },
+          "415": {
+            "description": ""
+          }
+        },
+        "summary": "Replace the logo (PNG, JPEG or WebP, 1 MB max)",
+        "tags": ["admin-merchants"]
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "getHealth",
@@ -43,6 +431,61 @@
         },
         "summary": "API liveness",
         "tags": ["health"]
+      }
+    },
+    "/api/merchants": {
+      "get": {
+        "operationId": "listActiveMerchants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MerchantDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Active merchants, sorted by name (card demo)",
+        "tags": ["merchants"]
+      }
+    },
+    "/api/merchants/{id}": {
+      "get": {
+        "operationId": "getActiveMerchant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "An active merchant; 404 when missing or inactive",
+        "tags": ["merchants"]
       }
     }
   },
