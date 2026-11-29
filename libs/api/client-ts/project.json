@@ -10,8 +10,17 @@
       "description": "Regenerates src/lib/generated from libs/api/contract/openapi.json.",
       "executor": "nx:run-commands",
       "cache": true,
+      "dependsOn": [
+        {
+          "projects": ["api"],
+          "target": "openapi"
+        }
+      ],
       "inputs": [
-        "{workspaceRoot}/libs/api/contract/openapi.json",
+        {
+          "dependentTasksOutputFiles": "**/openapi.json",
+          "transitive": true
+        },
         "{projectRoot}/ng-openapi-gen.json",
         {
           "externalDependencies": ["ng-openapi-gen"]
