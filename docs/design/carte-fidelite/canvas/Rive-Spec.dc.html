@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Spécification Rive de la carte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 900px; height: 844px; box-sizing: border-box; padding: 48px 56px; background: #FFFFFF; color: #1B1C20; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5D68">À l’attention du motion designer</p>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 34px; line-height: 1.15">Carte en Rive : state machine « Card »</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4D57; max-width: 720px">Le prototype HTML donne l’intention. Le fichier .riv contient la carte seule ; la page (toasts, fiches, confettis plein écran) reste en Angular.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">Inputs pilotés par le site</h2>
+      <div style="display: flex; flex-direction: column; border: 1px solid #E3E4E8; border-radius: 12px; overflow: hidden; font-size: 14px">
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">pointerX / Y</code><span style="color: #3A3C45">Nombre 0–100. Inclinaison et reflet (Blend State 2D).</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">isHovering</code><span style="color: #3A3C45">Booléen. Active la brillance forte.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">stamps</code><span style="color: #3A3C45">Nombre 0–10. Coches déjà acquises (sans animation).</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">create</code><span style="color: #3A3C45">Trigger. Création de la carte (1ʳᵉ visite, nouvelle carte).</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">stampAdded</code><span style="color: #3A3C45">Trigger. Anime la coche n° <em>stamps</em>.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">complete</code><span style="color: #3A3C45">Trigger. Animation de victoire.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">reducedMotion</code><span style="color: #3A3C45">Booléen. Remplace tout par des fondus courts.</span></div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">Data binding (View Model « Merchant »)</h2>
+      <div style="display: flex; flex-direction: column; border: 1px solid #E3E4E8; border-radius: 12px; overflow: hidden; font-size: 14px">
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">name</code><span style="color: #3A3C45">Nom du commerce.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">reward</code><span style="color: #3A3C45">Libellé de la récompense.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">brand / accent</code><span style="color: #3A3C45">Couleurs de la peau.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">logo</code><span style="color: #3A3C45">Image du commerce.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E3E4E8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">style</code><span style="color: #3A3C45">Enum premium | artisanale.</span></div>
+        <div style="display: flex; gap: 12px; padding: 10px 14px; background: #F6F6F8"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3B3F99; min-width: 116px">tier</code><span style="color: #3A3C45">Réservé : niveau de fidélité (étape 2).</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 700">Timings de référence (prototype)</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <div style="border: 1px solid #E3E4E8; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 15px">Création</span><span style="font-size: 13px; color: #4A4D57; line-height: 1.45">1,5 s · arrive en basculant, se teinte aux couleurs du commerce, cases une à une</span></div>
+      <div style="border: 1px solid #E3E4E8; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 15px">Coche</span><span style="font-size: 13px; color: #4A4D57; line-height: 1.45">0,6 s · Premium : pop + onde ; Artisanale : tampon écrasé + éclats d’encre</span></div>
+      <div style="border: 1px solid #E3E4E8; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 15px">Victoire</span><span style="font-size: 13px; color: #4A4D57; line-height: 1.45">1,3 s · tour complet de la carte, coches qui pulsent en vague, halo final</span></div>
+      <div style="border: 1px solid #E3E4E8; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 15px">Survol</span><span style="font-size: 13px; color: #4A4D57; line-height: 1.45">±9° en X, ±12° en Y · reflet qui suit le doigt, retour en 0,5 s</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

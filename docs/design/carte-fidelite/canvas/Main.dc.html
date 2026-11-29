@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte de fidélité — prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../loyalty.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="min-height: {{minH}}; height: {{h}}; font-family: Inter, system-ui, sans-serif">
+  <div class="lc-body">
+    <p class="sr-only" aria-live="polite">{{liveMsg}}</p>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div class="toast" aria-hidden="true">{{toast}}</div>
+    </sc-if>
+
+    <main class="lc-main">
+      <header class="lc-header">
+        <div class="lc-logo" aria-hidden="true">{{m.short}}</div>
+        <div>
+          <p class="lc-merchant">{{m.name}}</p>
+          <p class="lc-sub">Carte de fidélité</p>
+        </div>
+        <sc-if value="{{showChip}}" hint-placeholder-val="{{ false }}">
+          <span class="lc-chip">{{chipText}}</span>
+        </sc-if>
+      </header>
+
+      <sc-if value="{{isReward}}" hint-placeholder-val="{{ false }}">
+        <section class="reward" aria-labelledby="reward-title">
+          <p class="eyebrow">Votre récompense</p>
+          <h1 class="reward-title" id="reward-title">{{m.reward}}</h1>
+          <div class="ticket">
+            <p class="ticket-label">Code à présenter</p>
+            <p class="ticket-code">R-4827</p>
+            <p class="ticket-note">Montrez cet écran au comptoir. Le commerçant valide la récompense depuis sa caisse.</p>
+            <p class="waiting"><span class="dot" aria-hidden="true"></span>En attente de validation</p>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isCardView}}" hint-placeholder-val="{{ true }}">
+        <div class="lc-stage">
+          <div class="card-float {{floatCls}}">
+            <div class="card {{cardCls}}" style="transform: {{cardTransform}}" onPointerMove="{{onMove}}" onPointerDown="{{onMove}}" onPointerLeave="{{onLeave}}" onPointerUp="{{onUp}}" onPointerCancel="{{onLeave}}">
+              <div class="sheen" style="background-position: {{sheenPos}}" aria-hidden="true"></div>
+              <div class="card-top">
+                <div>
+                  <p class="card-name">{{m.name}}</p>
+                  <p class="card-reward">10 coches = {{m.reward}}</p>
+                </div>
+                <p class="card-count" aria-hidden="true">{{n}}<small> / 10</small></p>
+              </div>
+              <div class="stamps" role="img" aria-label="{{stampsLabel}}">
+                <sc-for list="{{stampList}}" as="s" hint-placeholder-count="10">
+                  <div class="{{s.cls}}" style="animation-delay: {{s.delay}}ms">
+                    <sc-if value="{{s.isLast}}" hint-placeholder-val="{{ false }}">
+                      <svg class="gift" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg>
+                    </sc-if>
+                    <sc-if value="{{s.notLast}}" hint-placeholder-val="{{ true }}">
+                      <span class="num" aria-hidden="true">{{s.num}}</span>
+                    </sc-if>
+                    <span class="burst" aria-hidden="true"></span>
+                    <span class="splat a" aria-hidden="true"></span>
+                    <span class="splat b" aria-hidden="true"></span>
+                    <span class="splat c" aria-hidden="true"></span>
+                    <span class="splat d" aria-hidden="true"></span>
+                    <span class="mark" aria-hidden="true">
+                      <span class="mark-rot" style="transform: rotate({{s.rot}}deg)">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring" cx="24" cy="24" r="23"></circle><circle class="disk" cx="24" cy="24" r="19.5"></circle><path d="M15 24.5l6 6 12-13"></path></svg>
+                      </span>
+                    </span>
+                  </div>
+                </sc-for>
+              </div>
+              <div class="glare" style="background: {{glareBg}}" aria-hidden="true"></div>
+              <div class="sweep" aria-hidden="true"></div>
+              <div class="paint" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="lc-progress">
+          <h1>{{headline}}</h1>
+          <p>{{subline}}</p>
+          <sc-if value="{{showClaimBtn}}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-primary" type="button" onClick="{{claim}}">Utiliser ma récompense</button>
+          </sc-if>
+        </section>
+
+        <section class="lc-info" aria-label="Comment ça marche">
+          <div class="info">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="4" height="4" rx="0.5"></rect><rect x="13" y="13" width="4" height="4" rx="0.5"></rect><path d="M13 7h4v4"></path><path d="M7 17v-4h4"></path></svg>
+            <p><strong>1 commande = 1 coche</strong>Scannez le QR code présenté au comptoir après chaque commande.</p>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{showConfetti}}" hint-placeholder-val="{{ false }}">
+      <div class="confetti" aria-hidden="true">
+        <sc-for list="{{confetti}}" as="p" hint-placeholder-count="32">
+          <span class="cf" style="left: {{p.left}}%; top: {{p.top}}%; width: {{p.w}}px; background: {{p.color}}; animation-delay: {{p.delay}}ms; transform: rotate({{p.rot}}deg)"></span>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{winSheet}}" hint-placeholder-val="{{ false }}">
+      <div class="overlay">
+        <div class="sheet win-sheet" role="dialog" aria-modal="true" aria-labelledby="win-title">
+          <div class="sheet-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path></svg>
+          </div>
+          <h2 id="win-title">Carte complète !</h2>
+          <p>{{m.reward}} vous attend chez {{m.name}}. Merci pour votre fidélité.</p>
+          <div class="sheet-actions">
+            <button class="btn btn-primary" type="button" onClick="{{claim}}">Utiliser ma récompense</button>
+            <button class="btn btn-ghost" type="button" onClick="{{later}}">Plus tard</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+      <div class="overlay">
+        <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="sec-title" onSubmit="{{secure}}">
+          <div class="sheet-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <h2 id="sec-title">Gardez votre carte en sécurité</h2>
+          <p>Votre carte est enregistrée sur ce téléphone. Ajoutez un contact pour la retrouver si vous changez d’appareil.</p>
+          <div class="field">
+            <label for="sec-contact">Téléphone ou e-mail</label>
+            <input id="sec-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="ex. 06 12 34 56 78">
+          </div>
+          <div class="sheet-actions">
+            <button class="btn btn-primary" type="submit">Sécuriser ma carte</button>
+            <button class="btn btn-ghost" type="button" onClick="{{dismissSheet}}">Plus tard</button>
+          </div>
+        </form>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{isLive}}" hint-placeholder-val="{{ true }}">
+    <div class="demo" role="region" aria-label="Contrôles de démonstration">
+      <div class="demo-row">
+        <span class="demo-tag">Démo</span>
+        <sc-if value="{{isRewardPhase}}" hint-placeholder-val="{{ false }}">
+          <button class="demo-btn primary" type="button" onClick="{{validate}}">Simuler la validation du commerçant</button>
+        </sc-if>
+        <sc-if value="{{notRewardPhase}}" hint-placeholder-val="{{ true }}">
+          <button class="demo-btn primary" type="button" onClick="{{scan}}" disabled="{{scanDisabled}}">Simuler un scan</button>
+          <button class="demo-btn" type="button" onClick="{{firstVisit}}">1ʳᵉ visite</button>
+          <button class="demo-btn icon" type="button" onClick="{{reset}}" aria-label="Réinitialiser la démo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+          </button>
+        </sc-if>
+      </div>
+      <div class="demo-row">
+        <div class="seg" role="group" aria-label="Direction visuelle">
+          <sc-for list="{{dirs}}" as="d" hint-placeholder-count="2">
+            <button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}">{{d.label}}</button>
+          </sc-for>
+        </div>
+        <div class="seg" role="group" aria-label="Commerce">
+          <sc-for list="{{merchants}}" as="c" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"direction":{"editor":"enum","options":["premium","craft"],"default":"premium"},"merchant":{"editor":"enum","options":["nonna","mistral","kumo"],"default":"nonna"},"step":{"editor":"enum","options":["live","creating","first","progress","newstamp","victory","reward","fresh"],"default":"live"},"embedded":{"editor":null},"frameH":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  timers = [];
+  raf = 0;
+  pending = null;
+
+  merchantsMap() {
+    return {
+      nonna: { id: 'nonna', label: 'Nonna', name: 'Pizzeria Nonna Lucia', short: 'NL', reward: '1 pizza offerte', rewardYour: 'votre pizza offerte', one: 'une pizza', many: 'pizzas' },
+      mistral: { id: 'mistral', label: 'Mistral', name: 'Café Mistral', short: 'CM', reward: '1 boisson offerte', rewardYour: 'votre boisson offerte', one: 'un café', many: 'cafés' },
+      kumo: { id: 'kumo', label: 'Kumo', name: 'Ramen Kumo', short: 'RK', reward: '1 bol offert', rewardYour: 'votre bol offert', one: 'un bol', many: 'bols' }
+    };
+  }
+
+  presets() {
+    return {
+      live: { stamps: 6 },
+      creating: { stamps: 0, creating: true },
+      first: { stamps: 1, lastAdded: 0, sheet: true },
+      progress: { stamps: 6 },
+      newstamp: { stamps: 7, lastAdded: 6, toast: '+1 coche · 7 sur 10' },
+      victory: { stamps: 10, phase: 'victory', winSheet: true },
+      reward: { stamps: 10, phase: 'reward' },
+      fresh: { stamps: 0, completed: 1, toast: 'Nouvelle carte démarrée' }
+    };
+  }
+
+  isFrozen() {
+    const p = this.props || {};
+    return (p.step ?? 'live') !== 'live';
+  }
+
+  st() {
+    const p = this.props || {};
+    const base = {
+      phase: 'card', stamps: 6, lastAdded: -1, creating: false, bump: false,
+      sheet: false, winSheet: false, toast: null, completed: 0,
+      px: 0.5, py: 0.5, tracking: false, reduced: false,
+      dir: p.direction ?? 'premium', merchant: p.merchant ?? 'nonna'
+    };
+    const preset = this.presets()[p.step ?? 'live'] || {};
+    return Object.assign(base, preset, this.state || {});
+  }
+
+  later(fn, ms) {
+    const t = setTimeout(fn, ms);
+    this.timers.push(t);
+  }
+
+  clearTimers() {
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers = [];
+  }
+
+  componentDidMount() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.setState({ reduced: true });
+      }
+    } catch (e) {}
+  }
+
+  componentWillUnmount() {
+    this.clearTimers();
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+
+  scan = () => {
+    const s = this.st();
+    if (s.phase !== 'card' || s.stamps >= 10 || s.creating) return;
+    this.clearTimers();
+    const n = s.stamps + 1;
+    this.setState({ stamps: n, lastAdded: n - 1, bump: true, sheet: false, toast: n < 10 ? '+1 coche · ' + n + ' sur 10' : '10 sur 10 !' });
+    this.later(() => this.setState({ bump: false }), 700);
+    this.later(() => this.setState({ lastAdded: -1 }), 1300);
+    if (n === 10) {
+      this.later(() => this.setState({ phase: 'victory', winSheet: false, toast: null }), 900);
+      this.later(() => this.setState({ winSheet: true }), 2700);
+    } else {
+      this.later(() => this.setState({ toast: null }), 2400);
+    }
+  };
+
+  firstVisit = () => {
+    this.clearTimers();
+    this.setState({ phase: 'card', stamps: 0, lastAdded: -1, creating: false, bump: false, sheet: false, winSheet: false, toast: null, completed: 0 });
+    this.later(() => this.setState({ creating: true }), 40);
+    this.later(() => this.setState({ creating: false }), 1800);
+    this.later(() => this.setState({ stamps: 1, lastAdded: 0, bump: true, toast: 'Première coche !' }), 2000);
+    this.later(() => this.setState({ bump: false }), 2700);
+    this.later(() => this.setState({ lastAdded: -1 }), 3300);
+    this.later(() => this.setState({ toast: null, sheet: true }), 3600);
+  };
+
+  claim = () => {
+    this.clearTimers();
+    this.setState({ phase: 'reward', winSheet: false, toast: null });
+  };
+
+  postpone = () => {
+    this.clearTimers();
+    this.setState({ phase: 'card', winSheet: false });
+  };
+
+  validate = () => {
+    const s = this.st();
+    this.clearTimers();
+    this.setState({ phase: 'card', stamps: 0, lastAdded: -1, completed: s.completed + 1, creating: false, toast: 'Nouvelle carte démarrée' });
+    this.later(() => this.setState({ creating: true }), 40);
+    this.later(() => this.setState({ creating: false }), 1800);
+    this.later(() => this.setState({ toast: null }), 3000);
+  };
+
+  reset = () => {
+    this.clearTimers();
+    this.setState({ phase: 'card', stamps: 6, lastAdded: -1, creating: false, bump: false, sheet: false, winSheet: false, toast: null, completed: 0 });
+  };
+
+  dismissSheet = () => {
+    this.setState({ sheet: false });
+  };
+
+  secure = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    this.setState({ sheet: false, toast: 'Carte sécurisée' });
+    this.later(() => this.setState({ toast: null }), 2200);
+  };
+
+  onMove = (e) => {
+    if (this.isFrozen() || this.st().reduced) return;
+    const el = e.currentTarget && e.currentTarget.parentElement;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    this.pending = { px, py };
+    if (!this.raf) {
+      this.raf = requestAnimationFrame(() => {
+        this.raf = 0;
+        if (this.pending) this.setState(Object.assign({ tracking: true }, this.pending));
+      });
+    }
+  };
+
+  onLeave = () => {
+    this.pending = null;
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    this.setState({ tracking: false, px: 0.5, py: 0.5 });
+  };
+
+  onUp = (e) => {
+    if (e && e.pointerType !== 'mouse') this.onLeave();
+  };
+
+  renderVals() {
+    const p = this.props || {};
+    const s = this.st();
+    const frozen = this.isFrozen();
+    const M = this.merchantsMap();
+    const m = M[s.merchant] || M.nonna;
+    const total = 10;
+    const n = Math.max(0, Math.min(total, s.stamps));
+    const remaining = total - n;
+    const isVictory = s.phase === 'victory';
+    const isReward = s.phase === 'reward';
+    const creating = !!s.creating;
+    const craft = s.dir === 'craft';
+
+    let px = s.px, py = s.py, active = s.tracking;
+    if (frozen) { px = 0.68; py = 0.3; active = true; }
+    const rx = active ? (0.5 - py) * 18 : 0;
+    const ry = active ? (px - 0.5) * 24 : 0;
+    const sc = s.tracking ? 1.02 : 1;
+    const glareA = active ? (craft ? 0.55 : 0.38) : (craft ? 0.22 : 0.1);
+
+    const stampList = [];
+    for (let i = 0; i < total; i++) {
+      const filled = i < n;
+      let cls = 'stamp';
+      if (filled) cls += ' filled';
+      if (filled && i === s.lastAdded) cls += ' new';
+      if (frozen && creating && i >= 5) cls += ' pending';
+      const delay = creating ? 650 + i * 70 : (isVictory ? 900 + i * 70 : 0);
+      stampList.push({ cls, delay, rot: craft ? ((i * 37) % 17) - 8 : 0, num: String(i + 1), isLast: i === total - 1, notLast: i !== total - 1 });
+    }
+
+    let headline, subline;
+    if (creating) {
+      headline = 'Création de votre carte…';
+      subline = 'Bienvenue chez ' + m.name + ' !';
+    } else if (n === 0 && s.completed > 0) {
+      headline = 'Nouvelle carte, c’est reparti';
+      subline = 'Votre prochaine coche arrive avec votre prochaine commande.';
+    } else if (n === 0) {
+      headline = 'Votre carte est prête';
+      subline = 'Commandez pour obtenir votre première coche.';
+    } else if (n < total) {
+      headline = n + (n > 1 ? ' coches' : ' coche') + ' sur ' + total;
+      subline = remaining === 1 ? 'Plus qu’' + m.one + ' avant ' + m.rewardYour + ' !' : 'Plus que ' + remaining + ' ' + m.many + ' avant ' + m.rewardYour + '.';
+    } else {
+      headline = 'Carte complète !';
+      subline = m.reward + ' vous attend.';
+    }
+
+    const palette = craft ? ['var(--ink)', 'var(--accent)', '#FBF6EC', 'var(--brand)', '#2B211A'] : ['var(--accent)', '#FFFFFF', '#FF6FA5', '#6FE3D4', 'var(--brand)'];
+    const confetti = [];
+    if (isVictory) {
+      for (let i = 0; i < 32; i++) {
+        confetti.push({ left: (i * 37 + 7) % 100, top: 6 + ((i * 29) % 62), w: 6 + (i % 3) * 2, color: palette[i % palette.length], delay: (i * 53) % 900, rot: (i * 47) % 360 });
+      }
+    }
+
+    const floatCls = [creating ? 'creating' : '', s.bump ? 'bump' : '', isVictory ? 'win' : '', n === total ? 'complete' : ''].filter(Boolean).join(' ');
+    const cardCls = [s.tracking ? 'tracking' : '', active ? 'active' : ''].filter(Boolean).join(' ');
+
+    const embedded = !!p.embedded;
+    const minH = embedded ? (p.frameH ?? 844) + 'px' : '100vh';
+
+    return {
+      rootCls: 'lc dir-' + (craft ? 'craft' : 'premium') + ' m-' + m.id + (frozen ? ' frozen' : ''),
+      minH,
+      h: embedded ? minH : 'auto',
+      m,
+      n,
+      toast: s.toast,
+      liveMsg: s.toast ? s.toast + '. ' + headline : headline + '. ' + subline,
+      showChip: s.completed > 0,
+      chipText: s.completed + (s.completed > 1 ? ' cartes complétées' : ' carte complétée'),
+      isReward,
+      isCardView: !isReward,
+      floatCls,
+      cardCls,
+      cardTransform: 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc + ')',
+      sheenPos: (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%',
+      glareBg: 'radial-gradient(circle at ' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%, rgba(255,255,255,' + glareA + ') 0%, rgba(255,255,255,0) 58%)',
+      stampsLabel: n + ' coches obtenues sur ' + total,
+      stampList,
+      headline,
+      subline,
+      showClaimBtn: n === total && s.phase === 'card',
+      showConfetti: isVictory,
+      confetti,
+      winSheet: !!s.winSheet && isVictory,
+      sheet: !!s.sheet && !isReward,
+      isLive: !frozen,
+      isRewardPhase: isReward,
+      notRewardPhase: !isReward,
+      scanDisabled: n >= total || creating || s.phase !== 'card',
+      dirs: [{ id: 'premium', label: 'Premium' }, { id: 'craft', label: 'Artisanale' }].map((d) => ({ label: d.label, pressed: String(s.dir === d.id), pick: () => this.setState({ dir: d.id }) })),
+      merchants: ['nonna', 'mistral', 'kumo'].map((id) => ({ label: M[id].label, pressed: String(m.id === id), pick: () => this.setState({ merchant: id }) })),
+      claim: this.claim,
+      later: this.postpone,
+      validate: this.validate,
+      scan: this.scan,
+      firstVisit: this.firstVisit,
+      reset: this.reset,
+      dismissSheet: this.dismissSheet,
+      secure: this.secure,
+      onMove: this.onMove,
+      onLeave: this.onLeave,
+      onUp: this.onUp
+    };
+  }
+}
+</script>
+</body>
+</html>
