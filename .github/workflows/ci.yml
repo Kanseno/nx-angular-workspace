@@ -62,7 +62,7 @@ jobs:
       # Prepend any command with "nx record --" to record its logs to Nx Cloud
       # - run: npx nx record -- echo Hello World
       # When you enable task distribution, run the e2e-ci task instead of e2e
-      - run: npx nx affected -t lint format test build e2e
+      - run: npx nx affected -t lint format typecheck test build e2e
 
   # iOS build of affected Flutter apps (macOS only, unsigned).
   ios:
