@@ -76,29 +76,29 @@ describe('createNodes', () => {
       ].sort(),
     );
     expect(targets['build']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/flutter build apk --release',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/flutter build apk --release',
     );
     expect(targets['build']?.outputs).toEqual([
       '{projectRoot}/build/app/outputs',
     ]);
     expect(targets['build-ios']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/flutter build ios --release --no-codesign',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/flutter build ios --release --no-codesign',
     );
     expect(targets['build-ios']?.outputs).toEqual(['{projectRoot}/build/ios']);
     expect(targets['lint']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/flutter analyze',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/flutter analyze',
     );
     expect(targets['format']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/dart format --output=none --set-exit-if-changed .',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/dart format --output=none --set-exit-if-changed .',
     );
     expect(targets['test']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/flutter test',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/flutter test',
     );
     expect(targets['pub-get']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/flutter pub get',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/flutter pub get',
     );
     expect(targets['run']?.options?.command).toBe(
-      '{workspaceRoot}/tools/nx-flutter/bin/flutter run',
+      '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin/flutter run',
     );
     expect(targets['lint']?.options?.cwd).toBe('{projectRoot}');
 

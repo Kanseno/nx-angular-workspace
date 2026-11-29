@@ -21,6 +21,9 @@
       "options": {
         "targetName": "e2e"
       }
+    },
+    {
+      "plugin": "./tools/nx-flutter/src/index.ts"
     }
   ],
   "analytics": false,

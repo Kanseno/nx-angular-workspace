@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { readPubspec } from './pubspec';
 
-const BIN = '{workspaceRoot}/tools/nx-flutter/bin';
+const BIN = '"$NX_WORKSPACE_ROOT"/tools/nx-flutter/bin';
 const CACHED_INPUTS = [
   'default',
   '^default',

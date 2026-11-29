@@ -8,3 +8,6 @@
 
 # Guidelines officielles Angular (copie verbatim)
 docs/ai/angular-*.md
+
+# Flutter (formatted by `dart format`, see the `format` target)
+apps/mobile/
