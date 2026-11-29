@@ -39,11 +39,23 @@ Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx
   Les contraintes sont appliquées par `@nx/enforce-module-boundaries` dans `eslint.config.mjs` (app → feature → ui/data-access → util,
   et cloisonnement web ↔ node).
 
-## Outils MCP disponibles
+## Outillage IA (Claude Code uniquement)
 
-- **nx-mcp** (plugin Nx) : graphe du workspace, générateurs, docs Nx.
+Le dépôt est configuré pour **Claude Code** (ADE : Orca), et seulement lui : pas de config Cursor, Codex, Gemini, OpenCode ni Copilot.
+
+- `CLAUDE.md` : instructions du projet (pas d'`AGENTS.md`).
+- `.claude/skills/` : skills du projet (`dev-flow-design`, `dev-flow-execute`).
+- `.claude/settings.json` : active le plugin **Nx** (`nx@nx-claude-plugins`), qui fournit le serveur `nx-mcp`, les skills
+  Nx (`nx-workspace`, `nx-generate`, `nx-run-tasks`, `monitor-ci`, ...) et le sous-agent CI. Accepter son installation à
+  l'ouverture du dépôt, ou `/plugin install nx@nx-claude-plugins`.
+- `.mcp.json` : serveurs MCP du projet (`angular-cli`, `context7`). Ne pas y redéclarer `nx-mcp` (doublon avec le plugin).
+- Mettre à jour la config Nx : `npx nx configure-ai-agents --agents claude` (jamais d'autres agents).
+
+### Serveurs MCP
+
+- **nx-mcp** (plugin Nx) : Nx Cloud, suivi de CI, docs Nx. L'exploration du workspace passe par les skills Nx.
 - **angular-cli** (`.mcp.json`) : best practices, recherche dans angular.dev, exemples, migrations zoneless/OnPush.
-- **context7** (serveur distant `https://mcp.context7.com/mcp`, configuré pour Claude Code, Codex, Gemini CLI, OpenCode et Cursor) :
+- **context7** (`.mcp.json`, serveur distant `https://mcp.context7.com/mcp`) :
   documentation à jour des librairies (Angular, Nx, NgRx, Playwright, RxJS, Vitest, ...) via `resolve-library-id` puis `query-docs`.
   L'utiliser avant d'écrire du code sur une API dont on n'est pas sûr, pour une migration de version ou une option de config,
   plutôt que de se fier aux données d'entraînement. Fonctionne sans clé (quota limité) ; pour une clé, la définir dans sa
@@ -61,7 +73,7 @@ Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
 
-# General Guidelines for working with Nx
+## General Guidelines for working with Nx
 
 - For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
 - When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
