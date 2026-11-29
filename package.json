@@ -8,7 +8,8 @@
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "e2e": "nx e2e shell-e2e",
-    "affected": "nx affected -t lint test build"
+    "affected": "nx affected -t lint test build",
+    "ai:sync-angular": "node tools/scripts/sync-angular-ai.mjs"
   },
   "private": true,
   "devDependencies": {
@@ -19,6 +20,9 @@
     "@angular/compiler-cli": "~22.3.0",
     "@angular/language-service": "~22.3.0",
     "@eslint/js": "^10.0.0",
+    "@ngrx/eslint-plugin": "22.0.1",
+    "@ngrx/schematics": "^22.0.0",
+    "@ngrx/store-devtools": "^22.0.0",
     "@nx/angular": "24.1.0",
     "@nx/devkit": "24.1.0",
     "@nx/eslint": "24.1.0",
@@ -37,6 +41,7 @@
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-playwright": "^1.6.2",
+    "jasmine-marbles": "~0.9.1",
     "jsdom": "^27.1.0",
     "nx": "24.1.0",
     "prettier": "^3.8.1",
@@ -53,6 +58,13 @@
     "@angular/forms": "~22.3.0",
     "@angular/platform-browser": "~22.3.0",
     "@angular/router": "~22.3.0",
+    "@ngrx/component-store": "^22.0.0",
+    "@ngrx/effects": "^22.0.0",
+    "@ngrx/entity": "22.0.1",
+    "@ngrx/operators": "22.0.1",
+    "@ngrx/router-store": "22.0.1",
+    "@ngrx/signals": "22.0.1",
+    "@ngrx/store": "^22.0.0",
     "rxjs": "~7.8.0"
   },
   "allowScripts": {

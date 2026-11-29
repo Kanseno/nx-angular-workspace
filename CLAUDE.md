@@ -1,3 +1,50 @@
+# nx-angular-workspace
+
+Monorepo Nx 24.1 · Angular 22.3 (standalone, zoneless, OnPush par défaut) · NgRx 22 · Node 26 LTS · npm 11.
+
+## Stack & commandes
+
+- App : `apps/shell` (esbuild, SCSS, routing) — e2e : `apps/shell-e2e` (Playwright).
+- Tests unitaires : Vitest via le builder officiel Angular (`@angular/build:unit-test`).
+- `npm start` · `npm run build` · `npm test` · `npm run lint` · `npm run e2e` · `npm run affected`.
+- Toujours passer par Nx (`npx nx <target> <project>`, `npx nx affected -t ...`).
+
+## Guidelines à respecter (obligatoires)
+
+- Angular — règles officielles : @docs/ai/angular-best-practices.md
+- Angular — guide complet officiel (persona, exemples, style guide) : @docs/ai/angular-guidelines.md
+- NgRx (SignalStore, Events, Store, Effects) : @docs/ai/ngrx-guidelines.md
+- Style guide Angular : https://angular.dev/style-guide — index LLM : https://angular.dev/llms.txt
+
+Précisions propres au workspace :
+
+- Les styles sont en **SCSS** (`.scss`), pas en `.css`.
+- Application **zoneless** : ne jamais importer `zone.js` ni utiliser `NgZone`.
+- Pas d'`any` (utiliser `unknown`), TypeScript strict activé.
+
+## Architecture Nx (libs & tags)
+
+Organiser le code en libs sous `libs/<scope>/<type>-<nom>` générées avec `@nx/angular:library`, toujours taggées :
+
+- `type:feature` — composants conteneurs, routes lazy, injectent les stores.
+- `type:ui` — composants de présentation purs (`input()`/`output()`), sans store ni service.
+- `type:data-access` — services HTTP, SignalStores, état NgRx.
+- `type:util` — fonctions pures, modèles, helpers.
+- `scope:<domaine>` (ex. `scope:shell`) ou `scope:shared`.
+  Les contraintes sont appliquées par `@nx/enforce-module-boundaries` dans `eslint.config.mjs` (app → feature → ui/data-access → util).
+
+## Outils MCP disponibles
+
+- **nx-mcp** (plugin Nx) : graphe du workspace, générateurs, docs Nx.
+- **angular-cli** (`.mcp.json`) : best practices, recherche dans angular.dev, exemples, migrations zoneless/OnPush.
+- **context7** (utilisateur) : documentation à jour des librairies (NgRx, Playwright, RxJS, ...). L'utiliser avant d'écrire du code sur une API dont on n'est pas sûr.
+- **playwright** (utilisateur) : piloter un navigateur pour vérifier l'app en vrai.
+
+## Workflow
+
+- Superpowers est installé : brainstorming → writing-plans → TDD → verification-before-completion.
+- Avant de déclarer une tâche terminée : `npx nx affected -t lint test build` doit passer.
+
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
 

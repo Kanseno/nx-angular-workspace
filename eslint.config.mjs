@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import ngrx from '@ngrx/eslint-plugin';
 
 const eslintConfig = [
   ...nx.configs['flat/base'],
@@ -16,8 +17,48 @@ const eslintConfig = [
           enforceBuildableLibDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
           depConstraints: [
+            // Layering: app -> feature -> ui / data-access -> util
             {
-              sourceTag: '*',
+              sourceTag: 'type:app',
+              onlyDependOnLibsWithTags: [
+                'type:feature',
+                'type:ui',
+                'type:data-access',
+                'type:util',
+              ],
+            },
+            {
+              sourceTag: 'type:feature',
+              onlyDependOnLibsWithTags: [
+                'type:feature',
+                'type:ui',
+                'type:data-access',
+                'type:util',
+              ],
+            },
+            {
+              sourceTag: 'type:ui',
+              onlyDependOnLibsWithTags: ['type:ui', 'type:util'],
+            },
+            {
+              sourceTag: 'type:data-access',
+              onlyDependOnLibsWithTags: ['type:data-access', 'type:util'],
+            },
+            {
+              sourceTag: 'type:util',
+              onlyDependOnLibsWithTags: ['type:util'],
+            },
+            // Domains: a scope can only use its own libs + shared ones
+            {
+              sourceTag: 'scope:shared',
+              onlyDependOnLibsWithTags: ['scope:shared'],
+            },
+            {
+              sourceTag: 'scope:shell',
+              onlyDependOnLibsWithTags: ['scope:shell', 'scope:shared'],
+            },
+            {
+              sourceTag: 'type:e2e',
               onlyDependOnLibsWithTags: ['*'],
             },
           ],
@@ -25,6 +66,8 @@ const eslintConfig = [
       ],
     },
   },
+  // NgRx recommended rules (Store, Effects, Signals, ComponentStore, Operators)
+  ...ngrx.configs.all.map((config) => ({ ...config, files: ['**/*.ts'] })),
   {
     files: [
       '**/*.ts',
