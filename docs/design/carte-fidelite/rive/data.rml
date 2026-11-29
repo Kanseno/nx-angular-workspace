@@ -98,4 +98,129 @@
     <DataConverterRangeMapper minInput="8" maxInput="10" minOutput="282" maxOutput="108" clampLower="true" clampUpper="true" name="Cell 6 x" id="0:137"/>
     <DataConverterRangeMapper minInput="8" maxInput="10" minOutput="398" maxOutput="224" clampLower="true" clampUpper="true" name="Cell 7 x" id="0:138"/>
     <DataConverterRangeMapper minInput="8" maxInput="10" minOutput="514" maxOutput="340" clampLower="true" clampUpper="true" name="Cell 8 x" id="0:139"/>
+
+    <!--
+        Tilt. Rive has no 3D transform on a node, so the tilt is a 2D illusion: the card turns
+        and slides a little toward the pointer while the shadow, the glare and the holographic
+        foil move against it. Every pointer read is eased over 0.5 s, which is also the return
+        to neutral when the host puts the pointer back at 50/50.
+    -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Ease 0.5s" id="0:140">
+        <CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/>
+    </DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="-0.045" maxOutput="0.045" clampLower="true" clampUpper="true" name="Pointer to turn" id="0:141"/>
+    <DataConverterGroup name="Tilt turn" id="0:142">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:141"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="-7" maxOutput="7" clampLower="true" clampUpper="true" name="Pointer to slide x" id="0:143"/>
+    <DataConverterGroup name="Tilt x" id="0:144">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:143"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="-6" maxOutput="6" clampLower="true" clampUpper="true" name="Pointer to slide y" id="0:145"/>
+    <DataConverterGroup name="Tilt y" id="0:146">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:145"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="14" maxOutput="-14" clampLower="true" clampUpper="true" name="Pointer to shadow x" id="0:147"/>
+    <DataConverterGroup name="Shadow x" id="0:148">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:147"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="28" maxOutput="6" clampLower="true" clampUpper="true" name="Pointer to shadow y" id="0:149"/>
+    <DataConverterGroup name="Shadow y" id="0:150">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:149"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="40" maxOutput="640" clampLower="true" clampUpper="true" name="Pointer to glare x" id="0:151"/>
+    <DataConverterGroup name="Glare x" id="0:152">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:151"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="30" maxOutput="400" clampLower="true" clampUpper="true" name="Pointer to glare y" id="0:153"/>
+    <DataConverterGroup name="Glare y" id="0:154">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:153"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="250" maxOutput="430" clampLower="true" clampUpper="true" name="Pointer to foil x" id="0:155"/>
+    <DataConverterGroup name="Foil x" id="0:156">
+        <DataConverterGroupItem converterId="0:140"/>
+        <DataConverterGroupItem converterId="0:155"/>
+    </DataConverterGroup>
+    <!-- isHovering: strong glare while the pointer is on the card. -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.3" name="Ease 0.3s" id="0:158">
+        <CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/>
+    </DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0.12" maxOutput="0.35" clampLower="true" clampUpper="true" name="Hover to glare" id="0:159"/>
+    <DataConverterGroup name="Glare opacity" id="0:160">
+        <DataConverterGroupItem converterId="0:100"/>
+        <DataConverterGroupItem converterId="0:158"/>
+        <DataConverterGroupItem converterId="0:159"/>
+    </DataConverterGroup>
+
+    <!--
+        Where stamp n° `stamps` sits, for the stampAdded effect. With C = ceil(stampsRequired / 2)
+        columns (pitch 116, centred on x 340, rows at y 220 and 336):
+        x = 340 + 116 * (((stamps - 1) % C) - (C - 1) / 2)
+        y = 220 + 116 * floor((stamps - 1) / C)
+    -->
+    <DataConverterFormula name="Stamp x" id="0:170">
+        <FormulaTokenValue operationValue="340"/>
+        <FormulaTokenOperation operationType="add"/>
+        <FormulaTokenValue operationValue="116"/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="modulo"/>
+        <FormulaTokenFunction functionType="ceil"/>
+        <FormulaTokenValue operationValue="10">
+            <DataBindContext sourcePathIds="0:40-0:45" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenOperation operationType="divide"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenFunction functionType="ceil"/>
+        <FormulaTokenValue operationValue="10">
+            <DataBindContext sourcePathIds="0:40-0:45" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenOperation operationType="divide"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="divide"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Stamp y" id="0:171">
+        <FormulaTokenValue operationValue="220"/>
+        <FormulaTokenOperation operationType="add"/>
+        <FormulaTokenValue operationValue="116"/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenFunction functionType="floor"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="divide"/>
+        <FormulaTokenFunction functionType="ceil"/>
+        <FormulaTokenValue operationValue="10">
+            <DataBindContext sourcePathIds="0:40-0:45" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenOperation operationType="divide"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
 </Rive>
