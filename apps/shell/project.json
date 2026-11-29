@@ -60,6 +60,9 @@
         "development": {
           "buildTarget": "shell:build:development"
         }
+      },
+      "options": {
+        "proxyConfig": "apps/shell/proxy.conf.json"
       }
     },
     "test": {
