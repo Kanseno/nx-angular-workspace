@@ -8,6 +8,82 @@
 
 🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
 
+## Flutter (app mobile iOS + Android)
+
+L'app mobile `apps/mobile` est un projet Flutter piloté par Nx grâce au plugin local
+[`tools/nx-flutter`](tools/nx-flutter) : chaque `pubspec.yaml` devient un projet Nx, et les dépendances `path:`
+entre packages Dart alimentent le graphe (`nx affected`). Design : [docs/superpowers/specs/2026-11-29-flutter-nx-design.md](docs/superpowers/specs/2026-11-29-flutter-nx-design.md).
+
+### Version du SDK
+
+Flutter est figé dans [`.fvmrc`](.fvmrc) (actuellement **3.50.1**). C'est la seule source de vérité : FVM l'utilise en
+local, la CI la lit via `subosito/flutter-action`. Pour monter de version, changer `.fvmrc` (`fvm use <version>`) et
+c'est tout. Les cibles passent par `tools/nx-flutter/bin/flutter`, qui utilise FVM s'il est installé et échoue si le
+`flutter` du PATH n'a pas la version attendue.
+
+### Installer l'environnement (macOS)
+
+```sh
+brew install fvm cocoapods openjdk@17
+brew install --cask android-commandlinetools
+fvm install                      # installe la version de .fvmrc
+
+# Android : SDK, émulateur, licences
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "emulator" \
+  "system-images;android-36;google_apis;arm64-v8a"
+yes | sdkmanager --licenses
+avdmanager create avd -n nx_mobile -k "system-images;android-36;google_apis;arm64-v8a" -d pixel_8
+fvm flutter config --android-sdk "$ANDROID_HOME" \
+  --jdk-dir /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+
+# iOS : Xcode (App Store) + runtime simulateur
+xcodebuild -downloadPlatform iOS
+
+fvm flutter doctor               # Flutter, Android toolchain et Xcode doivent être ✓
+```
+
+### Commandes
+
+| Commande                               | Effet                                                            |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| `npx nx run mobile:run -- -d <device>` | Lance l'app (`fvm flutter devices` pour les ids)                 |
+| `npx nx build mobile`                  | APK Android release (`build/app/outputs`)                        |
+| `npx nx build-ios mobile`              | Build iOS non signé (macOS uniquement)                           |
+| `npx nx test mobile`                   | `flutter test`                                                   |
+| `npx nx lint mobile`                   | `flutter analyze`                                                |
+| `npx nx run mobile:format`             | Vérifie `dart format` (corriger : `fvm dart format apps/mobile`) |
+
+`lint`, `format`, `test`, `build` et `build-ios` sont en cache Nx (local et Nx Cloud). En CI, la job `ci` (Linux)
+exécute `lint format test build` sur les projets affectés, la job `ios` (macOS) exécute `build-ios`.
+
+### Créer une nouvelle app ou lib Dart
+
+```sh
+# App
+fvm flutter create --platforms=ios,android --org dev.kanseno --project-name <nom> apps/<nom>
+# Lib (package Dart/Flutter)
+fvm flutter create --template=package libs/<scope>/<type>-<nom>
+```
+
+Puis ajouter un `project.json` à côté du `pubspec.yaml` pour les tags, et exclure le dossier de Prettier
+(`.prettierignore`) :
+
+```json
+{
+  "name": "<nom>",
+  "tags": [
+    "scope:<domaine>",
+    "type:<app|feature|ui|data-access|util>",
+    "platform:dart"
+  ]
+}
+```
+
+Une app consomme une lib via une dépendance `path:` dans son `pubspec.yaml`
+(`my_lib: { path: ../../libs/<scope>/<type>-<nom> }`) : Nx la détecte et `nx affected` reconstruit l'app quand la lib
+change.
+
 ## Generate a library
 
 ```sh
