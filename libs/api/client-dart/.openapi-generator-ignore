@@ -1,0 +1,9 @@
+# Files kept under our control (not overwritten by `nx run api-client-dart:generate`).
+pubspec.yaml
+analysis_options.yaml
+README.md
+.gitignore
+test/**
+doc/**
+.travis.yml
+git_push.sh

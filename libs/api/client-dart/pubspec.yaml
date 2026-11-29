@@ -1,0 +1,16 @@
+name: api_client
+description: Dart client for the API, generated from libs/api/contract/openapi.json.
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  collection: ^1.17.0
+  http: ^1.2.0
+  intl: any
+  meta: ^1.9.0
+
+dev_dependencies:
+  test: ^1.25.0

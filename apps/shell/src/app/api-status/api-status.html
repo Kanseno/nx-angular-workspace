@@ -1,0 +1,7 @@
+@if (health.isLoading()) {
+<span>API : vérification…</span>
+} @else if (health.error()) {
+<span class="down">API indisponible</span>
+} @else if (health.hasValue()) {
+<span class="up">API : {{ health.value().status }}</span>
+}

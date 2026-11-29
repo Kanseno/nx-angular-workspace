@@ -1,0 +1,57 @@
+{
+  "name": "api-client-dart",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": [
+    "scope:api",
+    "type:data-access",
+    "platform:dart"
+  ],
+  "implicitDependencies": [
+    "api-contract"
+  ],
+  "targets": {
+    "generate": {
+      "description": "Regenerates lib/ from libs/api/contract/openapi.json (needs Java 11+).",
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": [
+        {
+          "projects": [
+            "api"
+          ],
+          "target": "openapi"
+        }
+      ],
+      "inputs": [
+        {
+          "dependentTasksOutputFiles": "**/openapi.json",
+          "transitive": true
+        },
+        "{workspaceRoot}/openapitools.json",
+        "{projectRoot}/.openapi-generator-ignore",
+        "{projectRoot}/pubspec.yaml",
+        "{workspaceRoot}/.fvmrc",
+        "{workspaceRoot}/tools/nx-flutter/bin/*",
+        {
+          "externalDependencies": [
+            "@openapitools/openapi-generator-cli"
+          ]
+        }
+      ],
+      "outputs": [
+        "{projectRoot}/lib",
+        "{projectRoot}/.openapi-generator"
+      ],
+      "options": {
+        "commands": [
+          "command -v java >/dev/null 2>&1 || { echo 'api-client-dart:generate needs Java 11+ (openapi-generator). Nothing was changed.' >&2; exit 1; }",
+          "rm -rf libs/api/client-dart/lib",
+          "openapi-generator-cli generate -i libs/api/contract/openapi.json -g dart -o libs/api/client-dart --additional-properties=pubName=api_client,pubLibrary=api_client",
+          "tools/nx-flutter/bin/dart format libs/api/client-dart/lib"
+        ],
+        "parallel": false
+      }
+    }
+  }
+}

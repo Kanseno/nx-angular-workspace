@@ -1,0 +1,23 @@
+name: Auto-merge
+
+# Active l'auto-merge (squash) sur chaque PR prête à être revue.
+# Le merge n'a lieu qu'une fois les checks requis par le ruleset de `main` passés (ex. `ci`).
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable-auto-merge:
+    # Ignore les brouillons et les PR de forks (token en lecture seule).
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}

@@ -3,7 +3,9 @@ import {
   provideBrowserGlobalErrorListeners,
   isDevMode,
 } from '@angular/core';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { provideApiClient } from '@nx-angular-workspace/api-client-ts';
 import { appRoutes } from './app.routes';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
@@ -14,6 +16,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(appRoutes),
+    provideHttpClient(withFetch()),
+    // Same origin: /api is proxied to the Nest server in dev (proxy.conf.json).
+    provideApiClient({ rootUrl: '' }),
     provideStore(
       {},
       {
