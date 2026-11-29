@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  min-block-size: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -3rem;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  background: #1a1a1a;
+
+  &:focus {
+    inset-block-start: 0.5rem;
+  }
+}
+
+.app-header {
+  padding: 1rem;
+  color: #ffffff;
+  background: #1f2a37;
+}
+
+.app-header__title {
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+.app-main {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: 1.5rem 1rem 3rem;
+
+  &:focus {
+    outline: none;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@nx-angular-workspace/backoffice-feature-merchants",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/router": "~22.3.0",
+    "@nx-angular-workspace/backoffice-data-access-merchants": "0.0.1",
+    "@nx-angular-workspace/backoffice-ui-merchants": "0.0.1",
+    "@nx-angular-workspace/backoffice-util-merchants": "0.0.1",
+    "@nx-angular-workspace/api-client-ts": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -42,6 +42,9 @@
       ],
       "@nx-angular-workspace/backoffice-util-merchants": [
         "./libs/backoffice/util-merchants/src/index.ts"
+      ],
+      "@nx-angular-workspace/backoffice-feature-merchants": [
+        "./libs/backoffice/feature-merchants/src/index.ts"
       ]
     }
   },

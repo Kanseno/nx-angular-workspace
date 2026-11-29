@@ -14,18 +14,24 @@ App Angular `apps/loyalty-card` (tags `scope:loyalty-card`, `type:app`, `platfor
 caisse et arrive sur sa carte. Le code de la carte vit dans des libs :
 
 - `libs/loyalty-card/util-theme` : modèle `MerchantTheme`, conversion en variables CSS `--lc-color-*`, calcul de
-  contraste WCAG, thèmes de démo.
-- `libs/loyalty-card/ui-card` : composant de présentation `<lc-loyalty-card [theme] [stamps]>`.
+  contraste WCAG ; thèmes de test dans `@nx-angular-workspace/loyalty-card-util-theme/testing` (specs uniquement).
+- `libs/loyalty-card/ui-card` : composants de présentation `<lc-loyalty-card>` et `<lc-rive-card>`.
+- `libs/loyalty-card/data-access-merchant` : lecture des restaurants actifs via l'API (`MerchantApi`).
 
 Rendu par route (`apps/loyalty-card/src/app/app.routes.server.ts`) : `/` et `/mentions-legales` sont prérendus au build
-(SSG) ; `/card/:token` est rendu par le serveur à chaque requête (SSR), un token inconnu répond 404.
-Données de démo (en attendant l'API) : `/card/demo-fournil`, `/card/demo-lumiere`, `/card/demo-fournil-complete`.
+(SSG) ; `/card/:token` est rendu par le serveur à chaque requête (SSR). Le restaurant vient de l'API
+(`GET /api/merchants/:id`) : token inconnu, restaurant inactif ou supprimé → 404 « Carte introuvable » ; API
+injoignable → 503 « Service momentanément indisponible ». Le serveur appelle `API_URL` (défaut
+`http://localhost:3000`) ; le navigateur passe par le proxy `/api` du dev server (`apps/loyalty-card/proxy.conf.json`).
+Cartes de démo (tokens mock) : `/card/demo-fournil`, `/card/demo-lumiere`, `/card/demo-fournil-complete`,
+`/card/demo-pizzapero`, et `/card/demo-<id>` (3 tampons) pour **n'importe quel restaurant actif**. `?demo` affiche la
+barre de démo.
 
 ```sh
 npx nx serve loyalty-card         # dev (SSR inclus), http://localhost:4300
 npx nx build loyalty-card         # dist/apps/loyalty-card/{browser,server}
 npx nx serve-ssr loyalty-card     # serveur Node de production, http://localhost:4300
-npx nx e2e loyalty-card-e2e       # Playwright (390x844 + desktop, contrôle axe WCAG AA)
+npx nx e2e loyalty-card-e2e       # Playwright (390x844 + desktop, contrôle axe WCAG AA), démarre aussi l'API
 ```
 
 En production, le serveur n'accepte que les hôtes déclarés (protection SSRF d'Angular SSR) : définir
@@ -108,6 +114,32 @@ Une app consomme une lib via une dépendance `path:` dans son `pubspec.yaml`
 (`my_lib: { path: ../../libs/<scope>/<type>-<nom> }`) : Nx la détecte et `nx affected` reconstruit l'app quand la lib
 change.
 
+## Backoffice des restaurants (outil local)
+
+App Angular `apps/backoffice` (sans SSR, tags `scope:backoffice`, `type:app`, `platform:web`) pour créer, supprimer,
+activer / désactiver les restaurants, choisir leur modèle de carte et modifier nom et logo. Aucune authentification :
+**outil local uniquement**.
+
+- `libs/backoffice/feature-merchants` : routes `/restaurants`, `/restaurants/nouveau`, `/restaurants/:id`.
+- `libs/backoffice/data-access-merchants` : `MerchantsStore` (SignalStore, appels via le client TS généré).
+- `libs/backoffice/ui-merchants` : tableau, formulaire (Signal Forms), champ logo, dialogue de confirmation.
+- `libs/backoffice/util-merchants` : types et règles partagés (nom ≤ 80 caractères, logo PNG/JPEG/WebP ≤ 1 Mo).
+
+```sh
+npx nx serve api            # http://localhost:3000/api (données dans API_DATA_DIR, défaut apps/api/.data/)
+npx nx serve backoffice     # http://localhost:4400 — /api proxifié vers :3000
+npx nx serve loyalty-card   # http://localhost:4300 — /card/demo-<id> d'un restaurant actif
+npx nx e2e backoffice-e2e   # démarre l'API sur une base neuve (tmp/api-e2e) et le backoffice
+```
+
+Données : SQLite (`node:sqlite`, intégré à Node 26) et logos dans `API_DATA_DIR` (`merchants.sqlite` + `logos/`,
+ignoré par git). Base vide au démarrage → amorçage avec Le Fournil d'Élise, Café Lumière et Pizzapéro (actifs, avec
+leur logo). Supprimer le dossier repart de cet état. Un restaurant créé est **inactif** : l'activer le rend visible
+sur `/card/demo-<id>`.
+
+Les e2e (`loyalty-card-e2e`, `backoffice-e2e`) lancent `api:serve-e2e` sur le port 3000 : arrêter une API de dev
+déjà lancée avant de les exécuter, sinon elle est réutilisée avec ses données.
+
 ## API NestJS & contrat OpenAPI
 
 Le backend `apps/api` (NestJS) publie un contrat OpenAPI **versionné** : il est la source de vérité unique des clients
@@ -131,6 +163,7 @@ apps/api (Nest, DTO + @nestjs/swagger)
 
 ```sh
 npx nx serve api      # http://localhost:3000/api — Swagger UI : http://localhost:3000/api/docs
+                      # restaurants : /api/admin/merchants (backoffice), /api/merchants/:id (public, actifs)
 npx nx serve shell    # http://localhost:4200 — /api est proxifié vers :3000 (apps/shell/proxy.conf.json)
 npx nx run mobile:run -- -d <device>   # émulateur Android : 10.0.2.2:3000, simulateur iOS : localhost:3000
 npx nx run mobile:run -- -d <device> --dart-define=API_URL=http://192.168.1.10:3000   # appareil physique

@@ -1,0 +1,25 @@
+<p class="back">
+  <a routerLink="/restaurants">← Retour à la liste</a>
+</p>
+<h1 #heading class="page-title" tabindex="-1">{{ title() }}</h1>
+
+@if (error(); as message) {
+<p class="alert" role="alert">{{ message }}</p>
+} @if (initial(); as initial) {
+<bo-merchant-form
+  [initial]="initial"
+  [mode]="mode()"
+  [logoUrl]="merchant()?.logoUrl ?? null"
+  [saving]="saving()"
+  (submitted)="submit($event)"
+>
+  <a formActions routerLink="/restaurants">Annuler</a>
+</bo-merchant-form>
+} @else { @let status = store.status(); @if (status === 'loading' || status ===
+'idle') {
+<p role="status">Chargement…</p>
+} @else if (status === 'loaded') {
+<p>Ce restaurant n’existe pas ou a été supprimé.</p>
+} @else {
+<p class="alert" role="alert">{{ status.error }}</p>
+} }
