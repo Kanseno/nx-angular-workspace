@@ -2,22 +2,43 @@ name: Auto-merge
 
 # Active l'auto-merge (squash) sur chaque PR prête à être revue.
 # Le merge n'a lieu qu'une fois les checks requis par le ruleset de `main` passés (ex. `ci`).
+#
+# L'auto-merge est activé avec un jeton de la GitHub App du dépôt, pas avec GITHUB_TOKEN : un merge fait
+# au nom de GITHUB_TOKEN ne ferme pas les issues liées (`Closes #n`) et ne relance pas la CI sur `main`.
+# Configuration : variable `AUTO_MERGE_APP_CLIENT_ID` et secret `AUTO_MERGE_APP_PRIVATE_KEY` (README, « CI et auto-merge »).
+# Tant qu'elles manquent, on retombe sur GITHUB_TOKEN (avec un avertissement) pour ne pas bloquer les PR.
 on:
   pull_request:
     types: [opened, reopened, ready_for_review]
 
 permissions:
+  # Utilisées seulement par le repli sur GITHUB_TOKEN.
   contents: write
   pull-requests: write
 
 jobs:
   enable-auto-merge:
-    # Ignore les brouillons et les PR de forks (token en lecture seule).
+    # Ignore les brouillons et les PR de forks (pas d'accès aux secrets).
     if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Create GitHub App token
+        id: app-token
+        if: vars.AUTO_MERGE_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AUTO_MERGE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - name: Warn about the GITHUB_TOKEN fallback
+        if: steps.app-token.outcome != 'success'
+        run: echo "::warning::GitHub App non configurée (AUTO_MERGE_APP_CLIENT_ID / AUTO_MERGE_APP_PRIVATE_KEY) — auto-merge avec GITHUB_TOKEN, les issues liées ne seront pas fermées au merge."
+
       - run: gh pr merge --auto --squash "$PR_URL"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
