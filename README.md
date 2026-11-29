@@ -230,24 +230,15 @@ depuis Angular et inversement ; `platform:shared` est neutre, `platform:dart` do
 ## CI et auto-merge
 
 - `.github/workflows/ci.yml` : job `ci` (requis par le ruleset de `main`) et build iOS.
-- `.github/workflows/auto-merge.yml` : active l'auto-merge (squash) sur chaque PR prête ; le merge attend les checks requis.
+- `.github/workflows/auto-merge.yml` : dès que la CI d'une PR prête (pas en brouillon) réussit, merge la PR (squash) et
+  ferme les issues qu'elle référence (`Closes #n`), avec le commentaire « Livré par #n ».
 
-L'auto-merge passe par une **GitHub App** plutôt que par `GITHUB_TOKEN`. Un merge fait au nom de `GITHUB_TOKEN` ne ferme
-pas les issues liées (`Closes #n`) et ne relance pas la CI sur `main` ; un merge fait par l'App, si.
+Le merge est fait avec `GITHUB_TOKEN`, donc par `github-actions[bot]` : GitHub ne ferme pas lui-même les issues liées
+(d'où la fermeture explicite) et ne relance pas la CI sur `main`. Aucune configuration n'est nécessaire.
 
-Mise en place (une fois) :
-
-1. **Créer l'App** : GitHub → Settings → Developer settings → GitHub Apps → New GitHub App. Nom libre
-   (ex. `nx-angular-workspace-automerge`), URL de la page d'accueil : celle du dépôt, **Webhook décoché**.
-   Permissions du dépôt : **Contents**, **Pull requests** et **Issues** en _Read and write_ (Metadata en lecture,
-   automatique). « Only on this account ».
-2. **Générer une clé privée** (bas de la page de l'App) : un fichier `.pem` est téléchargé.
-3. **Installer l'App** sur ce dépôt uniquement (Install App → Only select repositories).
-4. **Dans le dépôt** (Settings → Secrets and variables → Actions) :
-   - variable `AUTO_MERGE_APP_CLIENT_ID` = le _Client ID_ de l'App ;
-   - secret `AUTO_MERGE_APP_PRIVATE_KEY` = le contenu du `.pem`.
-
-Sans ces deux valeurs, le workflow retombe sur `GITHUB_TOKEN` et l'indique par un avertissement dans le run.
+Pour garder une PR ouverte, la laisser en **brouillon** : la passer en « Ready for review » relance la CI, puis la merge.
+Le merge est refusé si un commit a été poussé après le run de CI réussi (`--match-head-commit`) : le run suivant prend
+le relais.
 
 ## Generate a library
 
