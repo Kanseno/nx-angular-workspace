@@ -63,10 +63,7 @@ Future<List<http.Request>> _pump(
 }
 
 IconButton _button(WidgetTester tester, String tooltip) => tester.widget(
-  find.ancestor(
-    of: find.byTooltip(tooltip),
-    matching: find.byType(IconButton),
-  ),
+  find.ancestor(of: find.byTooltip(tooltip), matching: find.byType(IconButton)),
 );
 
 void main() {
