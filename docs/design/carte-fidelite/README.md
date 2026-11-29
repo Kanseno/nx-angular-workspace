@@ -88,6 +88,11 @@ rive . --publish                                      # .riv signé dans build/
 cp build/loyalty-card.riv ../../../../apps/loyalty-card/public/rive/loyalty-card.riv
 ```
 
+Rendu **Canvas 2D uniquement** (runtime `@rive-app/canvas`) : ce runtime ouvre un contexte WebGL2 caché pour les
+dessins que Canvas 2D ne sait pas faire. Ne pas utiliser `Feather`, `fillRule="clockwise"`, de contour décentré
+(`strokePosition`) ni de remplissage par image : ombre, halo et lueurs sont faits de dégradés et de formes superposées.
+Pour vérifier, compter les appels à `getContext('webgl2')` dans le navigateur (doit rester à 0).
+
 Limites connues : pas de vraie 3D sur un nœud Rive (seulement via scripts GPU), l'inclinaison est donc simulée en 2D
 (rotation, compression, reflet et ombre qui suivent le pointeur) ; la grille sait se disposer en 5×2 (10 cases) ou
 4×2 (8 cases).

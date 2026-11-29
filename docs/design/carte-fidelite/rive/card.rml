@@ -788,12 +788,14 @@
                                         </Shape>
                                         <Shape name="Glow 1">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary">
-                                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
-                                                </SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62">
+                                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/>
+                                                    </GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -869,10 +871,12 @@
                                         </Shape>
                                         <Shape name="Glow 2">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -937,10 +941,12 @@
                                         </Shape>
                                         <Shape name="Glow 3">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1005,10 +1011,12 @@
                                         </Shape>
                                         <Shape name="Glow 4">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1074,10 +1082,12 @@
                                         </Shape>
                                         <Shape name="Glow 5">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1142,10 +1152,12 @@
                                         </Shape>
                                         <Shape name="Glow 6">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1210,10 +1222,12 @@
                                         </Shape>
                                         <Shape name="Glow 7">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1278,10 +1292,12 @@
                                         </Shape>
                                         <Shape name="Glow 8">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1345,10 +1361,12 @@
                                         </Shape>
                                         <Shape name="Glow 9">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1412,10 +1430,12 @@
                                         </Shape>
                                         <Shape name="Glow 10">
                                             <DataBindContext sourcePathIds="0:40-0:58" propertyKey="18" converterId="0:102"/>
-                                            <Ellipse width="90" height="90" name="Path"/>
-                                            <Fill fillRule="clockwise" name="Glow">
-                                                <SolidColor colorValue="FFC8161D" name="Primary"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/></SolidColor>
-                                                <Feather strength="14" name="Feather"/>
+                                            <Ellipse width="116" height="116" name="Path"/>
+                                            <Fill name="Glow">
+                                                <RadialGradient startX="0" startY="0" endX="58" endY="0" name="Gradient">
+                                                    <GradientStop colorValue="FFC8161D" position="0.62"><DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/></GradientStop>
+                                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                                </RadialGradient>
                                             </Fill>
                                         </Shape>
                                     </Node>
@@ -1631,26 +1651,47 @@
                         </Shape>
                     </Node>
 
-                    <!-- Victory halo, behind the card. -->
-                    <Shape opacity="0" name="Halo" id="0:310">
-                        <Ellipse width="760" height="500" name="Path"/>
-                        <Fill fillRule="clockwise" name="Glow">
-                            <SolidColor colorValue="FFC8161D" name="Primary">
-                                <DataBindContext sourcePathIds="0:40-0:54" propertyKey="37"/>
-                            </SolidColor>
-                            <Feather strength="60" name="Feather"/>
-                        </Fill>
-                    </Shape>
+                    <!--
+                        Soft effects are gradients and stacked shapes, never Feather: the web
+                        `@rive-app/canvas` runtime draws Feather (and clockwise fills) through a
+                        hidden WebGL2 context, and this card must render with Canvas 2D only.
+                    -->
 
-                    <Shape y="16" name="Shadow" id="0:300">
+                    <!-- Victory halo, behind the card: a radial gradient squashed into an ellipse. -->
+                    <Node opacity="0" name="Halo" id="0:310">
+                        <Shape scaleY="0.66" name="Halo Glow">
+                            <Ellipse width="800" height="800" name="Path"/>
+                            <Fill name="Glow">
+                                <RadialGradient startX="0" startY="0" endX="400" endY="0" name="Gradient">
+                                    <GradientStop colorValue="FFC8161D" position="0">
+                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/>
+                                    </GradientStop>
+                                    <GradientStop colorValue="FFC8161D" position="0.5">
+                                        <DataBindContext sourcePathIds="0:40-0:54" propertyKey="38"/>
+                                    </GradientStop>
+                                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                                </RadialGradient>
+                            </Fill>
+                        </Shape>
+                    </Node>
+
+                    <!-- Drop shadow: three faint rounded rectangles, each a little larger. -->
+                    <Node y="16" name="Shadow" id="0:300">
                         <DataBindContext sourcePathIds="0:40-0:41" propertyKey="13" converterId="0:148"/>
                         <DataBindContext sourcePathIds="0:40-0:42" propertyKey="14" converterId="0:150"/>
-                        <Rectangle width="640" height="400" cornerRadiusTL="28" name="Path"/>
-                        <Fill fillRule="clockwise" name="Fill">
-                            <SolidColor colorValue="44000000" name="Shade"/>
-                            <Feather strength="22" name="Feather"/>
-                        </Fill>
-                    </Shape>
+                        <Shape name="Shadow Core">
+                            <Rectangle width="672" height="420" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="1A000000" name="Shade"/></Fill>
+                        </Shape>
+                        <Shape name="Shadow Mid">
+                            <Rectangle width="690" height="438" cornerRadiusTL="38" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="12000000" name="Shade"/></Fill>
+                        </Shape>
+                        <Shape name="Shadow Outer">
+                            <Rectangle width="712" height="460" cornerRadiusTL="48" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="0A000000" name="Shade"/></Fill>
+                        </Shape>
+                    </Node>
                 </Node>
             </Node>
         </Node>
