@@ -11,3 +11,7 @@ export type CardResolution =
     }
   | { readonly status: 'not-found' }
   | { readonly status: 'unavailable' };
+
+/** Tokens of the cards stored by the API (credited by stamp QR codes), unlike `demo-*`. */
+export const API_CARD_TOKEN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

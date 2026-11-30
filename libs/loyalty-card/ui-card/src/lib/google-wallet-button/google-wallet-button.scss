@@ -1,0 +1,37 @@
+:host {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+// Clear space of at least 8 px around the badge (brand guidelines).
+.wallet-button {
+  display: block;
+  margin: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 25px;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--lc-color-on-surface, currentColor);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+.wallet-message {
+  margin: 0;
+  text-align: center;
+}
