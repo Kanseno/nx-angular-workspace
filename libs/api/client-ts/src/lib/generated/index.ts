@@ -11,6 +11,7 @@ export type { CardDto } from './models/card-dto';
 export type { CardTemplate } from './models/card-template';
 export type { CreateMerchantDto } from './models/create-merchant-dto';
 export type { CreateStampCodeDto } from './models/create-stamp-code-dto';
+export type { GoogleWalletSaveLinkDto } from './models/google-wallet-save-link-dto';
 export type { HealthDto } from './models/health-dto';
 export type { MerchantColorsDto } from './models/merchant-colors-dto';
 export type { MerchantDto } from './models/merchant-dto';
@@ -36,6 +37,8 @@ export type { DeleteMerchantLogo$Params as DeleteMerchantLogo$Params } from './f
 export { deleteMerchantLogo as deleteMerchantLogo } from './fn/admin-merchants/delete-merchant-logo';
 export type { GetCard$Params as GetCard$Params } from './fn/cards/get-card';
 export { getCard as getCard } from './fn/cards/get-card';
+export type { CreateGoogleWalletSaveLink$Params as CreateGoogleWalletSaveLink$Params } from './fn/cards/create-google-wallet-save-link';
+export { createGoogleWalletSaveLink as createGoogleWalletSaveLink } from './fn/cards/create-google-wallet-save-link';
 export type { GetHealth$Params as GetHealth$Params } from './fn/health/get-health';
 export { getHealth as getHealth } from './fn/health/get-health';
 export type { ListActiveMerchants$Params as ListActiveMerchants$Params } from './fn/merchants/list-active-merchants';

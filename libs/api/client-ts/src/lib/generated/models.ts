@@ -5,6 +5,7 @@ export type { CardDto } from './models/card-dto';
 export type { CardTemplate } from './models/card-template';
 export type { CreateMerchantDto } from './models/create-merchant-dto';
 export type { CreateStampCodeDto } from './models/create-stamp-code-dto';
+export type { GoogleWalletSaveLinkDto } from './models/google-wallet-save-link-dto';
 export type { HealthDto } from './models/health-dto';
 export type { MerchantColorsDto } from './models/merchant-colors-dto';
 export type { MerchantDto } from './models/merchant-dto';

@@ -212,6 +212,8 @@ class ApiClient {
           return CreateMerchantDto.fromJson(value);
         case 'CreateStampCodeDto':
           return CreateStampCodeDto.fromJson(value);
+        case 'GoogleWalletSaveLinkDto':
+          return GoogleWalletSaveLinkDto.fromJson(value);
         case 'HealthDto':
           return HealthDto.fromJson(value);
         case 'MerchantColorsDto':

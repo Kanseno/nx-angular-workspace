@@ -54,6 +54,18 @@
         "required": ["stamps"],
         "type": "object"
       },
+      "GoogleWalletSaveLinkDto": {
+        "properties": {
+          "saveUrl": {
+            "description": "Opens Google Wallet to save the card",
+            "example": "https://pay.google.com/gp/v/save/eyJhbGciOiJSUzI1NiJ9...",
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": ["saveUrl"],
+        "type": "object"
+      },
       "HealthDto": {
         "properties": {
           "status": {
@@ -531,6 +543,44 @@
           }
         },
         "summary": "A customer card",
+        "tags": ["cards"]
+      }
+    },
+    "/api/cards/{token}/google-wallet": {
+      "post": {
+        "operationId": "createGoogleWalletSaveLink",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleWalletSaveLinkDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "Unknown card"
+          },
+          "502": {
+            "description": "Google Wallet API error"
+          },
+          "503": {
+            "description": "Google Wallet not configured"
+          }
+        },
+        "summary": "Creates the Google Wallet card and returns its save link",
         "tags": ["cards"]
       }
     },

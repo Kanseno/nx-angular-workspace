@@ -6,6 +6,9 @@ import { STAMP_IMAGES_PATH } from './stamp-images.controller';
 import { stampImageVersion } from './stamp-image';
 import type { WalletConfig } from './wallet-config';
 
+/** A Google Wallet resource body (class or object), with its id. */
+export type WalletResource = Record<string, unknown> & { id: string };
+
 const LANGUAGE = 'fr';
 
 function localized(value: string): Record<string, unknown> {
@@ -34,7 +37,7 @@ export function stampImageUrl(
 export function buildLoyaltyClass(
   config: WalletConfig,
   merchant: MerchantRecord,
-): Record<string, unknown> {
+): WalletResource {
   const logoUrl = toMerchantDto(merchant).logoUrl;
   return {
     id: classId(config, merchant.id),
@@ -56,7 +59,7 @@ export function buildLoyaltyObject(
   config: WalletConfig,
   merchant: MerchantRecord,
   card: CardRecord,
-): Record<string, unknown> {
+): WalletResource {
   const required = merchant.stampsRequired;
   return {
     id: objectId(config, card.token),

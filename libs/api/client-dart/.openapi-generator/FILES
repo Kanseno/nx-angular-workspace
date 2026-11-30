@@ -16,6 +16,7 @@ lib/model/card_dto.dart
 lib/model/card_template.dart
 lib/model/create_merchant_dto.dart
 lib/model/create_stamp_code_dto.dart
+lib/model/google_wallet_save_link_dto.dart
 lib/model/health_dto.dart
 lib/model/merchant_colors_dto.dart
 lib/model/merchant_dto.dart

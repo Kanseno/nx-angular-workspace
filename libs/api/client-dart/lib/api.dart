@@ -38,6 +38,7 @@ part 'model/card_dto.dart';
 part 'model/card_template.dart';
 part 'model/create_merchant_dto.dart';
 part 'model/create_stamp_code_dto.dart';
+part 'model/google_wallet_save_link_dto.dart';
 part 'model/health_dto.dart';
 part 'model/merchant_colors_dto.dart';
 part 'model/merchant_dto.dart';
