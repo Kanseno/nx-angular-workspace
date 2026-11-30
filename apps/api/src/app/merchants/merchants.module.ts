@@ -46,7 +46,7 @@ function findSeedLogosDir(): string | null {
     MerchantsRepository,
     MerchantsService,
   ],
-  exports: [MerchantsService],
+  exports: [MerchantsService, MERCHANTS_DB],
 })
 export class MerchantsModule implements OnModuleDestroy {
   constructor(@Inject(MERCHANTS_DB) private readonly db: DatabaseSync) {}
