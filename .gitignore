@@ -69,3 +69,7 @@ docs/design/carte-fidelite/rive/build/
 
 # API local data (SQLite + logos)
 apps/api/.data/
+
+# Google Wallet service account keys (never commit)
+*.service-account.json
+.secrets/

@@ -1,24 +1,50 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
+  afterNextRender,
   Component,
   computed,
   DestroyRef,
   inject,
+  InjectionToken,
   input,
   linkedSignal,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
+  Api,
+  createGoogleWalletSaveLink,
+} from '@nx-angular-workspace/api-client-ts';
+import {
   CardAnimation,
   CardAnimationRequest,
+  GoogleWalletButton,
   RiveCard,
 } from '@nx-angular-workspace/loyalty-card-ui-card';
 import {
   CardStyle,
   merchantThemeCssVars,
 } from '@nx-angular-workspace/loyalty-card-util-theme';
-import { CardResolution } from './card-resolution';
+import { API_CARD_TOKEN, CardResolution } from './card-resolution';
 import { DemoBar } from './demo-bar';
+
+/** Opens the Google Wallet save link (a full page navigation). */
+export const OPEN_GOOGLE_WALLET = new InjectionToken<(url: string) => void>(
+  'OPEN_GOOGLE_WALLET',
+  {
+    factory: () => {
+      const document = inject(DOCUMENT);
+      return (url) => document.location.assign(url);
+    },
+  },
+);
+
+/** Google Wallet does not exist on iOS. */
+const IOS_USER_AGENT = /iPhone|iPad|iPod/;
+
+const GOOGLE_WALLET_ERROR =
+  "Impossible d'ajouter la carte à Google Wallet pour le moment";
 
 /** Victory starts once the last stamp has landed (stampAdded lasts 0.6 s). */
 const COMPLETE_DELAY_MS = 600;
@@ -35,7 +61,7 @@ function toStampCount(value: string | number | undefined): number | undefined {
 /** `/card/:token` — server-rendered, one per customer. `?demo` adds demo controls. */
 @Component({
   selector: 'lc-card-page',
-  imports: [DemoBar, RiveCard, RouterLink],
+  imports: [DemoBar, GoogleWalletButton, RiveCard, RouterLink],
   template: `
     @if (theme(); as theme) {
       <main class="page" [style]="cssVars()">
@@ -49,6 +75,13 @@ function toStampCount(value: string | number | undefined): number | undefined {
           [style]="style()"
           [animation]="animation()"
         />
+        @if (showGoogleWallet()) {
+          <lc-google-wallet-button
+            [busy]="walletBusy()"
+            [error]="walletError()"
+            (add)="addToGoogleWallet()"
+          />
+        }
         @if (isDemo()) {
           <lc-demo-bar
             [style]="style()"
@@ -129,10 +162,54 @@ export class CardPage {
     return theme ? merchantThemeCssVars(theme) : null;
   });
 
+  /** Set in the browser only, after hydration: never in the server HTML. */
+  private readonly walletSupported = signal(false);
+  protected readonly showGoogleWallet = computed(() => {
+    const token = this.found()?.card.token;
+    return (
+      this.walletSupported() &&
+      token !== undefined &&
+      API_CARD_TOKEN.test(token)
+    );
+  });
+  protected readonly walletBusy = signal(false);
+  protected readonly walletError = signal<string | null>(null);
+
+  private readonly api = inject(Api);
+  private readonly openGoogleWallet = inject(OPEN_GOOGLE_WALLET);
+  private readonly document = inject(DOCUMENT);
+
   private completeTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.completeTimer));
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
+    afterNextRender(() => {
+      if (!browser) {
+        return;
+      }
+      const userAgent = this.document.defaultView?.navigator.userAgent ?? '';
+      this.walletSupported.set(!IOS_USER_AGENT.test(userAgent));
+    });
+  }
+
+  protected async addToGoogleWallet(): Promise<void> {
+    const token = this.found()?.card.token;
+    if (!token || this.walletBusy()) {
+      return;
+    }
+    this.walletBusy.set(true);
+    this.walletError.set(null);
+    try {
+      const { saveUrl } = await this.api.invoke(createGoogleWalletSaveLink, {
+        token,
+      });
+      this.openGoogleWallet(saveUrl);
+    } catch {
+      this.walletError.set(GOOGLE_WALLET_ERROR);
+    } finally {
+      this.walletBusy.set(false);
+    }
   }
 
   protected newCard(): void {

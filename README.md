@@ -149,8 +149,8 @@ l'app passe à « Scanné ✓ ». Le token de la carte est gardé dans le `local
 `lc.card.<restaurant>`) : un 2ᵉ QR scanné depuis le même navigateur crédite la même carte.
 
 API (module `stamps`) : `POST /api/stamp-codes`, `GET /api/stamp-codes/{code}`, `POST /api/stamp-codes/{code}/redeem`
-(404 inconnu, 409 déjà utilisé, 410 expiré), `GET /api/cards/{token}`. **Données en mémoire** : codes et cartes sont
-perdus au redémarrage de l'API (la carte gardée par le navigateur est alors recréée au prochain scan).
+(404 inconnu, 409 déjà utilisé, 410 expiré), `GET /api/cards/{token}`. Les **cartes** sont enregistrées en SQLite
+(table `cards` de `merchants.sqlite`) et survivent au redémarrage ; les **codes QR** restent en mémoire (5 min).
 
 Sur simulateur iOS / émulateur Android (le navigateur de la machine de dev scanne… en ouvrant l'URL) :
 
@@ -174,6 +174,74 @@ utilisé » ; un QR non scanné à temps passe à « QR expiré ».
 
 `serve:lan` désactive la vérification de l'en-tête `Host` du dev server (`allowedHosts: true`) : à n'utiliser que sur
 un réseau de confiance, jamais pour la production (voir `NG_ALLOWED_HOSTS` plus haut).
+
+## Google Wallet (test de faisabilité)
+
+Une carte client **Le Fournil** peut être ajoutée à Google Wallet depuis `/card/<token>` (bouton officiel « Ajouter à
+Google Wallet », absent pour les cartes `demo-*` et sur iPhone). La carte Google affiche une image de coches générée
+par l'API (`/api/wallet/images/fournil/<n>.png`) et le compteur « N / 10 » ; elle se met à jour à chaque scan de QR,
+sans action du client. Aucune notion d'argent : uniquement des coches. Design et plan :
+`docs/superpowers/specs/2026-11-30-google-wallet-design.md`.
+
+Sans configuration, la fonction est **désactivée** (log au démarrage, `POST /api/cards/{token}/google-wallet` → 503) et
+le reste fonctionne comme avant (CI, dev sans compte Google).
+
+| Variable                         | Rôle                                                                               |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| `GOOGLE_WALLET_ISSUER_ID`        | Identifiant du compte émetteur (console Google Pay & Wallet).                      |
+| `GOOGLE_WALLET_CREDENTIALS_FILE` | Chemin de la clé JSON du compte de service, **hors du dépôt** ou dans `.secrets/`. |
+| `PUBLIC_API_URL`                 | Adresse HTTPS publique de l'API (tunnel), **sans** `/api`.                         |
+| `WEB_URL`                        | Site carte pour le lien « Voir ma carte » (défaut `http://localhost:4300`).        |
+
+### Mise en place (une fois)
+
+1. **Compte émetteur** : sur [la console Google Pay & Wallet](https://pay.google.com/business/console), créer un
+   compte émetteur (Google Wallet API) et noter son **Issuer ID**. Il reste en **mode démo** : les cartes portent le
+   préfixe « [TEST ONLY] » et seuls les comptes testeurs peuvent les enregistrer.
+2. **Projet Google Cloud** : créer un projet, activer l'**API Google Wallet**, créer un **compte de service** et une
+   **clé JSON**. Ranger la clé hors du dépôt ou dans `.secrets/` (ignoré par git, comme `*.service-account.json`).
+   Ne jamais la committer ni la coller dans un ticket.
+3. **Lier le compte de service à l'émetteur** : dans la console Google Pay & Wallet, _Utilisateurs_ → inviter
+   l'adresse `…@….iam.gserviceaccount.com` du compte de service avec le rôle _Développeur_.
+4. **Comptes testeurs** : dans la console, ajouter les comptes Google qui enregistreront la carte (ou utiliser un
+   compte déjà administrateur/développeur de l'émetteur).
+
+### Lancer
+
+Google doit télécharger le logo et l'image des coches : l'API doit être joignable en HTTPS. Un tunnel Cloudflare rapide
+suffit (gratuit, sans compte, `brew install cloudflared`) ; son adresse change à chaque lancement, et l'API remet à
+jour le modèle et les cartes Google au démarrage.
+
+```sh
+cloudflared tunnel --url http://localhost:3000          # note l'adresse https://….trycloudflare.com
+GOOGLE_WALLET_ISSUER_ID=3388000000000000000 \
+GOOGLE_WALLET_CREDENTIALS_FILE=.secrets/wallet.service-account.json \
+PUBLIC_API_URL=https://….trycloudflare.com \
+  npx nx serve api
+npx nx serve loyalty-card
+```
+
+### Émulateur Android avec Play Store
+
+Google Wallet a besoin d'une image système **Play Store** (l'émulateur `nx_mobile` utilise `google_apis`, sans Play) :
+
+```sh
+sdkmanager "system-images;android-36;google_apis_playstore;arm64-v8a"
+avdmanager create avd -n wallet_test -k "system-images;android-36;google_apis_playstore;arm64-v8a" -d pixel_8
+emulator -avd wallet_test
+```
+
+Sur l'émulateur : se connecter avec le **compte testeur**, définir un **code de verrouillage** (exigé par Wallet),
+installer **Google Wallet** depuis le Play Store. Le site carte y est joignable sur `http://10.0.2.2:4300` ; lancer
+l'app restaurateur avec `npx nx run mobile:run -- -d <device> --dart-define=WEB_URL=http://10.0.2.2:4300`.
+
+Recette : générer un QR de 2 coches → l'ouvrir dans Chrome de l'émulateur → « Ajouter à Google Wallet » →
+enregistrer : la carte montre 2 coches sur 10 et « 2 / 10 ». Un 2ᵉ QR de 3 coches scanné dans le même navigateur la
+fait passer à « 5 / 10 » sans action. Après un redémarrage de l'API (nouvelle adresse de tunnel), la carte garde son
+image.
+
+Secours sans émulateur : ouvrir `/card/<token>` sur ordinateur et cliquer le bouton ; la carte s'enregistre sur le
+compte Google et se consulte sur [wallet.google.com](https://wallet.google.com).
 
 ## API NestJS & contrat OpenAPI
 

@@ -3,17 +3,13 @@ import { inject, RESPONSE_INIT } from '@angular/core';
 import { ResolveFn } from '@angular/router';
 import { Api, getCard } from '@nx-angular-workspace/api-client-ts';
 import { MerchantApi } from '@nx-angular-workspace/loyalty-card-data-access-merchant';
-import { CardResolution } from './card-resolution';
+import { API_CARD_TOKEN, CardResolution } from './card-resolution';
 import { findMockCardRef, MockCardRef } from './mock-cards';
 
 const HTTP_STATUS: Readonly<Record<'not-found' | 'unavailable', number>> = {
   'not-found': 404,
   unavailable: 503,
 };
-
-/** Tokens of the cards stored by the API (credited by stamp QR codes). */
-const API_CARD_TOKEN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type CardRefLookup =
   | { readonly status: 'found'; readonly ref: MockCardRef }

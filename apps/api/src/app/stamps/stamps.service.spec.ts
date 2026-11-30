@@ -3,9 +3,11 @@ import {
   GoneException,
   NotFoundException,
 } from '@nestjs/common';
+import { DatabaseSync } from 'node:sqlite';
 import type { MerchantRecord } from '../merchants/merchant.model';
 import type { MerchantsService } from '../merchants/merchants.service';
 import { DEMO_MERCHANT_ID } from './demo-merchant';
+import { CardRecord, CardsRepository } from './cards.repository';
 import { StampsService } from './stamps.service';
 
 const UNKNOWN_UUID = '00000000-0000-4000-8000-000000000000';
@@ -14,6 +16,7 @@ const NOW = new Date('2026-11-29T12:00:00.000Z');
 describe('StampsService', () => {
   let active: boolean;
   let service: StampsService;
+  let db: DatabaseSync;
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -27,11 +30,16 @@ describe('StampsService', () => {
         return { id, stampsRequired: 10 } as MerchantRecord;
       },
     };
-    service = new StampsService(merchants as MerchantsService);
+    db = new DatabaseSync(':memory:');
+    service = new StampsService(
+      merchants as MerchantsService,
+      new CardsRepository(db),
+    );
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    db.close();
   });
 
   /** A card at `stamps`, built by redeeming codes. */
@@ -127,5 +135,44 @@ describe('StampsService', () => {
     expect(() => service.createCode(2)).toThrow(NotFoundException);
     expect(() => service.redeem(code)).toThrow(NotFoundException);
     expect(service.getCode(code).status).toBe('pending');
+  });
+
+  it('émet credited$ avec la carte créditée', () => {
+    const emitted: CardRecord[] = [];
+    service.credited$.subscribe((card) => emitted.push(card));
+
+    const result = service.redeem(service.createCode(2).code);
+
+    expect(emitted).toEqual([
+      {
+        token: result.card.token,
+        merchantId: DEMO_MERCHANT_ID,
+        stamps: 2,
+        googleWallet: false,
+      },
+    ]);
+  });
+
+  it("n'émet pas credited$ quand added vaut 0", () => {
+    const token = cardWith(10);
+    const emitted: CardRecord[] = [];
+    service.credited$.subscribe((card) => emitted.push(card));
+
+    const full = service.redeem(service.createCode(2).code, token);
+
+    expect(full.added).toBe(0);
+    expect(emitted).toEqual([]);
+  });
+
+  it('relit la carte depuis la base', () => {
+    const { card } = service.redeem(service.createCode(3).code);
+    const again = new StampsService(
+      {
+        getActive: () => ({}) as MerchantRecord,
+      } as unknown as MerchantsService,
+      new CardsRepository(db),
+    );
+
+    expect(again.getCard(card.token)).toEqual(card);
   });
 });
