@@ -70,12 +70,12 @@ La carte Wallet survit à un redémarrage de l'API.
 Variables d'environnement, toutes facultatives : si l'une des trois premières manque, la fonction Wallet est
 **désactivée** (log d'information au démarrage, endpoint en 503), le reste de l'API fonctionne comme aujourd'hui.
 
-| Variable                         | Rôle                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `GOOGLE_WALLET_ISSUER_ID`        | Identifiant du compte émetteur (console Google Pay & Wallet).                                    |
-| `GOOGLE_WALLET_CREDENTIALS_FILE` | Chemin du fichier JSON du compte de service, **hors du dépôt**. Jamais loggé.                    |
-| `PUBLIC_API_URL`                 | Adresse publique HTTPS de l'API (tunnel), sans `/api`, ex. `https://xxx.trycloudflare.com`.      |
-| `WEB_URL`                        | Adresse du site carte pour le lien « Voir ma carte » (défaut `http://localhost:4300`).           |
+| Variable                         | Rôle                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| `GOOGLE_WALLET_ISSUER_ID`        | Identifiant du compte émetteur (console Google Pay & Wallet).                               |
+| `GOOGLE_WALLET_CREDENTIALS_FILE` | Chemin du fichier JSON du compte de service, **hors du dépôt**. Jamais loggé.               |
+| `PUBLIC_API_URL`                 | Adresse publique HTTPS de l'API (tunnel), sans `/api`, ex. `https://xxx.trycloudflare.com`. |
+| `WEB_URL`                        | Adresse du site carte pour le lien « Voir ma carte » (défaut `http://localhost:4300`).      |
 
 ### Cartes clients persistées
 

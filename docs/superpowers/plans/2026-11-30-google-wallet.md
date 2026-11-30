@@ -53,12 +53,14 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
 ### Tâche 1 : cartes clients persistées en SQLite
 
 **Fichiers :**
+
 - Créer : `apps/api/src/app/stamps/cards.repository.ts`, `apps/api/src/app/stamps/cards.repository.spec.ts`
 - Modifier : `apps/api/src/app/stamps/stamps.service.ts`, `apps/api/src/app/stamps/stamps.module.ts`,
   `apps/api/src/app/merchants/merchants.module.ts` (exporter le provider `MERCHANTS_DB`),
   `apps/api/src/app/stamps/stamps.service.spec.ts`, `apps/api/src/app/stamps/stamps.controller.spec.ts`
 
 **Interfaces :**
+
 - Produit :
   - `interface CardRecord { token: string; merchantId: string; stamps: number; googleWallet: boolean }` (exporté par
     `cards.repository.ts`, remplace l'interface privée de `stamps.service.ts`).
@@ -70,21 +72,22 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
   - `StampsModule` exporte `StampsService` et `CardsRepository`.
 
 - [ ] **Étape 1 : écrire `cards.repository.spec.ts`** sur un `new DatabaseSync(':memory:')` :
-  `find` d'un token inconnu → `null` ; `save` puis `find` → mêmes valeurs, `googleWallet: false` ; `save` d'une carte
-  existante met à jour `stamps` ; `markGoogleWallet` puis `findWithGoogleWallet` → la seule carte marquée.
+      `find` d'un token inconnu → `null` ; `save` puis `find` → mêmes valeurs, `googleWallet: false` ; `save` d'une carte
+      existante met à jour `stamps` ; `markGoogleWallet` puis `findWithGoogleWallet` → la seule carte marquée.
 - [ ] **Étape 2 : implémenter `CardsRepository`** — table créée dans le constructeur :
-  `CREATE TABLE IF NOT EXISTS cards (token TEXT PRIMARY KEY, merchant_id TEXT NOT NULL, stamps INTEGER NOT NULL,
-  google_wallet INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)` ; upsert par
-  `INSERT … ON CONFLICT(token) DO UPDATE SET stamps = excluded.stamps, updated_at = excluded.updated_at`.
+      `CREATE TABLE IF NOT EXISTS cards (token TEXT PRIMARY KEY, merchant_id TEXT NOT NULL, stamps INTEGER NOT NULL,
+google_wallet INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)` ; upsert par
+      `INSERT … ON CONFLICT(token) DO UPDATE SET stamps = excluded.stamps, updated_at = excluded.updated_at`.
 - [ ] **Étape 3 : brancher `StampsService` sur le repository** (le `Map` des cartes disparaît, les codes restent en
-  mémoire, toutes les méthodes restent synchrones). Adapter les specs existantes : un `CardsRepository` sur
-  `:memory:` ; ajouter « émet `credited$` avec la carte créditée » et « n'émet pas quand `added` vaut 0 ».
+      mémoire, toutes les méthodes restent synchrones). Adapter les specs existantes : un `CardsRepository` sur
+      `:memory:` ; ajouter « émet `credited$` avec la carte créditée » et « n'émet pas quand `added` vaut 0 ».
 - [ ] **Étape 4 : vérifier** — `npx nx test api` : PASS.
 - [ ] **Étape 5 : commit** — `feat(api): persist customer cards in SQLite`
 
 ### Tâche 2 : image des coches
 
 **Fichiers :**
+
 - Créer : `apps/api/src/app/wallet/stamp-image.ts`, `apps/api/src/app/wallet/stamp-image.spec.ts`,
   `apps/api/src/app/wallet/stamp-images.controller.ts`, `apps/api/src/app/wallet/stamp-images.controller.spec.ts`,
   `apps/api/src/app/wallet/wallet.module.ts`
@@ -92,6 +95,7 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
   `apps/api/package.json` si le prune de l'API l'exige)
 
 **Interfaces :**
+
 - Produit :
   - `STAMP_IMAGE_WIDTH = 1032`, `STAMP_IMAGE_HEIGHT = 336`.
   - `stampImageSvg(colors: MerchantColors, stampsRequired: number, stamps: number): string`.
@@ -101,28 +105,29 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
     `GET wallet/images/:merchantId/:file`, `file` ≈ `/^(\d{1,3})\.png$/`.
 
 - [ ] **Étape 1 : tests de `stamp-image.spec.ts`** — `stampImageSvg(colors, 10, 3)` contient 3 cercles remplis en
-  `colors.primary` et 7 en `colors.stampEmpty` ; fond `colors.background` ; pour 8 et 12 emplacements, chaque cercle
-  tient dans 1032 × 336 (lire les `cx`/`cy`/`r`) ; `renderStampImage` commence par la signature PNG
-  `89 50 4E 47` et a pour largeur/hauteur 1032/336 (octets 16–23 de l'en-tête IHDR).
+      `colors.primary` et 7 en `colors.stampEmpty` ; fond `colors.background` ; pour 8 et 12 emplacements, chaque cercle
+      tient dans 1032 × 336 (lire les `cx`/`cy`/`r`) ; `renderStampImage` commence par la signature PNG
+      `89 50 4E 47` et a pour largeur/hauteur 1032/336 (octets 16–23 de l'en-tête IHDR).
 - [ ] **Étape 2 : implémenter** — disposition : 2 rangées si `stampsRequired > 6` (`ceil(n/2)` par rangée), sinon 1 ;
-  rayon calculé pour tenir avec une marge de 48 px ; coche en `colors.onPrimary` dans les cercles remplis ; aucun
-  texte. Rendu avec `new Resvg(svg).render().asPng()`.
+      rayon calculé pour tenir avec une marge de 48 px ; coche en `colors.onPrimary` dans les cercles remplis ; aucun
+      texte. Rendu avec `new Resvg(svg).render().asPng()`.
 - [ ] **Étape 3 : tests du contrôleur** — 200 + `image/png` + en-tête de cache pour `fournil/3.png` ; 404 pour un
-  restaurant inconnu ou inactif, `11.png` sur 10 emplacements, `abc.png`.
+      restaurant inconnu ou inactif, `11.png` sur 10 emplacements, `abc.png`.
 - [ ] **Étape 4 : implémenter le contrôleur** — `MerchantsService.getActive`, cache mémoire
-  `Map<\`${id}:${version}:${stamps}\`, Buffer>`, en-têtes `Cache-Control` (voir contraintes) et
-  `X-Content-Type-Options: nosniff`.
+      `Map<\`${id}:${version}:${stamps}\`, Buffer>`, en-têtes `Cache-Control`(voir contraintes) et`X-Content-Type-Options: nosniff`.
 - [ ] **Étape 5 : vérifier** — `npx nx test api` et `npx nx build api` : PASS (le binaire natif se charge depuis le
-  bundle).
+      bundle).
 - [ ] **Étape 6 : commit** — `feat(api): render the stamp image for wallet passes`
 
 ### Tâche 3 : configuration, payloads Google et lien signé
 
 **Fichiers :**
+
 - Créer : `apps/api/src/app/wallet/wallet-config.ts`, `apps/api/src/app/wallet/google-wallet-payloads.ts`,
   `apps/api/src/app/wallet/save-link.ts` et leurs `.spec.ts`
 
 **Interfaces :**
+
 - Produit :
   - `interface WalletConfig { issuerId: string; clientEmail: string; privateKey: string; publicApiUrl: string; webUrl: string }`
   - `readWalletConfig(env: NodeJS.ProcessEnv, readFile?: (path: string) => string): WalletConfig | null` — `null` si
@@ -143,9 +148,9 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
     `{ iss: clientEmail, aud: 'google', typ: 'savetowallet', iat, origins: [], payload: { loyaltyObjects: [{ id }] } }`.
 
 - [ ] **Étape 1 : tests** — config : `null` sans `PUBLIC_API_URL` ; fichier sans `private_key` → erreur dont le
-  message ne contient pas la valeur du fichier ; payloads : valeurs ci-dessus pour une carte 7/10, et
-  `JSON.stringify(objet)` ne contient ni `money` ni `€` ; lien : décoder le JWT, vérifier les claims et la signature
-  avec la clé publique d'une paire `generateKeyPairSync('rsa', { modulusLength: 2048 })` créée dans le test.
+      message ne contient pas la valeur du fichier ; payloads : valeurs ci-dessus pour une carte 7/10, et
+      `JSON.stringify(objet)` ne contient ni `money` ni `€` ; lien : décoder le JWT, vérifier les claims et la signature
+      avec la clé publique d'une paire `generateKeyPairSync('rsa', { modulusLength: 2048 })` créée dans le test.
 - [ ] **Étape 2 : implémenter** les trois fichiers (fonctions pures, sans Nest).
 - [ ] **Étape 3 : vérifier** — `npx nx test api` : PASS.
 - [ ] **Étape 4 : commit** — `feat(api): google wallet payloads and signed save link`
@@ -153,6 +158,7 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
 ### Tâche 4 : client Google, service, endpoint et synchronisation
 
 **Fichiers :**
+
 - Créer : `apps/api/src/app/wallet/google-wallet.client.ts`, `apps/api/src/app/wallet/google-wallet.service.ts`,
   `apps/api/src/app/wallet/google-wallet.controller.ts`, `apps/api/src/app/wallet/google-wallet.dto.ts` et les specs
   du service et du contrôleur
@@ -160,6 +166,7 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
   `libs/api/contract/openapi.json`, `libs/api/client-ts/**`, `libs/api/client-dart/**` (générés)
 
 **Interfaces :**
+
 - Consomme : Tâche 1 (`CardsRepository`, `StampsService.credited$`), Tâche 3 (config, payloads, `buildSaveUrl`).
 - Produit :
   - `abstract class GoogleWalletClient { upsertClass(body): Promise<void>; upsertObject(body): Promise<void>; patchObject(id: string, body): Promise<void> }`
@@ -177,24 +184,25 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
     `@Controller('cards')`, `@Post(':token/google-wallet')`, `ParseUUIDPipe`).
 
 - [ ] **Étape 1 : tests du service** avec un faux `GoogleWalletClient` et une config de test :
-  `createSaveLink` crée modèle + carte, marque `googleWallet`, renvoie une URL `https://pay.google.com/gp/v/save/` ;
-  deux appels → même résultat, aucune erreur ; config `null` → `ServiceUnavailableException` ; client qui lève
-  `GoogleWalletError` → `BadGatewayException` ; un `redeem` sur une carte marquée appelle `patchObject` avec « N / M » ;
-  un `redeem` dont `patchObject` reste en attente ou rejette renvoie quand même son résultat (erreur loggée) ;
-  `onApplicationBootstrap` avec un client qui rejette se termine sans lever.
+      `createSaveLink` crée modèle + carte, marque `googleWallet`, renvoie une URL `https://pay.google.com/gp/v/save/` ;
+      deux appels → même résultat, aucune erreur ; config `null` → `ServiceUnavailableException` ; client qui lève
+      `GoogleWalletError` → `BadGatewayException` ; un `redeem` sur une carte marquée appelle `patchObject` avec « N / M » ;
+      un `redeem` dont `patchObject` reste en attente ou rejette renvoie quand même son résultat (erreur loggée) ;
+      `onApplicationBootstrap` avec un client qui rejette se termine sans lever.
 - [ ] **Étape 2 : test du client** avec `fetch` simulé : `POST` → 409 → `PATCH` sur `/loyaltyObject/{id}`.
 - [ ] **Étape 3 : implémenter** client, service, contrôleur, DTO ; `WalletModule` importe `MerchantsModule` et
-  `StampsModule`, fournit `WALLET_CONFIG` (`readWalletConfig(process.env)`, log « Google Wallet désactivé » si
-  `null`) et `{ provide: GoogleWalletClient, useClass: HttpGoogleWalletClient }`.
+      `StampsModule`, fournit `WALLET_CONFIG` (`readWalletConfig(process.env)`, log « Google Wallet désactivé » si
+      `null`) et `{ provide: GoogleWalletClient, useClass: HttpGoogleWalletClient }`.
 - [ ] **Étape 4 : test du contrôleur** — 201 `{ saveUrl }`, 400 pour un token non UUID, 503 sans config.
 - [ ] **Étape 5 : régénérer le contrat** — `npx nx run-many -t openapi generate` ; `createGoogleWalletSaveLink`
-  apparaît dans `libs/api/contract/openapi.json` et `libs/api/client-ts`.
+      apparaît dans `libs/api/contract/openapi.json` et `libs/api/client-ts`.
 - [ ] **Étape 6 : vérifier** — `npx nx test api` et `npx nx build api` : PASS.
 - [ ] **Étape 7 : commit** — `feat(api): add cards to Google Wallet and keep them in sync`
 
 ### Tâche 5 : bouton « Ajouter à Google Wallet » sur la carte web
 
 **Fichiers :**
+
 - Créer : `libs/loyalty-card/ui-card/src/lib/google-wallet-button/google-wallet-button.ts` (+ `.scss`, `.spec.ts`),
   `apps/loyalty-card/public/google-wallet/fr-add-to-google-wallet.svg` (badge officiel français téléchargé depuis
   les règles de marque Google Wallet, sans retouche)
@@ -203,6 +211,7 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
   `card-resolution.ts`)
 
 **Interfaces :**
+
 - Consomme : `createGoogleWalletSaveLink` du client TS (Tâche 4).
 - Produit : `<lc-google-wallet-button>` — `busy = input(false)`, `error = input<string | null>(null)`,
   `add = output<void>()` ; un `<button type="button">` avec `aria-label="Ajouter à Google Wallet"`, l'image du badge
@@ -210,41 +219,42 @@ zoneless), Vitest, client TS généré depuis OpenAPI.
   `role="alert"`.
 
 - [ ] **Étape 1 : tests du composant** — clic → `add` émis ; `busy` → bouton désactivé et texte de préparation ;
-  `error` → `role="alert"` avec le message.
+      `error` → `role="alert"` avec le message.
 - [ ] **Étape 2 : implémenter le composant** (présentation pure, aucun service).
 - [ ] **Étape 3 : tests de `CardPage`** — carte `demo-pizzapero` → pas de bouton ; carte UUID sur un navigateur
-  Android simulé → bouton, clic → `createGoogleWalletSaveLink` appelé avec le token puis `location.assign(saveUrl)`
-  (via `DOCUMENT`) ; échec de l'appel → message d'erreur ; user agent iPhone → pas de bouton ; avant
-  `afterNextRender` (rendu serveur) → pas de bouton.
+      Android simulé → bouton, clic → `createGoogleWalletSaveLink` appelé avec le token puis `location.assign(saveUrl)`
+      (via `DOCUMENT`) ; échec de l'appel → message d'erreur ; user agent iPhone → pas de bouton ; avant
+      `afterNextRender` (rendu serveur) → pas de bouton.
 - [ ] **Étape 4 : implémenter dans `CardPage`** — `walletAvailable = signal(false)` passé à `true` dans
-  `afterNextRender` si la carte est une carte API et que `navigator.userAgent` ne correspond pas à
-  `/iPhone|iPad|iPod/` ; `busy` / `error` en signaux ; bouton placé sous la carte.
+      `afterNextRender` si la carte est une carte API et que `navigator.userAgent` ne correspond pas à
+      `/iPhone|iPad|iPod/` ; `busy` / `error` en signaux ; bouton placé sous la carte.
 - [ ] **Étape 5 : vérifier** — `npx nx test loyalty-card`, `npx nx test loyalty-card-ui-card`,
-  `npx nx lint loyalty-card` : PASS ; `npx nx e2e loyalty-card-e2e` : PASS (contrôle axe inchangé).
+      `npx nx lint loyalty-card` : PASS ; `npx nx e2e loyalty-card-e2e` : PASS (contrôle axe inchangé).
 - [ ] **Étape 6 : commit** — `feat(loyalty-card): add to Google Wallet button`
 
 ### Tâche 6 : documentation et recette sur émulateur
 
 **Fichiers :**
+
 - Modifier : `README.md` (section « Google Wallet (test) »), `.gitignore` (`*.service-account.json`, `.secrets/`)
 
 - [ ] **Étape 1 : rédiger la section README** — pas à pas de la spec : compte émetteur (console Google Pay &
-  Wallet), projet Google Cloud + API Google Wallet + compte de service + clé JSON rangée dans `.secrets/` (ignoré) ou
-  hors du dépôt, lien compte de service ↔ émetteur, comptes testeurs ; lancement :
-  `cloudflared tunnel --url http://localhost:3000` puis
-  `GOOGLE_WALLET_ISSUER_ID=… GOOGLE_WALLET_CREDENTIALS_FILE=… PUBLIC_API_URL=https://….trycloudflare.com npx nx serve api` ;
-  émulateur : `sdkmanager "system-images;android-36;google_apis_playstore;arm64-v8a"`, `avdmanager create avd -n
-  wallet_test …`, connexion au compte testeur, code de verrouillage, installation de Google Wallet, site carte sur
-  `http://10.0.2.2:4300`, app Flutter lancée avec `--dart-define=WEB_URL=http://10.0.2.2:4300` ; préfixe
-  « [TEST ONLY] » attendu en mode démo ; secours : ouvrir le lien sur ordinateur, carte visible sur wallet.google.com.
+      Wallet), projet Google Cloud + API Google Wallet + compte de service + clé JSON rangée dans `.secrets/` (ignoré) ou
+      hors du dépôt, lien compte de service ↔ émetteur, comptes testeurs ; lancement :
+      `cloudflared tunnel --url http://localhost:3000` puis
+      `GOOGLE_WALLET_ISSUER_ID=… GOOGLE_WALLET_CREDENTIALS_FILE=… PUBLIC_API_URL=https://….trycloudflare.com npx nx serve api` ;
+      émulateur : `sdkmanager "system-images;android-36;google_apis_playstore;arm64-v8a"`, `avdmanager create avd -n
+wallet_test …`, connexion au compte testeur, code de verrouillage, installation de Google Wallet, site carte sur
+      `http://10.0.2.2:4300`, app Flutter lancée avec `--dart-define=WEB_URL=http://10.0.2.2:4300` ; préfixe
+      « [TEST ONLY] » attendu en mode démo ; secours : ouvrir le lien sur ordinateur, carte visible sur wallet.google.com.
 - [ ] **Étape 2 : recette manuelle** (avec l'utilisateur, qui fournit le compte Google) : scénario de la section
-  Intention de la spec — 2 coches → ajout → « 2 / 10 » ; 3 coches → « 5 / 10 » sans action ; redémarrage de l'API
-  avec une nouvelle adresse de tunnel → la carte affiche toujours son image. Noter le résultat dans la PR, avec une
-  capture si possible.
+      Intention de la spec — 2 coches → ajout → « 2 / 10 » ; 3 coches → « 5 / 10 » sans action ; redémarrage de l'API
+      avec une nouvelle adresse de tunnel → la carte affiche toujours son image. Noter le résultat dans la PR, avec une
+      capture si possible.
 - [ ] **Étape 3 : commit** — `docs: set up and test Google Wallet locally`
 
 ### Tâche 7 : vérification finale
 
 - [ ] **Étape 1 :** `npx nx affected -t lint test build` : PASS.
 - [ ] **Étape 2 :** `git status` propre ; aucun fichier de clé dans l'historique (`git log -p | grep -c "PRIVATE KEY"`
-  → `0`, hors clés générées dans les tests à l'exécution).
+      → `0`, hors clés générées dans les tests à l'exécution).
