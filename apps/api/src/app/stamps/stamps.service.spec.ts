@@ -167,7 +167,9 @@ describe('StampsService', () => {
   it('relit la carte depuis la base', () => {
     const { card } = service.redeem(service.createCode(3).code);
     const again = new StampsService(
-      { getActive: () => ({}) as MerchantRecord } as unknown as MerchantsService,
+      {
+        getActive: () => ({}) as MerchantRecord,
+      } as unknown as MerchantsService,
       new CardsRepository(db),
     );
 
